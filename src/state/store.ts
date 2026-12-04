@@ -37,7 +37,7 @@ interface State extends UI {
   apply: (r: R.Result) => void;
   // story
   startMission: (id: string) => void;
-  /** After the first-run prologue: straight into Mission 1 (the pilot stays on the hub to rewatch). */
+  /** After the first-run prologue: the pilot, which then leads into Mission 1. */
   finishPrologue: () => void;
   replayMission: (id: string) => void;
   startInvite: (guy: Guy) => void;
@@ -151,8 +151,7 @@ export const useGame = create<State>((set, get) => ({
 
   finishPrologue: () => {
     const s = get().save;
-    set({ save: { ...s, cinematic: { ...s.cinematic, seen: true } } });
-    get().startMission('m1');
+    set({ save: { ...s, cinematic: { ...s.cinematic, seen: true } }, screen: 'cinematic' });
   },
   replayMission: (id) => {
     track('mission_replay', { mission_id: id });
