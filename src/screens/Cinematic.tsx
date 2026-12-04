@@ -49,7 +49,6 @@ export function CinematicScreen() {
       <video ref={ref} src={videoUrl('pilot')} poster={posterUrl('pilot-poster')} playsInline preload="auto"
         onLoadedMetadata={(e) => setDur(e.currentTarget.duration)} onTimeUpdate={onTime}
         onEnded={() => { track('cinematic_progress', { percent: 100, skipped: false }); leave(false); }}>
-        <track kind="subtitles" src={`${import.meta.env.BASE_URL}video/pilot.vtt`} srcLang="en" label="English" default />
       </video>
       {needsTap && <button className="skip" style={{ left: 16, right: 'auto' }} onClick={() => { const v = ref.current!; v.muted = audio.muted; setNeedsTap(false); }}>Tap for sound</button>}
       {canSkip ? <button className="skip" onClick={() => leave(true)}>Skip</button>

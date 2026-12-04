@@ -26,14 +26,15 @@ it('shard pool is 36: 12 per guy, 8 common, 3 rare, 1 super rare', () => {
 });
 
 /**
- * Every choice and interest value from "The Memory Thief: Act One Mission Scripts" (Dec 4, 2026).
+ * Every choice and interest value from "The Memory Thief: Act One Mission Scripts" (Dec 4, 2026),
+ * with M1's ending reworked per the owner's notes (Nia realises it's Naird; what does she tell Brett?).
  * Format: choiceId: [[option text, interest, flags, bonus]]
  */
 const SCRIPT_DOC: Record<string, [string, Record<string, number>, string[], Record<string, number>][]> = {
   'm1.c1': [['What did I say?', { brett: 2 }, [], {}], ['Cold coffee is a crime, Bravetongue.', { brett: 3 }, [], {}], ['Coming.', { brett: 1 }, [], {}]],
   'm1.c2': [['No. Just checking you\'re real.', { brett: 3 }, ['honest'], {}], ['Yes. Left side.', { brett: 2 }, [], {}]],
-  'm1.d1': [['A witch who deals in Crude. Bronx.', { brett: 3 }, [], { credits: 100 }], ['Unthreaded. Blackhood again.', {}, [], {}], ['An inside job. The keeper.', {}, [], {}]],
-  'm1.c3': [['Everyone knows him.', {}, ['hid_naird'], {}], ['I\'ve... bought from him.', { brett: 2 }, ['told_brett'], {}]],
+  'm1.c3': [['A Crude dealer. Naird the Eye, in the Bronx.', { brett: 3 }, [], { credits: 100 }], ['Someone with witch magic. Somewhere in the Bronx.', {}, ['hid_naird'], {}]],
+  'm1.c4': [['I\'ve... bought from him.', { brett: 2 }, ['told_brett'], {}], ['Everyone in the Guard knows his name.', {}, ['hid_naird'], {}]],
   'm2.c1': [['Deal.', { brett: 1 }, [], {}], ['You\'d start a war for me?', { brett: 2 }, [], {}]],
   'm2.c2': [['I work with one.', {}, [], {}], ['I\'m here for Naird.', {}, [], {}]],
   'm2.c3': [['Neither. Somebody robbed the Brooklyn Bank.', { naird: 1 }, [], {}], ['Bit of both.', { naird: 3 }, ['flirt_naird'], {}], ['Don\'t call me that.', { naird: 2 }, [], {}]],

@@ -65,7 +65,12 @@ class AudioManager {
     if (id === this.current && !force) return;
     const old = this.current ? this.beds.get(this.current) : null;
     this.current = id;
-    if (!this.unlocked) return;
+    if (!this.unlocked) {
+      // Try anyway: some browsers (installed PWAs, sites with media engagement) allow it.
+      const el = this.bed(id);
+      el.play().then(() => { if (this.current === id) this.fadeTo(el, this.target(), 2500); else el.pause(); }).catch(() => {});
+      return;
+    }
     if (old && old !== this.beds.get(id)) this.fadeTo(old, 0, 1500);
     const el = this.bed(id);
     if (el.paused) el.play().catch(() => {});

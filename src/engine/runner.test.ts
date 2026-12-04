@@ -86,13 +86,21 @@ describe('save and resume', () => {
 });
 
 describe('choices, flags and rewards', () => {
-  it('m1: interest, flags and the deduction bonus apply; wrong answers retry', () => {
-    // pick the last option everywhere: deduction tries c (faint), then b, then a (correct)
-    const r = play(newSave(0, 'p'), 'm1', last);
-    // c1 c "Coming." +1, c2 b +2, deduction a +3, c3 b +2 = 8
-    expect(r.save.interest.brett).toBe(8);
+  it('m1: naming Naird earns the bonus; confessing sets told_brett', () => {
+    // first options: c1 a +2, c2 a +3, c3 a +3 (+100 credits), c4 a +2 = 10
+    const r = play(newSave(0, 'p'), 'm1', first);
+    expect(r.save.interest.brett).toBe(10);
     expect(r.save.flags.told_brett).toBe(true);
     expect(r.save.wallet.credits).toBe(500 + 300 + 100);
+  });
+
+  it('m1: keeping the secret hides Naird and skips the bonus', () => {
+    // last options: c1 c +1, c2 b +2, c3 b +0 = 3
+    const r = play(newSave(0, 'p'), 'm1', last);
+    expect(r.save.interest.brett).toBe(3);
+    expect(r.save.flags.hid_naird).toBe(true);
+    expect(r.save.flags.told_brett).toBeUndefined();
+    expect(r.save.wallet.credits).toBe(500 + 300);
   });
 
   it('m2: correct read gives +20 bonus soul, speakeasy unlocks, Ask the Mayor note lands', () => {

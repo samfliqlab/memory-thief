@@ -53,7 +53,7 @@ export function HubScreen() {
               onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && clickable && st !== 'complete') startMission(m.id); }}>
               <div className="shot" style={{ position: 'relative', width: '38%' }}><Shot code={m.cover} /></div>
               <div className="body">
-                <span className="kicker" style={{ color: characters[m.lead].accent }}>{m.typeLabel} · {characters[m.lead].short}</span>
+                <span className="kicker" style={{ color: characters[m.lead].accent }}>{characters[m.lead].name}</span>
                 <h3>{m.title}</h3>
                 <span className="fine">{m.goal}</span>
                 {st === 'timer' ? (
@@ -88,9 +88,8 @@ export function HubScreen() {
           <button className="tile" onClick={() => go('cinematic')}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--gold)" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m10 9 5 3-5 3z" fill="var(--gold)" /></svg><span>Pilot</span><span className="sub">Rewatch</span></button>
         </div>
 
-        <h2 className="section-title">Your soulmates</h2>
         <div className="meters">
-          {GUYS.map((g) => (
+          {GUYS.filter((g) => g === 'brett' || save.interest[g] > 0).map((g) => (
             <div key={g} className="meter">
               <img className="avatar sm" src={`${import.meta.env.BASE_URL}media/${characters[g].avatar}`} alt="" />
               <span style={{ color: characters[g].accent, fontWeight: 700 }}>{characters[g].short}</span>

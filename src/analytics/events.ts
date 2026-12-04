@@ -15,6 +15,7 @@ export interface EventFields {
   shard_view: { shard_id: string; seconds: number; video_completed: boolean };
   buy_tap: { product_id: string; entry_point: string; soul_balance: number; credit_balance: number };
   store_open: { entry_point: string };
+  purchase_dummy: { product_id: string; credits: number };
   timer_shown: { mission_id: string };
   timer_skip_tap: { mission_id: string };
   safehouse_style: { style_id: string };
@@ -31,7 +32,7 @@ export type EventName = keyof EventFields;
 
 export const EVENT_NAMES: EventName[] = [
   'landing_view', 'cinematic_progress', 'mission_start', 'mission_complete', 'step_view', 'choice_made', 'phone_open',
-  'evidence_open', 'shard_free_shown', 'shard_reroll', 'pull', 'shard_view', 'buy_tap', 'store_open', 'timer_shown',
+  'evidence_open', 'shard_free_shown', 'shard_reroll', 'pull', 'shard_view', 'buy_tap', 'purchase_dummy', 'store_open', 'timer_shown',
   'timer_skip_tap', 'safehouse_style', 'safehouse_invite', 'safehouse_outfit', 'crude_order', 'credits_to_soul',
   'reminder_signup', 'session_start', 'session_end', 'quit',
 ];

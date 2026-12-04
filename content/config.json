@@ -18,6 +18,7 @@
   "crudeCostCredits": 2000,
   "firstCrudeFree": true,
   "fakeDoorGiftSoul": 20,
+  "dummyPurchases": true,
   "inviteCooldownHours": 24,
   "analytics": { "endpoint": "", "batchSize": 10, "posthogKey": "", "posthogHost": "https://us.i.posthog.com" },
   "testMode": { "compressPity": false, "softPityStart": 15, "hardPity": 20 }

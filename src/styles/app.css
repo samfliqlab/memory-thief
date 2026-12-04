@@ -452,3 +452,56 @@ img, video { display: block; }
 .sheet .zoom .shot-ph, .snap-post .shot-ph { position: relative; min-height: 240px; padding-bottom: 20px; }
 .mini-shard .shot { position: static; width: 56px; height: 80px; border-radius: 10px; flex: none; }
 .mini-shard .shot-ph { position: relative; width: 56px; height: 80px; padding: 4px; flex: none; }
+
+/* ---------- Title: the collective memory, alone in the dark ---------- */
+.title-orb { background: #000; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+.orb-stage { position: absolute; left: 50%; top: 42%; width: min(86vw, 440px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.orb-stage .orb { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%);
+  animation: orbSpin 70s linear infinite, orbPulse 5.5s ease-in-out infinite, orbFlicker 9s steps(1) infinite; }
+.orb-stage .orb-ghost { mix-blend-mode: screen; opacity: .35; filter: hue-rotate(-25deg) blur(2px);
+  animation: orbSpinRev 110s linear infinite, orbPulse 5.5s ease-in-out -2.7s infinite; }
+.orb-glow { position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, rgba(232,170,80,.28) 0%, rgba(140,90,255,.12) 38%, transparent 64%);
+  animation: glowPulse 5.5s ease-in-out infinite; }
+@keyframes orbSpin { to { rotate: 360deg; } }
+@keyframes orbSpinRev { to { rotate: -360deg; } }
+@keyframes orbPulse { 0%, 100% { scale: .96; } 50% { scale: 1.03; } }
+@keyframes glowPulse { 0%, 100% { opacity: .55; scale: .95; } 50% { opacity: 1; scale: 1.05; } }
+@keyframes orbFlicker {
+  0%, 100% { filter: brightness(1); } 31% { filter: brightness(.55) saturate(.7); } 32% { filter: brightness(1.25); } 33% { filter: brightness(.8); }
+  34% { filter: brightness(1); } 72% { filter: brightness(1.35) contrast(1.1); } 73% { filter: brightness(.6); } 74% { filter: brightness(1); }
+}
+.title-foot { position: absolute; left: 0; right: 0; bottom: calc(48px + var(--safe-bottom)); text-align: center; padding: 0 24px; }
+.title-foot .logo { font-size: 44px; line-height: 1; animation: rise 1.6s .4s ease both; }
+.title-foot .tap-begin { margin-top: 22px; }
+
+/* ---------- Memory surge: the past bleeding through ---------- */
+.surge.glitching { background: #000; }
+.glitch-stack { position: absolute; inset: -4%; animation: shiftDrift 3.4s ease-in-out forwards; }
+.glitch-stack .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.glitch-stack .g-base { filter: grayscale(.6) contrast(1.2) brightness(.7); animation: gBase 3.4s ease forwards; }
+.glitch-stack .g-r { mix-blend-mode: screen; filter: sepia(1) saturate(3) hue-rotate(-60deg) brightness(.55); opacity: .4; animation: gSliceA .9s steps(1) infinite; }
+.glitch-stack .g-c { mix-blend-mode: screen; filter: sepia(1) saturate(2.5) hue-rotate(200deg) brightness(.5); opacity: .35; animation: gSliceB 1.1s steps(1) infinite; }
+.shadow-sweep { position: absolute; inset: -20%; pointer-events: none;
+  background: radial-gradient(40% 30% at 30% 40%, rgba(0,0,0,.85), transparent 70%), radial-gradient(35% 40% at 75% 65%, rgba(0,0,0,.9), transparent 70%), radial-gradient(60% 60% at 50% 50%, transparent 30%, #000 85%);
+  animation: shadowMove 3.4s ease-in-out forwards; }
+.scanlines { position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.6) 0 1px, transparent 1px 3px); animation: scan .25s linear infinite; }
+.surge .blackout { position: absolute; inset: 0; background: #000; animation: blackout 3.4s ease forwards; pointer-events: none; }
+@keyframes gBase { 0% { opacity: 0; transform: scale(1.12); } 12% { opacity: 1; } 40% { transform: scale(1.04) skewX(-1deg); } 60% { transform: scale(1.06) skewX(1.5deg); } 100% { opacity: .85; transform: scale(1); } }
+@keyframes gSliceA {
+  0% { clip-path: inset(10% 0 70% 0); transform: translate(-14px, 0); } 20% { clip-path: inset(55% 0 20% 0); transform: translate(10px, 0); }
+  40% { clip-path: inset(0 0 0 0); transform: translate(-4px, 2px); } 60% { clip-path: inset(80% 0 4% 0); transform: translate(18px, 0); }
+  80% { clip-path: inset(30% 0 45% 0); transform: translate(-8px, 0); } }
+@keyframes gSliceB {
+  0% { clip-path: inset(65% 0 10% 0); transform: translate(12px, 0); } 25% { clip-path: inset(5% 0 80% 0); transform: translate(-16px, 0); }
+  50% { clip-path: inset(0 0 0 0); transform: translate(4px, -2px); } 75% { clip-path: inset(40% 0 35% 0); transform: translate(-10px, 0); } }
+@keyframes shiftDrift { 0% { transform: translate(0, 0); } 30% { transform: translate(-1.5%, .8%); } 55% { transform: translate(1.2%, -1%); } 100% { transform: translate(0, 0); } }
+@keyframes shadowMove { 0% { transform: translate(-8%, 4%) scale(1.1); opacity: 1; } 50% { transform: translate(6%, -5%) scale(1); opacity: .8; } 100% { transform: translate(0, 0) scale(1.05); opacity: .95; } }
+@keyframes scan { to { background-position: 0 3px; } }
+@keyframes blackout { 0% { opacity: 1; } 10% { opacity: 0; } 47% { opacity: 0; } 48% { opacity: .9; } 50% { opacity: 0; } 76% { opacity: 0; } 77% { opacity: .7; } 78% { opacity: 0; } 92% { opacity: 0; } 100% { opacity: 1; } }
+.surge.remembered { gap: 26px; padding: 0 28px; text-align: center; }
+.surge.remembered .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; filter: grayscale(.5) blur(3px); animation: fadeIn 1.2s ease both; }
+.surge.remembered .said { position: relative; font-family: var(--display); font-style: italic; font-size: 26px; line-height: 1.25; color: #f2eefc; text-shadow: 0 2px 18px #000; animation: rise 1s ease both; }
+.surge.remembered .btn { position: relative; animation: rise 1s .5s ease both; min-width: 220px; }
+@media (prefers-reduced-motion: reduce) { .orb-stage .orb, .orb-glow { animation: none; } }

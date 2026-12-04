@@ -57,3 +57,20 @@ export function formatDuration(ms: number): string {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
   return [h, m, sec].map((n) => String(n).padStart(2, '0')).join(':');
 }
+
+// Credits are bought with real money (~$1 = 600 credits). Soul can only be earned or converted from credits.
+export const CREDIT_PACKS = [
+  { id: 'credits_3000', credits: 3000, bonus: 0, price: '$4.99' },
+  { id: 'credits_6500', credits: 6000, bonus: 500, price: '$9.99', ribbon: 'Popular' },
+  { id: 'credits_13500', credits: 12000, bonus: 1500, price: '$19.99' },
+  { id: 'credits_35000', credits: 30000, bonus: 5000, price: '$49.99', ribbon: 'Best value' },
+  { id: 'credits_72000', credits: 60000, bonus: 12000, price: '$99.99' },
+  { id: 'credits_starter', credits: 1200, bonus: 1200, price: '$1.99', ribbon: 'Once only' },
+];
+
+/** Credits granted by a (dummy) purchase. The weekly pass grants its first day now. */
+export function productCredits(productId: string): number {
+  if (productId === 'pass_weekly') return 1000;
+  const p = CREDIT_PACKS.find((x) => x.id === productId);
+  return p ? p.credits + p.bonus : 0;
+}

@@ -780,6 +780,17 @@
       "refs": [],
       "sceneRefs": [],
       "size": "square"
+    },
+    {
+      "code": "ORB.1",
+      "group": "app",
+      "description": "Title screen: the collective memory orb alone on black.",
+      "prompt": "A single large faceted golden crystal sphere made of thousands of tiny glowing memory fragments, like the reference orb, floating dead centre on a pure black background. Inner amber light, faint violet rim glow, a few drifting gold motes. No room, no floor, no people, no text. Perfectly centered, the whole sphere visible with black space around it.",
+      "refs": [],
+      "sceneRefs": [
+        "orb"
+      ],
+      "size": "square"
     }
   ]
 }

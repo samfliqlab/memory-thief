@@ -177,6 +177,8 @@ export const ConfigSchema = z.object({
   crudeCostCredits: z.number(),
   firstCrudeFree: z.boolean(),
   fakeDoorGiftSoul: z.number(),
+  /** true: store taps complete a pretend purchase and grant the credits (no payment is taken). false: fake-door message. */
+  dummyPurchases: z.boolean(),
   inviteCooldownHours: z.number(),
   analytics: z.object({ endpoint: z.string(), batchSize: z.number(), posthogKey: z.string(), posthogHost: z.string() }),
   testMode: z.object({ compressPity: z.boolean(), softPityStart: z.number(), hardPity: z.number() }),

@@ -61,6 +61,5 @@ The pilot and the three Super Rare videos come from R2. They are transcoded to 7
 
 ## Known gaps
 
-- Pilot subtitle text comes from the supplied transcript; cue timing is interpolated inside each 30s block, so expect drift of about a second.
 - Shard copy is flagged `draft: true`.
 - The safe house invite scenes are placeholders.

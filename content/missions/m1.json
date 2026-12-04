@@ -6,7 +6,11 @@
   "lead": "brett",
   "goal": "Find out how Blackhood got in.",
   "lengthMinutes": 12,
-  "rewards": { "credits": 300, "soul": 0, "freeShardGuy": "brett" },
+  "rewards": {
+    "credits": 300,
+    "soul": 0,
+    "freeShardGuy": "brett"
+  },
   "caseProgress": "Brooklyn Bank breached. Memory residue stolen by a witch who deals Crude. Lead: Naird the Eye, the Bronx.",
   "teaser": "The Underworld. Tonight.",
   "countdownAfter": "34:20:00",
@@ -18,15 +22,70 @@
       "mode": "phone",
       "music": "theme",
       "steps": [
-        { "kind": "lockscreen", "time": "7:02 AM", "countdown": "46:00:00" },
-        { "kind": "msg", "from": "dispatch", "text": "Ewing, Bravetongue. Brooklyn Bank, 0900. Inspect for breach patterns. Report to the Mayor's office by noon." },
-        { "kind": "msg", "from": "brett", "text": "You up? I brought coffee. It's cold. I'm outside." },
-        { "kind": "msg", "from": "brett", "text": "Also you talked in your sleep. A lot." },
-        { "kind": "choice", "id": "m1.c1", "options": [
-          { "id": "a", "text": "What did I say?", "interest": { "brett": 2 }, "reply": { "from": "brett", "text": "A name. Not mine. Get dressed." } },
-          { "id": "b", "text": "Cold coffee is a crime, Bravetongue.", "interest": { "brett": 3 }, "reply": { "from": "brett", "text": "Then arrest me. After work." } },
-          { "id": "c", "text": "Coming.", "interest": { "brett": 1 }, "reply": { "from": "brett", "text": "Efficient. Terrifying." } }
-        ]}
+        {
+          "kind": "lockscreen",
+          "time": "7:02 AM",
+          "countdown": "46:00:00"
+        },
+        {
+          "kind": "msg",
+          "from": "dispatch",
+          "text": "Ewing, Bravetongue. Reports overnight: more memory banks broken into across the city."
+        },
+        {
+          "kind": "msg",
+          "from": "dispatch",
+          "text": "The collective memory itself has not been taken. Go to Brooklyn and speak to the keeper."
+        },
+        {
+          "kind": "msg",
+          "from": "brett",
+          "text": "You up? I brought coffee. It's cold. I'm outside."
+        },
+        {
+          "kind": "msg",
+          "from": "brett",
+          "text": "Also you talked in your sleep. A lot."
+        },
+        {
+          "kind": "choice",
+          "id": "m1.c1",
+          "options": [
+            {
+              "id": "a",
+              "text": "What did I say?",
+              "interest": {
+                "brett": 2
+              },
+              "reply": {
+                "from": "brett",
+                "text": "A name. Not mine. Get dressed."
+              }
+            },
+            {
+              "id": "b",
+              "text": "Cold coffee is a crime, Bravetongue.",
+              "interest": {
+                "brett": 3
+              },
+              "reply": {
+                "from": "brett",
+                "text": "Then arrest me. After work."
+              }
+            },
+            {
+              "id": "c",
+              "text": "Coming.",
+              "interest": {
+                "brett": 1
+              },
+              "reply": {
+                "from": "brett",
+                "text": "Efficient. Terrifying."
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -35,15 +94,50 @@
       "mode": "story",
       "music": "investigation",
       "steps": [
-        { "kind": "bg", "shot": "M1.01" },
-        { "kind": "line", "who": "nia_inner", "text": "Twelve hours ago I remembered kissing him. He doesn't remember anything." },
-        { "kind": "line", "who": "brett", "text": "You're staring. Do I have foam on my face?" },
-        { "kind": "choice", "id": "m1.c2", "options": [
-          { "id": "a", "text": "No. Just checking you're real.", "interest": { "brett": 3 }, "flags": ["honest"] },
-          { "id": "b", "text": "Yes. Left side.", "interest": { "brett": 2 }, "then": [
-            { "kind": "line", "who": "narration", "text": "He wipes the wrong side." }
-          ]}
-        ]}
+        {
+          "kind": "bg",
+          "shot": "M1.01"
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "Twelve hours ago I remembered kissing him. He doesn't remember anything."
+        },
+        {
+          "kind": "line",
+          "who": "brett",
+          "text": "You're staring. Do I have foam on my face?"
+        },
+        {
+          "kind": "choice",
+          "id": "m1.c2",
+          "options": [
+            {
+              "id": "a",
+              "text": "No. Just checking you're real.",
+              "interest": {
+                "brett": 3
+              },
+              "flags": [
+                "honest"
+              ]
+            },
+            {
+              "id": "b",
+              "text": "Yes. Left side.",
+              "interest": {
+                "brett": 2
+              },
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "narration",
+                  "text": "He wipes the wrong side."
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -52,13 +146,54 @@
       "mode": "story",
       "music": "investigation",
       "steps": [
-        { "kind": "bg", "shot": "M1.02" },
-        { "kind": "line", "who": "keeper", "text": "Nothing taken. Nothing! Well. Almost nothing." },
-        { "kind": "bg", "shot": "M1.03" },
-        { "kind": "line", "who": "narration", "text": "He points to a sealed drain under the orb. A crust of glittering residue rings it." },
-        { "kind": "line", "who": "keeper", "text": "Run-off. Old memories, the ones nobody needs. We drain it weekly. Last Tuesday, the drain was empty before we got to it." },
-        { "kind": "line", "who": "brett", "text": "Somebody stole memory waste?" },
-        { "kind": "line", "who": "nia_inner", "text": "I know what memory residue is for. Everyone Mateless knows. It's the base of Crude." }
+        {
+          "kind": "bg",
+          "shot": "M1.02"
+        },
+        {
+          "kind": "line",
+          "who": "keeper",
+          "text": "Nothing taken. Nothing! Well. Almost nothing."
+        },
+        {
+          "kind": "bg",
+          "shot": "M1.03"
+        },
+        {
+          "kind": "line",
+          "who": "narration",
+          "text": "He points to a sealed drain under the orb. A crust of glittering residue rings it."
+        },
+        {
+          "kind": "line",
+          "who": "keeper",
+          "text": "Run-off. Old memories, the ones nobody needs. We drain it weekly. Last Tuesday, the drain was empty before we got to it."
+        },
+        {
+          "kind": "line",
+          "who": "brett",
+          "text": "Somebody stole memory waste?"
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "I know what memory residue is for. It's the base of Crude."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "Crude is a witch's elixir. One glass and, for an hour, you feel what the Mated feel. Like someone out there was made for you."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "It's not illegal. It's just not something you admit to. The Mateless drink it in back rooms and never talk about it."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "I've been drinking it for two years. Brett doesn't know."
+        }
       ]
     },
     {
@@ -67,25 +202,44 @@
       "mode": "phone",
       "music": "investigation",
       "steps": [
-        { "kind": "evidence", "id": "m1.e1", "prompt": "Three clues. Inspect them in any order.", "clues": [
-          { "id": "vault_log", "title": "Vault log", "app": "notes", "kind": "log",
-            "lines": ["TUE 02:58  Night patrol, all clear", "TUE 03:13  VAULT LOCK OPENED", "TUE 03:13  Key used: NONE", "TUE 03:41  Vault lock closed", "TUE 09:00  Drain service: drain found EMPTY"],
-            "reveal": "Lock opened at 3:13 AM Tuesday. No key used." },
-          { "id": "drain_photo", "title": "Drain photo", "app": "photos", "kind": "photo", "shot": "M1.E1",
-            "reveal": "Purple scorch marks on the brass. Witch magic." },
-          { "id": "police_radio", "title": "Police radio", "app": "radio", "kind": "audio", "audio": "radio-m1",
-            "transcript": "All units, Brooklyn. Motorcycle, no plates, heading for the Bronx.",
-            "reveal": "Motorcycle, no plates, heading for the Bronx." }
-        ]},
-        { "kind": "msg", "from": "brett", "text": "So who's our thief?" },
-        { "kind": "deduction", "id": "m1.d1", "options": [
-          { "id": "a", "text": "A witch who deals in Crude. Bronx.", "correct": true, "interest": { "brett": 3 }, "bonus": { "credits": 100 } },
-          { "id": "b", "text": "Unthreaded. Blackhood again.", "reply": { "from": "brett", "text": "No witch in Blackhood's crew. Look again." } },
-          { "id": "c", "text": "An inside job. The keeper.", "then": [
-            { "kind": "line", "who": "narration", "text": "The keeper faints." },
-            { "kind": "msg", "from": "brett", "text": "Wrong, and now he's on the floor." }
-          ]}
-        ]}
+        {
+          "kind": "evidence",
+          "id": "m1.e1",
+          "prompt": "Three clues. Inspect them in any order.",
+          "clues": [
+            {
+              "id": "vault_log",
+              "title": "Vault log",
+              "app": "notes",
+              "kind": "log",
+              "lines": [
+                "TUE 02:58  Night patrol, all clear",
+                "TUE 03:13  VAULT LOCK OPENED",
+                "TUE 03:13  Key used: NONE",
+                "TUE 03:41  Vault lock closed",
+                "TUE 09:00  Drain service: drain found EMPTY"
+              ],
+              "reveal": "Lock opened at 3:13 AM Tuesday. No key used."
+            },
+            {
+              "id": "drain_photo",
+              "title": "Drain photo",
+              "app": "photos",
+              "kind": "photo",
+              "shot": "M1.E1",
+              "reveal": "Purple scorch marks on the brass. Witch magic."
+            },
+            {
+              "id": "police_radio",
+              "title": "Police radio",
+              "app": "radio",
+              "kind": "audio",
+              "audio": "radio-m1",
+              "transcript": "All units, Brooklyn. Motorcycle, no plates, heading for the Bronx.",
+              "reveal": "Motorcycle, no plates, heading for the Bronx."
+            }
+          ]
+        }
       ]
     },
     {
@@ -94,16 +248,125 @@
       "mode": "story",
       "music": "investigation",
       "steps": [
-        { "kind": "bg", "shot": "M1.04" },
-        { "kind": "line", "who": "brett", "text": "Three witches deal Crude in the Bronx. One of them is Naird the Eye." },
-        { "kind": "line", "who": "nia_inner", "text": "My stomach drops. I know that name. I've bought from him for two years." },
-        { "kind": "line", "who": "brett", "text": "Nia? You know him?" },
-        { "kind": "choice", "id": "m1.c3", "options": [
-          { "id": "a", "text": "Everyone knows him.", "flags": ["hid_naird"] },
-          { "id": "b", "text": "I've... bought from him.", "interest": { "brett": 2 }, "flags": ["told_brett"], "reply": { "from": "brett", "text": "Okay. Doesn't change anything." } }
-        ]},
-        { "kind": "line", "who": "brett", "text": "Either way, I can't go in there. Witch bars don't let elves past the door. Old war stuff." },
-        { "kind": "line", "who": "nia_inner", "text": "Then I'll go alone." }
+        {
+          "kind": "bg",
+          "shot": "M1.04"
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "Witch magic on the drain. A motorcycle with no plates, heading for the Bronx. Residue taken at 3 AM, with no key."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "Only one witch in the Bronx rides like that. Only one buys residue by the drain-load."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "Naird. The man who pours my Crude."
+        },
+        {
+          "kind": "line",
+          "who": "brett",
+          "text": "You've gone quiet. That's your 'I know something' face. Who took it?"
+        },
+        {
+          "kind": "choice",
+          "id": "m1.c3",
+          "prompt": "What do you tell Brett?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A Crude dealer. Naird the Eye, in the Bronx.",
+              "interest": {
+                "brett": 3
+              },
+              "bonus": {
+                "credits": 100
+              },
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "brett",
+                  "text": "Naird the Eye. That's a very specific name for a Guard who's never been to the Bronx."
+                },
+                {
+                  "kind": "choice",
+                  "id": "m1.c4",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "I've... bought from him.",
+                      "interest": {
+                        "brett": 2
+                      },
+                      "flags": [
+                        "told_brett"
+                      ],
+                      "then": [
+                        {
+                          "kind": "line",
+                          "who": "brett",
+                          "text": "Okay. Doesn't change anything."
+                        },
+                        {
+                          "kind": "line",
+                          "who": "nia_inner",
+                          "text": "He says it fast. Like he decided before I finished the sentence."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "b",
+                      "text": "Everyone in the Guard knows his name.",
+                      "flags": [
+                        "hid_naird"
+                      ],
+                      "then": [
+                        {
+                          "kind": "line",
+                          "who": "brett",
+                          "text": "Sure. Everyone."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "text": "Someone with witch magic. Somewhere in the Bronx.",
+              "flags": [
+                "hid_naird"
+              ],
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "brett",
+                  "text": "That narrows it to forty thousand witches. Three of them deal Crude. One is Naird the Eye."
+                },
+                {
+                  "kind": "line",
+                  "who": "nia_inner",
+                  "text": "He says the name like it's nothing. I keep my face very still."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "who": "brett",
+          "text": "Either way, I can't go in there. Witch bars don't let elves past the door. Old war stuff."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "Then I'll go alone."
+        }
       ]
     },
     {
@@ -112,12 +375,34 @@
       "mode": "story",
       "music": "theme",
       "steps": [
-        { "kind": "surge", "guy": "brett", "shot": "M1.F1", "flash": "Brett laughs at something off screen. The steps flicker into a different day. Sunlight. Same steps." },
-        { "kind": "bg", "shot": "M1.04" },
-        { "kind": "line", "who": "brett", "text": "You went somewhere just now." },
-        { "kind": "line", "who": "nia", "text": "I'm here." },
-        { "kind": "line", "who": "nia_inner", "text": "I'm not." },
-        { "kind": "end" }
+        {
+          "kind": "surge",
+          "guy": "brett",
+          "shot": "M1.F1",
+          "flash": "Brett laughs at something off screen. The steps flicker into a different day. Sunlight. Same steps."
+        },
+        {
+          "kind": "bg",
+          "shot": "M1.04"
+        },
+        {
+          "kind": "line",
+          "who": "brett",
+          "text": "You went somewhere just now."
+        },
+        {
+          "kind": "line",
+          "who": "nia",
+          "text": "I'm here."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "I'm not."
+        },
+        {
+          "kind": "end"
+        }
       ]
     }
   ]

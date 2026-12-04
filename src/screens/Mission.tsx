@@ -306,7 +306,7 @@ function MissionSummary() {
   const done = (to: 'hub' | 'wall' | 'endcard') => { set({ summary: null }); go(to); };
   return (
     <div className="summary">
-      <div className="kicker">{m.typeLabel} · complete</div>
+      <div className="kicker">{characters[m.lead].name} · complete</div>
       <h2>{m.title}</h2>
       <div className="card"><h4>Case progress</h4><div>{m.caseProgress}</div></div>
       <div className="rewards">

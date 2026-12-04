@@ -4,7 +4,7 @@ import type { Guy } from '../content/schema';
 import { newSave, type Save } from './save';
 import * as R from '../engine/runner';
 import { pull as gachaPull, addShard, mulberry32, type PullResult } from '../gacha/gacha';
-import { canAfford, convertToSoul, fakeDoorTap, skipTimer, spend } from '../economy/economy';
+import { canAfford, convertToSoul, earn, fakeDoorTap, productCredits, skipTimer, spend } from '../economy/economy';
 import { analytics, track } from '../analytics/analytics';
 
 const KEY = 'memory-thief.save.v1';
@@ -22,6 +22,7 @@ interface UI {
   toasts: Toast[];
   summary: { missionId: string; earned: Save['run'] extends infer T ? T extends { earned: infer E } ? E : never : never; shardId?: string } | null;
   fakeDoor: { granted: boolean } | null;
+  purchased: { productId: string; credits: number } | null;
 }
 
 interface State extends UI {
@@ -88,6 +89,7 @@ export const useGame = create<State>((set, get) => ({
   toasts: [],
   summary: null,
   fakeDoor: null,
+  purchased: null,
 
   set: (p) => set(p),
   go: (screen) => set({ screen, phoneApp: null }),
@@ -161,6 +163,12 @@ export const useGame = create<State>((set, get) => ({
   buyTap: (productId) => {
     const s = get().save;
     track('buy_tap', { product_id: productId, entry_point: get().storeEntry ?? 'unknown', soul_balance: s.wallet.soul, credit_balance: s.wallet.credits });
+    if (config.dummyPurchases) {
+      const credits = productCredits(productId);
+      track('purchase_dummy', { product_id: productId, credits });
+      set({ save: earn(s, { credits }), purchased: { productId, credits } });
+      return;
+    }
     const r = fakeDoorTap(s, config);
     set({ save: r.save, fakeDoor: { granted: r.granted } });
   },

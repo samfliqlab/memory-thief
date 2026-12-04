@@ -2,25 +2,19 @@ import { useState } from 'react';
 import { config } from '../content';
 import { useGame } from '../state/store';
 import { Coin, Gem } from '../components/Icons';
+import { CREDIT_PACKS } from '../economy/economy';
+import { audio } from '../audio/audio';
 
-// Credits are bought with real money (~$1 = 600 credits). Soul can only be earned or converted from credits.
-export const CREDIT_PACKS = [
-  { id: 'credits_3000', credits: 3000, bonus: 0, price: '$4.99' },
-  { id: 'credits_6500', credits: 6000, bonus: 500, price: '$9.99', ribbon: 'Popular' },
-  { id: 'credits_13500', credits: 12000, bonus: 1500, price: '$19.99' },
-  { id: 'credits_35000', credits: 30000, bonus: 5000, price: '$49.99', ribbon: 'Best value' },
-  { id: 'credits_72000', credits: 60000, bonus: 12000, price: '$99.99' },
-  { id: 'credits_starter', credits: 1200, bonus: 1200, price: '$1.99', ribbon: 'Once only' },
-];
 
 export function StoreSheet() {
   const entry = useGame((s) => s.storeEntry);
   const save = useGame((s) => s.save);
   const fake = useGame((s) => s.fakeDoor);
+  const bought = useGame((s) => s.purchased);
   const { set, buyTap, convert } = useGame.getState();
   const [amt, setAmt] = useState(1);
   if (!entry) return null;
-  const close = () => set({ storeEntry: null, fakeDoor: null });
+  const close = () => set({ storeEntry: null, fakeDoor: null, purchased: null });
   const per = config.creditsPerSoul;
   return (
     <div className="sheet-backdrop" onClick={close}>
@@ -35,13 +29,13 @@ export function StoreSheet() {
               <div className="orbs"><Coin /></div>
               <div className="amt">{(p.credits + p.bonus).toLocaleString()}</div>
               {p.bonus > 0 ? <div className="bonus">incl. {p.bonus.toLocaleString()} bonus</div> : <div className="bonus">&nbsp;</div>}
-              <button className="btn btn-primary price" onClick={() => buyTap(p.id)}>{p.price}</button>
+              <button className="btn btn-primary price" onClick={() => { audio.rare(); buyTap(p.id); }}>{p.price}</button>
             </div>
           ))}
         </div>
         <div className="pass">
           <h3>Memory Guard Pass</h3>
-          <button className="btn btn-primary" onClick={() => buyTap('pass_weekly')}>$7.99<small>/wk</small></button>
+          <button className="btn btn-primary" onClick={() => { audio.rare(); buyTap('pass_weekly'); }}>$7.99<small>/wk</small></button>
           <p>1,000 credits every day for 7 days (enough for 10 soul a day), plus a free Crude at the speakeasy.</p>
         </div>
         <div className="convert">
@@ -57,6 +51,16 @@ export function StoreSheet() {
         <div className="store-legal">Prices in USD. Purchases are non-refundable. Odds for memory pulls are shown on the Memory Wall.</div>
         <button className="btn btn-ghost btn-block" style={{ marginTop: 12 }} onClick={close}>Close</button>
       </div>
+      {bought && (
+        <div className="modal" onClick={(e) => { e.stopPropagation(); set({ purchased: null }); }}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h3>Purchase complete</h3>
+            <p><b className="cur-credit"><Coin /> +{bought.credits.toLocaleString()} credits</b> added to your wallet.</p>
+            <p className="fine">Test build: no payment was taken.</p>
+            <button className="btn btn-primary btn-block" onClick={() => set({ purchased: null })}>Done</button>
+          </div>
+        </div>
+      )}
       {fake && (
         <div className="modal" onClick={(e) => { e.stopPropagation(); set({ fakeDoor: null }); }}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>

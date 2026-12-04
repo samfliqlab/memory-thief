@@ -144,31 +144,44 @@ export function PullReveal() {
 export function SurgeFlow({ guy, shot, flash }: { guy: string; shot: string; flash: string }) {
   const save = useGame((s) => s.save);
   const { beginSurge, rerollFree, keepFree, set } = useGame.getState();
-  const [phase, setPhase] = useState<'breaking' | 'card' | 'flipped'>(save.pendingFree ? 'flipped' : 'breaking');
+  const [phase, setPhase] = useState<'breaking' | 'remembered' | 'card' | 'flipped'>(save.pendingFree ? 'flipped' : 'breaking');
   const [viewing, setViewing] = useState<string | null>(null);
   useEffect(() => {
     if (phase !== 'breaking') return;
     audio.duck('video', true);
     audio.surge();
     navigator.vibrate?.([30, 60, 30, 120, 60]);
-    const t = setTimeout(() => { beginSurge(); setPhase('card'); audio.duck('video', false); }, 3800);
+    const t = setTimeout(() => { beginSurge(); setPhase('remembered'); audio.duck('video', false); }, 3400);
     return () => { clearTimeout(t); audio.duck('video', false); };
   }, [phase, beginSurge]);
   const p = save.pendingFree;
   const shard = p ? shardById.get(p.shardId) : undefined;
   if (phase === 'breaking' || !shard) {
     return (
-      <div className="surge jitter">
-        <Shot code={shot} className="flash-img" />
-        <div className="breaking">A memory is breaking through</div>
-        <div className="flash-text">{flash}</div>
+      <div className="surge glitching" aria-label={flash}>
+        <div className="glitch-stack">
+          <Shot code={shot} className="g-base" />
+          <Shot code={shot} className="g-r" />
+          <Shot code={shot} className="g-c" />
+        </div>
+        <div className="shadow-sweep" />
+        <div className="scanlines" />
+        <div className="blackout" />
+      </div>
+    );
+  }
+  if (phase === 'remembered') {
+    return (
+      <div className="surge remembered">
+        <Shot code={shot} />
+        <div className="said">You remembered something<br />about {characters[guy].short}.</div>
+        <button className="btn btn-primary" onClick={() => { audio.tap(); setPhase('card'); }}>Pull the memory</button>
       </div>
     );
   }
   const owned = save.owned[shard.id];
   return (
     <div className="reveal">
-      <div className="label">Free memory · {characters[guy].name}</div>
       <ShardCard key={shard.id} shard={shard} flipped={phase === 'flipped'} level={owned ? owned.level + 1 : 1} isNew={!owned} onFlip={() => setPhase('flipped')} />
       {phase === 'card' && <div className="tap-begin">Tap to reveal</div>}
       {phase === 'flipped' && (
