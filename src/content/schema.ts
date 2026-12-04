@@ -207,6 +207,15 @@ export const ContactsSchema = z.object({
   seed: z.array(z.object({ from: CharacterId, text: z.string(), ts: z.string(), contactName: z.string().optional() })),
   radio: z.array(z.object({ id: z.string(), title: z.string(), audio: z.string(), transcript: z.string() })),
 });
+const SmallEx = z.object({ id: z.string(), them: z.string(), options: z.array(z.object({ text: z.string(), reply: z.string() })).length(2) });
+export const SmalltalkSchema = z.object({ _note: z.string().optional(), cooldownMinutes: z.number(), brett: z.array(SmallEx), naird: z.array(SmallEx), callum: z.array(SmallEx) });
+export const HintsSchema = z.object({
+  _note: z.string().optional(),
+  missions: z.record(z.string(), z.string()),
+  scenes: z.record(z.string(), z.string()),
+  steps: z.record(z.string(), z.string()),
+  screens: z.record(z.string(), z.string()),
+});
 export const SpeakeasySchema = z.object({ title: z.string(), shot: z.string(), draft: z.boolean().optional(), greetings: z.array(z.string()), firstFree: z.string() });
 export const ManifestSchema = z.object({
   style: z.string(),

@@ -55,6 +55,16 @@ function pushChat(save: Save, msg: ChatMsg, thread?: string): Save {
   return { ...save, run, phone };
 }
 
+/** Who Nia is texting in the current phone scene: the last contact who wrote in it. */
+function threadPartner(save: Save): string | undefined {
+  const chat = save.run?.chat ?? [];
+  for (let i = chat.length - 1; i >= 0; i--) {
+    const m = chat[i];
+    if (m.from !== 'nia' && m.kind !== 'system' && m.kind !== 'inner' && m.kind !== 'radio' && !['narration', 'nia_inner'].includes(m.from)) return m.from;
+  }
+  return undefined;
+}
+
 function addNote(save: Save, id: string, text: string): Save {
   if (save.phone.notes.some((n) => n.id === id)) return save;
   return { ...save, phone: { ...save.phone, notes: [...save.phone.notes, { id, text }] } };
@@ -123,7 +133,7 @@ function settle(save: Save, fx: Fx[]): Save {
       if (step.kind === 'voice') s = pushChat(s, { from: step.from, text: step.text, kind: 'voice', media: step.audio }, step.from);
       if (step.kind === 'photo') s = pushChat(s, { from: step.from, text: step.caption ?? '', kind: 'photo', media: step.shot }, step.from);
       if (step.kind === 'radio') s = pushChat(s, { from: 'dispatch', text: step.text, kind: 'radio', media: step.audio });
-      if (step.kind === 'line') s = pushChat(s, { from: step.who, text: step.text, kind: step.who === 'nia_inner' ? 'inner' : step.who === 'narration' ? 'system' : 'msg' }, ['nia_inner', 'narration'].includes(step.who) ? undefined : step.who);
+      if (step.kind === 'line') s = pushChat(s, { from: step.who, text: step.text, kind: step.who === 'nia_inner' ? 'inner' : step.who === 'narration' ? 'system' : 'msg' });
     }
     if (step.kind === 'lockscreen') s = { ...s, countdown: step.countdown };
     return s;
@@ -160,7 +170,7 @@ export function choose(save: Save, optionId: string): Result {
   if (!opt) throw new Error(`unknown option ${optionId}`);
   let s = save;
   const scene = currentScene(s)!;
-  if (scene.mode === 'phone') s = pushChat(s, { from: 'nia', text: opt.text });
+  if (scene.mode === 'phone') s = pushChat(s, { from: 'nia', text: opt.text }, threadPartner(s));
   fx.push({ type: 'choice', choiceId: step.id, optionId, correct: step.kind === 'deduction' ? !!opt.correct : opt.correct });
   if (step.kind === 'deduction' && !opt.correct) {
     s = { ...s, run: { ...s.run!, tried: { ...s.run!.tried, [step.id]: [...(s.run!.tried[step.id] ?? []), optionId] } } };

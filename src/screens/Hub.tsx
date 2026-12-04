@@ -98,7 +98,20 @@ export function HubScreen() {
             </div>
           ))}
         </div>
+        <ResetPrototype />
       </div>
     </div>
+  );
+}
+
+/** Start the story over (keeps the player id so analytics stay honest). Two taps, so it can't happen by accident. */
+function ResetPrototype() {
+  const [armed, setArmed] = useState(false);
+  const reset = useGame((s) => s.resetPrototype);
+  useEffect(() => { if (!armed) return; const t = setTimeout(() => setArmed(false), 4000); return () => clearTimeout(t); }, [armed]);
+  return (
+    <button className={`reset-proto ${armed ? 'armed' : ''}`} onClick={() => (armed ? reset() : setArmed(true))}>
+      {armed ? 'Tap again to erase all progress' : 'Reset prototype'}
+    </button>
   );
 }

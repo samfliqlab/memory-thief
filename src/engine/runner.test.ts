@@ -94,6 +94,14 @@ describe('choices, flags and rewards', () => {
     expect(r.save.wallet.credits).toBe(500 + 300 + 100);
   });
 
+  it('phone replies Nia picks land in that contact\'s thread', () => {
+    const r = play(newSave(0, 'p'), 'm1', first);
+    const brett = r.save.phone.threads.brett!;
+    expect(brett.some((m) => m.from === 'nia' && m.text === 'What did I say?')).toBe(true);
+    // story dialogue is not a text message
+    expect(brett.some((m) => m.text.startsWith('You\'re staring'))).toBe(false);
+  });
+
   it('m1: keeping the secret hides Naird and skips the bonus', () => {
     // last options: c1 c +1, c2 b +2, c3 b +0 = 3
     const r = play(newSave(0, 'p'), 'm1', last);

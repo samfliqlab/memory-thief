@@ -10,10 +10,12 @@ import configJson from '../../content/config.json';
 import safehouseJson from '../../content/safehouse.json';
 import idleJson from '../../content/phone/idle.json';
 import contactsJson from '../../content/phone/contacts.json';
+import smalltalkJson from '../../content/phone/smalltalk.json';
+import hintsJson from '../../content/hints.json';
 import speakeasyJson from '../../content/speakeasy.json';
 import manifestJson from '../../content/media-manifest.json';
 import {
-  MissionSchema, ShardsSchema, CharactersSchema, ConfigSchema, SafehouseSchema, IdleSchema, ContactsSchema,
+  MissionSchema, ShardsSchema, CharactersSchema, ConfigSchema, SafehouseSchema, IdleSchema, ContactsSchema, SmalltalkSchema, HintsSchema,
   SpeakeasySchema, ManifestSchema, type Mission, type Step, type Script, type Shard, type Guy, GUYS,
 } from './schema';
 
@@ -39,6 +41,8 @@ export const characters = parse('characters.json', CharactersSchema, charactersJ
 export const safehouse = parse('safehouse.json', SafehouseSchema, safehouseJson);
 export const idle = parse('phone/idle.json', IdleSchema, idleJson);
 export const contacts = parse('phone/contacts.json', ContactsSchema, contactsJson);
+export const hints = parse('hints.json', HintsSchema, hintsJson);
+export const smalltalk = parse('phone/smalltalk.json', SmalltalkSchema, smalltalkJson);
 export const speakeasy = parse('speakeasy.json', SpeakeasySchema, speakeasyJson);
 export const manifest = parse('media-manifest.json', ManifestSchema, manifestJson);
 

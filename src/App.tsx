@@ -6,6 +6,7 @@ import { MissionScreen } from './screens/Mission';
 import { StoreSheet } from './screens/Store';
 import { PullReveal } from './components/Shards';
 import { Toasts } from './components/Toasts';
+import { MemoryHint } from './components/MemoryHint';
 import { DebugPanel } from './screens/Debug';
 
 const CinematicScreen = lazy(() => import('./screens/Cinematic').then((m) => ({ default: m.CinematicScreen })));
@@ -33,6 +34,7 @@ export default function App() {
       </Suspense>
       <PullReveal />
       <StoreSheet />
+      <MemoryHint />
       <Toasts />
       <DebugPanel />
       <div className="landscape-block">Turn your phone upright to keep playing.</div>

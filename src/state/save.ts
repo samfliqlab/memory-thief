@@ -37,6 +37,10 @@ export interface Save {
   safehouse: { style: string | null; outfitsOwned: string[]; equipped: Partial<Record<Guy, string>>; lastInvite: Partial<Record<Guy, number>> };
   crudeCount: number;
   phone: { threads: Record<string, ChatMsg[]>; unread: Record<string, number>; notes: { id: string; text: string }[]; idleDelivered: string[]; seenClues: string[] };
+  /** Side chat: exchanges finished per guy, whether an opener is waiting, when the next one may arrive. */
+  small: { done: Record<string, number>; open: Record<string, boolean>; nextAt: Record<string, number> };
+  /** Nia's own free-text case notes. Private: never sent to analytics. */
+  myNotes: { id: string; text: string; at: number }[];
   countdown: string;
   actComplete: boolean;
   reminder: { phone: string; at: number } | null;
@@ -63,6 +67,8 @@ export function newSave(now = Date.now(), id: string = crypto.randomUUID()): Sav
     safehouse: { style: null, outfitsOwned: [], equipped: {}, lastInvite: {} },
     crudeCount: 0,
     phone: { threads: {}, unread: {}, notes: [], idleDelivered: [], seenClues: [] },
+    small: { done: {}, open: {}, nextAt: {} },
+    myNotes: [],
     countdown: '46:00:00',
     actComplete: false,
     reminder: null,

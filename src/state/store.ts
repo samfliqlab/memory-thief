@@ -6,6 +6,7 @@ import * as R from '../engine/runner';
 import { pull as gachaPull, addShard, mulberry32, type PullResult } from '../gacha/gacha';
 import { canAfford, convertToSoul, earn, fakeDoorTap, productCredits, skipTimer, spend } from '../economy/economy';
 import { analytics, track } from '../analytics/analytics';
+import * as Small from '../phone/smalltalk';
 
 const KEY = 'memory-thief.save.v1';
 
@@ -55,6 +56,11 @@ interface State extends UI {
   setStyle: (styleId: string) => void;
   signupReminder: (phone: string) => void;
   markRead: (contact: string) => void;
+  smallDeliver: () => void;
+  smallAnswer: (guy: Guy, option: 0 | 1) => void;
+  addMyNote: (text: string) => void;
+  deleteMyNote: (id: string) => void;
+  resetPrototype: () => void;
   // debug
   debug: { addSoul: (n: number) => void; addCredits: (n: number) => void; reset: () => void; skipTimers: () => void; jump: (id: string) => void; toggleTest: () => void };
 }
@@ -224,6 +230,33 @@ export const useGame = create<State>((set, get) => ({
     track('reminder_signup', { channel: 'sms', top_guy: top });
     set({ save: { ...s, reminder: { phone, at: Date.now() } } });
   },
+  smallDeliver: () => { const s = get().save; const n = Small.deliverOpeners(s, Date.now()); if (n !== s) set({ save: n }); },
+  smallAnswer: (guy, option) => {
+    const s = get().save;
+    const ex = Small.currentExchange(s, guy);
+    if (!ex) return;
+    track('smalltalk_reply', { guy, exchange_id: ex.id, option });
+    set({ save: Small.answer(s, guy, option, Date.now()) });
+  },
+  addMyNote: (text) => {
+    const t = text.trim();
+    if (!t) return;
+    const s = get().save;
+    // Length only: the note's text stays on the device.
+    track('my_note_add', { length: t.length });
+    set({ save: { ...s, myNotes: [{ id: `n${Date.now()}`, text: t.slice(0, 2000), at: Date.now() }, ...s.myNotes] } });
+  },
+  deleteMyNote: (id) => { const s = get().save; set({ save: { ...s, myNotes: s.myNotes.filter((n) => n.id !== id) } }); },
+  resetPrototype: () => {
+    // Fresh story, same player: keep id, install date and UTM so return-rate stays honest.
+    const old = get().save;
+    track('prototype_reset');
+    analytics.flush(true);
+    const fresh = { ...newSave(), playerId: old.playerId, installedAt: old.installedAt, utm: old.utm };
+    unsubscribePersist();
+    persist(fresh);
+    location.replace(location.pathname + location.search);
+  },
   markRead: (contact) => { const s = get().save; set({ save: { ...s, phone: { ...s.phone, unread: { ...s.phone.unread, [contact]: 0 } } } }); },
 
   debug: {
@@ -247,7 +280,7 @@ export const useGame = create<State>((set, get) => ({
 }));
 
 // Save after every change.
-useGame.subscribe((s, prev) => { if (s.save !== prev.save) persist(s.save); });
+const unsubscribePersist = useGame.subscribe((s, prev) => { if (s.save !== prev.save) persist(s.save); });
 
 /** Deliver idle messages for completed missions (called on session start). */
 export function deliverIdle() {
