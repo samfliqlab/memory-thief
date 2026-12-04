@@ -22,6 +22,8 @@ export type Step =
   | { kind: 'line'; who: CharacterId; text: string }
   | { kind: 'choice'; id: string; prompt?: string; options: ChoiceOption[] }
   | { kind: 'deduction'; id: string; prompt?: string; options: ChoiceOption[] }
+  /** Player picks the order: each option plays once, then the list comes back until all are used. */
+  | { kind: 'present'; id: string; prompt?: string; options: ChoiceOption[] }
   | { kind: 'imagePick'; id: string; prompt: string; target: string; options: { id: string; label: string; shot: string }[] }
   | { kind: 'msg'; from: CharacterId; text: string }
   | { kind: 'voice'; from: CharacterId; audio: string; text: string }
@@ -87,6 +89,7 @@ export const StepSchema: z.ZodType<Step> = z.lazy(() =>
     z.object({ kind: z.literal('choice'), id: z.string(), prompt: z.string().optional(), options: z.array(OptionSchema).min(2).max(4) }).strict(),
     z.object({ kind: z.literal('deduction'), id: z.string(), prompt: z.string().optional(), options: z.array(OptionSchema).min(2).max(4) }).strict()
       .refine((s) => s.options.filter((o) => o.correct).length === 1, 'deduction needs exactly one correct option'),
+    z.object({ kind: z.literal('present'), id: z.string(), prompt: z.string().optional(), options: z.array(OptionSchema).min(2).max(4) }).strict(),
     z.object({ kind: z.literal('imagePick'), id: z.string(), prompt: z.string(), target: z.string(),
       options: z.array(z.object({ id: z.string(), label: z.string(), shot: z.string() })).length(3) }).strict(),
     z.object({ kind: z.literal('msg'), from: CharacterId, text: z.string().min(1) }).strict(),
@@ -207,14 +210,24 @@ export const CharactersSchema = z.record(z.string(), z.object({
   name: z.string(), short: z.string(), accent: z.string(), avatar: z.string().optional(), species: z.string().optional(),
 }));
 
-export const OutfitSchema = z.object({ id: z.string(), label: z.string(), shot: z.string(), cost: z.number() });
 export const SafehouseSchema = z.object({
   room: z.object({ title: z.string(), baseShot: z.string() }),
-  styles: z.array(z.object({ id: z.string(), label: z.string(), shot: z.string() })),
-  outfits: z.record(Guy, z.array(OutfitSchema)),
   invites: z.record(Guy, z.object({ id: z.string(), title: z.string(), placeholder: z.boolean().optional(), scenes: z.array(SceneSchema) })),
 });
-export type Outfit = z.infer<typeof OutfitSchema>;
+
+/** Design (room) and Dress (guys): slots filled in order, three options each. See content/studio.json. */
+const StudioOption = z.object({ id: z.enum(['1', '2', '3']), label: z.string(), desc: z.string(),
+  price: z.object({ credits: z.number().int().positive().optional(), soul: z.number().int().positive().optional() }).strict()
+    .refine((p) => (p.credits ? 1 : 0) + (p.soul ? 1 : 0) === 1, 'price is credits or soul') }).strict();
+const StudioSlot = z.object({ id: z.string(), label: z.string(), options: z.array(StudioOption).length(3) }).strict();
+export const StudioSchema = z.object({
+  _note: z.string().optional(),
+  room: z.object({ title: z.string(), clayPrompt: z.string(), slots: z.array(StudioSlot).length(3) }).strict(),
+  dress: z.record(Guy, z.object({ code: z.string(), backdrop: z.string(), slots: z.array(StudioSlot).length(3) }).strict()),
+}).strict();
+export type Studio = z.infer<typeof StudioSchema>;
+export type StudioSlot = z.infer<typeof StudioSlot>;
+export type StudioOption = z.infer<typeof StudioOption>;
 
 export const IdleSchema = z.object({
   draft: z.boolean().optional(),

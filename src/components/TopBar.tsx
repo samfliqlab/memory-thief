@@ -30,7 +30,7 @@ export function TopBar({ onBack, title, currency = true, children }: { onBack?: 
   return (
     <div className="topbar">
       {onBack && <button className="icon-btn" aria-label="Back" onClick={onBack}><IconBack /></button>}
-      {title && <div style={{ fontFamily: 'var(--display)', fontSize: 22, fontWeight: 600 }}>{title}</div>}
+      {title && <div className="topbar-title">{title}</div>}
       <div className="spacer" />
       {children}
       {currency && <CurrencyBar />}

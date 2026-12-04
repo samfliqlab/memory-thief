@@ -153,27 +153,9 @@
           "feature": "safehouse"
         },
         {
-          "kind": "imagePick",
-          "id": "m3.p1",
-          "target": "safehouse_style",
-          "prompt": "Make it yours. Pick a style for the main room.",
-          "options": [
-            {
-              "id": "riverside",
-              "label": "Riverside Calm",
-              "shot": "SH.1"
-            },
-            {
-              "id": "velvet",
-              "label": "Velvet Noir",
-              "shot": "SH.2"
-            },
-            {
-              "id": "bloom",
-              "label": "Kyoto Bloom",
-              "shot": "SH.3"
-            }
-          ]
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "Dust sheets. Bare walls. The Guard calls it a safe house. I'm going to make it a home."
         },
         {
           "kind": "line",

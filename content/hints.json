@@ -14,12 +14,12 @@
     "m2.s1": "Brett can't follow you into a witch bar. Elves and witches have been feuding since the war.",
     "m2.s2": "The Underworld is Naird's speakeasy. Crude is served here like whisky. Elves are not welcome.",
     "m2.s3": "Naird runs the Crude trade in the Bronx. He flirts as easily as he lies. Watch what he doesn't say.",
-    "m2.s4": "Show him each piece of evidence and watch how he reacts. Then make your read. The right read earns you soul.",
+    "m2.s4": "Show him the evidence in any order you like and watch how he reacts to each. Then make your read. The right read earns you soul.",
     "m3.s3b": "Brett is with you. Decide how you want to approach Callum.",
     "m2.s5": "Crude can shake memories loose. Drinking it here is a risk. So is refusing him.",
     "m2.s7": "Naird has given you a lead. It points at your father.",
     "m3.s1": "Your father is the Mayor. He runs the city, and he never forgave you for being Mateless.",
-    "m3.s2": "This apartment is your safe house. It's yours. Pick a style. You can change it, and invite the guys over, from the hub.",
+    "m3.s2": "This apartment is your safe house. Later, from the hub, you can design it room by room and invite the guys over.",
     "m3.s3": "The Guard won't chase your leads, so chase them yourself. Callum Ortega is the city's expert on Blackhood.",
     "m3.s4": "Callum doesn't know you. You know he's your soulmate. Don't say that out loud.",
     "m3.s5": "His office is full of Blackhood. Notes, maps, photographs. He knows a lot. Maybe too much.",
@@ -35,13 +35,14 @@
     "exhibit": "Show him the evidence, then tap to see how he reacts.",
     "imagePick": "Pick the one that feels like home.",
     "notif": "A message just came in. Tap to read it.",
-    "end": "The case is closed for now. Tap to see what you earned."
+    "end": "The case is closed for now. Tap to see what you earned.",
+    "present": "Pick what to show him next. You'll get to show him everything, in the order you choose."
   },
   "screens": {
     "hub": "Your cases. Tap the glowing mission to play. The clock at the top is how long until the city forgets everything.",
     "wall": "Every shard is a version of your past with one of them. Pull with soul. Rare and Super Rare shards make his feelings grow faster.",
     "store": "Credits are Memory Guard pay. Convert them to soul to pull memories, or spend them dressing the guys in your safe house.",
-    "safehouse": "Your apartment. Restyle it, or invite one of them over. Dress him first, then see where the evening goes.",
+    "safehouse": "Your apartment. Design it one piece at a time: the first change is free. Or invite one of them over and pick what he wears.",
     "speakeasy": "Crude is a witch's elixir that makes you feel what the Mated feel. Here, one glass also shakes loose a memory of whoever you choose.",
     "endcard": "Act One is over. Leave your number and you'll hear the moment Act Two lands.",
     "phone": "Your phone. Messages from the guys, your case notes, and every clue you've found.",
@@ -50,6 +51,8 @@
     "phone.snap": "Snap! posts you've looked into. People share more than they mean to.",
     "phone.podcasts": "Episodes you've listened to for your cases.",
     "phone.radio": "Police scanner chatter. Sometimes the Guard hears things first.",
-    "phone.photos": "Evidence photos from your cases."
+    "phone.photos": "Evidence photos from your cases.",
+    "safehouse.design": "Pick a slot, then tap a swatch to preview it. Walls first, then floor, then sofa. Your first change is on the house.",
+    "safehouse.dress": "Dress him piece by piece: top, then trousers, then jacket. Anything you buy is his to keep."
   }
 }

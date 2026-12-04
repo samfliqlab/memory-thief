@@ -23,9 +23,9 @@ export interface EventFields {
   prototype_reset: Record<string, never>;
   timer_shown: { mission_id: string };
   timer_skip_tap: { mission_id: string };
-  safehouse_style: { style_id: string };
+  safehouse_style: { slot: string; option_id: string; credits_spent: number; soul_spent: number; free: boolean };
   safehouse_invite: { guy: string };
-  safehouse_outfit: { guy: string; outfit_id: string; credits_spent: number };
+  safehouse_outfit: { guy: string; slot: string; option_id: string; credits_spent: number; soul_spent: number; free: boolean };
   crude_order: { credits_spent: number; free: boolean };
   credits_to_soul: { soul: number; credits_spent: number };
   reminder_signup: { channel: 'sms'; top_guy: string };

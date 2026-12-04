@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
-import { characters, missionById, safehouse, config } from '../content';
+import { characters, missionById, config, studio } from '../content';
+import { dressShot, CLAY } from '../studio/studio';
 import type { Clue, Guy } from '../content/schema';
 import { useGame } from '../state/store';
 import type { ChatMsg } from '../state/save';
@@ -51,8 +52,7 @@ function inviteBg(scriptId: string): string | null {
   const guy = scriptId.startsWith('sh.') ? (scriptId.slice(3) as Guy) : null;
   if (!guy) return null;
   const save = useGame.getState().save;
-  const outfits = safehouse.outfits[guy];
-  return (outfits.find((o) => o.id === save.safehouse.equipped[guy]) ?? outfits[0]).shot;
+  return dressShot(studio.dress[guy].code, save.safehouse.dress[guy] ?? CLAY);
 }
 
 function StoryScene() {
@@ -63,8 +63,8 @@ function StoryScene() {
   const showCountdown = save.run!.scriptId === 'm3' && save.run!.sceneIdx === 0 && save.run!.pc < 4;
   let panel = null;
   if (step.kind === 'line') panel = <DialogueBox key={save.run!.lastStep} who={step.who} text={step.text} onNext={next} />;
-  else if (step.kind === 'choice' || step.kind === 'deduction') panel = (
-    <div className="dialogue-wrap"><ChoiceList key={save.run!.lastStep} prompt={step.prompt} options={step.options} disabled={save.run!.tried[step.id]} onPick={choose} /></div>
+  else if (step.kind === 'choice' || step.kind === 'deduction' || step.kind === 'present') panel = (
+    <div className="dialogue-wrap"><ChoiceList key={save.run!.lastStep} prompt={step.prompt} options={step.options} disabled={save.run!.tried[step.id]} used={step.kind === 'present'} onPick={choose} /></div>
   );
   else if (step.kind === 'exhibit') panel = <ClueSheet key={save.run!.lastStep} clue={step.clue} kicker={step.prompt} actionLabel="See how he reacts" onClose={next} />;
   else if (step.kind === 'imagePick') panel = <div className="dialogue-wrap"><ImagePick prompt={step.prompt} options={step.options} onPick={pickImage} /></div>;
@@ -159,7 +159,7 @@ function TabbedChat({ time }: { time: string }) {
   const active = tab ?? latest;
   const countFor = (k: string) => run.chat.filter((m) => chatKey(m) === k).length;
   useEffect(() => { setSeen((s) => ({ ...s, [active]: countFor(active) })); });
-  const isChoice = step.kind === 'choice' || step.kind === 'deduction';
+  const isChoice = step.kind === 'choice' || step.kind === 'deduction' || step.kind === 'present';
   return (
     <div className="phone-shell inmission">
       <StatusBar time={time} />
@@ -178,7 +178,7 @@ function TabbedChat({ time }: { time: string }) {
       </div>
       <ChatLog key={run.sceneIdx} filter={active} />
       {isChoice && (active === latest ? (
-        <div className="reply-bar"><ChoiceList key={run.lastStep} prompt={step.prompt} options={step.options} disabled={run.tried[step.id]} onPick={choose} /></div>
+        <div className="reply-bar"><ChoiceList key={run.lastStep} prompt={step.prompt} options={step.options} disabled={run.tried[step.id]} used={step.kind === 'present'} onPick={choose} /></div>
       ) : (
         <div className="reply-bar"><button className="choice" onClick={() => setTab(latest)}>Reply to {characters[latest]?.short ?? latest} →</button></div>
       ))}

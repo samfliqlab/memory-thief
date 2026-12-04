@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { missions, inviteScripts, shards } from '../content';
 import { newSave, type Save } from '../state/save';
-import { missionPerks, mulberry32 } from '../gacha/gacha';
+import { commonBonus, missionPerks, mulberry32 } from '../gacha/gacha';
 import * as R from './runner';
 
 /** Play a script to the end, choosing with `pick`. Returns the final save and every step seen. */
@@ -16,7 +16,7 @@ function play(save: Save, id: string, pick: (opts: string[], tried: string[]) =>
     if (!step || step.kind === 'end') return { save: R.finishScript(s).save, seen, endStep: step };
     seen.push(step.kind);
     switch (step.kind) {
-      case 'choice': case 'deduction': {
+      case 'choice': case 'deduction': case 'present': {
         const tried = s.run!.tried[step.id] ?? [];
         s = R.choose(s, pick(step.options.map((o) => o.id).filter((o) => !tried.includes(o)), tried)).save;
         break;
@@ -59,7 +59,8 @@ describe('the free shard', () => {
         let s = R.startScript(newSave(0, 'p'), m.id).save;
         while (R.currentStep(s)?.kind !== 'surge') {
           const step = R.currentStep(s)!;
-          if (step.kind === 'choice' || step.kind === 'deduction') s = R.choose(s, step.options.find((o) => o.correct)?.id ?? step.options[0].id).save;
+          if (step.kind === 'present') s = R.choose(s, step.options.find((o) => !(s.run!.tried[step.id] ?? []).includes(o.id))!.id).save;
+          else if (step.kind === 'choice' || step.kind === 'deduction') s = R.choose(s, step.options.find((o) => o.correct)?.id ?? step.options[0].id).save;
           else if (step.kind === 'evidence') { for (const c of step.clues) s = R.openClue(s, c.id).save; s = R.next(s).save; }
           else if (step.kind === 'imagePick') s = R.pickImage(s, step.options[0].id).save;
           else s = R.next(s).save;
@@ -85,8 +86,10 @@ describe('save and resume', () => {
   });
 });
 
-/** Credits the M1 free shard pays on its own mission (it is kept before the mission ends). */
-const perkCredits = (s: Save) => missionPerks(s.owned, 'brett', shards, { credits: 300, soul: 0 }).reduce((a, p) => a + p.amount, 0);
+/** Credits the M1 free shard pays: its mission multiplier, or (a new common) its one-time flat bonus. */
+const perkCredits = (s: Save) =>
+  missionPerks(s.owned, 'brett', shards, { credits: 300, soul: 0 }).reduce((a, p) => a + p.amount, 0) +
+  commonBonus(Object.keys(s.owned).map((id) => ({ shard: shards.find((x) => x.id === id)!, isNew: true }))).reduce((a, p) => a + p.amount, 0);
 
 describe('choices, flags and rewards', () => {
   it('m1: naming Naird earns the bonus; confessing sets told_brett', () => {
@@ -121,10 +124,10 @@ describe('choices, flags and rewards', () => {
     expect(r.save.phone.notes.some((n) => n.text.includes('Ask the Mayor'))).toBe(true);
   });
 
-  it('m3: unlocks the safe house, sets the room style and ends Act One', () => {
+  it('m3: unlocks the safe house (still clay) and ends Act One', () => {
     const r = play(newSave(0, 'p'), 'm3', first);
     expect(r.save.unlocked.safehouse).toBe(true);
-    expect(r.save.safehouse.style).toBe('riverside');
+    expect(r.save.safehouse.design).toBe('000');
     expect(r.save.actComplete).toBe(true);
     expect(r.endStep).toMatchObject({ kind: 'end', actEnd: true });
   });
@@ -137,5 +140,31 @@ describe('choices, flags and rewards', () => {
     const lineAt = (save: Save) => { let s = R.startScript(save, 'sh.brett').save; s = R.next(R.next(s).save).save; return (R.currentStep(s) as { text: string }).text; };
     expect(lineAt({ ...base, flags: { told_brett: true } })).toMatch(/truth on those steps/);
     expect(lineAt(base)).toMatch(/when you're in trouble/);
+  });
+});
+
+describe('presenting evidence', () => {
+  it('m2: the player picks the order and must show every piece before the read', () => {
+    let s = R.startScript(newSave(0, 'p'), 'm2').save;
+    for (let g = 0; g < 500 && R.currentStep(s)?.kind !== 'present'; g++) {
+      const st = R.currentStep(s)!;
+      s = st.kind === 'choice' ? R.choose(s, st.options[0].id).save : R.next(s).save;
+    }
+    const step = R.currentStep(s)!;
+    if (step.kind !== 'present') throw new Error('no present step');
+    const order = ['vault_log', 'drain_photo', 'police_radio'];
+    const shown: string[] = [];
+    for (const id of order) {
+      s = R.choose(s, id).save;
+      while (R.currentStep(s)?.kind === 'exhibit' || R.currentStep(s)?.kind === 'line') {
+        const st = R.currentStep(s)!;
+        if (st.kind === 'exhibit') shown.push(st.clue.id);
+        s = R.next(s).save;
+      }
+      if (shown.length < 3) expect(R.currentStep(s)?.kind).toBe('present');
+    }
+    expect(shown).toEqual(order);
+    const after = R.currentStep(s)!;
+    expect(after.kind === 'choice' && after.id).toBe('m2.c4');
   });
 });

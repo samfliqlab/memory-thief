@@ -105,8 +105,8 @@ export interface PerkPayout { shardId: string; currency: 'credits' | 'soul'; amo
 
 /**
  * Extra mission pay from a guy's owned shards, for his own missions only.
- * Per currency the strongest multiplier counts (×2 from a super rare beats any rare %),
- * and every owned earning common adds its flat credits.
+ * Per currency the strongest multiplier counts (×2 from a super rare beats any rare %).
+ * Commons never pay here: their flat credits are a one-time bonus (see commonBonus).
  */
 export function missionPerks(owned: Record<string, OwnedShard>, guy: Guy, pool: Shard[], base: { credits: number; soul: number }): PerkPayout[] {
   const out: PerkPayout[] = [];
@@ -123,8 +123,10 @@ export function missionPerks(owned: Record<string, OwnedShard>, guy: Guy, pool: 
       if (amount > 0) out.push({ shardId: best.id, currency, amount });
     }
   }
-  for (const s of pool) {
-    if (s.guy === guy && owned[s.id] && s.perk?.flat) out.push({ shardId: s.id, currency: 'credits', amount: s.perk.flat });
-  }
   return out;
+}
+
+/** One-time credits for newly found commons that carry a flat bonus. Duplicates pay nothing. */
+export function commonBonus(found: { shard: Shard; isNew: boolean }[]): PerkPayout[] {
+  return found.flatMap((f) => (f.isNew && f.shard.perk?.flat ? [{ shardId: f.shard.id, currency: 'credits' as const, amount: f.shard.perk.flat }] : []));
 }

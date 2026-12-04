@@ -11,11 +11,12 @@ import safehouseJson from '../../content/safehouse.json';
 import idleJson from '../../content/phone/idle.json';
 import contactsJson from '../../content/phone/contacts.json';
 import smalltalkJson from '../../content/phone/smalltalk.json';
+import studioJson from '../../content/studio.json';
 import hintsJson from '../../content/hints.json';
 import speakeasyJson from '../../content/speakeasy.json';
 import manifestJson from '../../content/media-manifest.json';
 import {
-  MissionSchema, ShardsSchema, CharactersSchema, ConfigSchema, SafehouseSchema, IdleSchema, ContactsSchema, SmalltalkSchema, HintsSchema,
+  MissionSchema, ShardsSchema, CharactersSchema, ConfigSchema, SafehouseSchema, IdleSchema, ContactsSchema, SmalltalkSchema, HintsSchema, StudioSchema,
   SpeakeasySchema, ManifestSchema, type Mission, type Step, type Script, type Shard, type Guy, GUYS,
 } from './schema';
 
@@ -43,6 +44,7 @@ export const idle = parse('phone/idle.json', IdleSchema, idleJson);
 export const contacts = parse('phone/contacts.json', ContactsSchema, contactsJson);
 export const hints = parse('hints.json', HintsSchema, hintsJson);
 export const smalltalk = parse('phone/smalltalk.json', SmalltalkSchema, smalltalkJson);
+export const studio = parse('studio.json', StudioSchema, studioJson);
 export const speakeasy = parse('speakeasy.json', SpeakeasySchema, speakeasyJson);
 export const manifest = parse('media-manifest.json', ManifestSchema, manifestJson);
 
@@ -63,7 +65,7 @@ export function* walkSteps(steps: Step[]): Generator<Step> {
   for (const s of steps) {
     yield s;
     if (s.kind === 'if') { yield* walkSteps(s.then); if (s.else) yield* walkSteps(s.else); }
-    if (s.kind === 'choice' || s.kind === 'deduction') for (const o of s.options) if (o.then) yield* walkSteps(o.then);
+    if (s.kind === 'choice' || s.kind === 'deduction' || s.kind === 'present') for (const o of s.options) if (o.then) yield* walkSteps(o.then);
   }
 }
 
@@ -82,7 +84,7 @@ export function crossCheck(): string[] {
         if (c.shot && !shotInfo.has(c.shot)) problems.push(`${where}: clue shot ${c.shot} missing from manifest`);
         for (const p of c.posts ?? []) if (!shotInfo.has(p.shot)) problems.push(`${where}: post shot ${p.shot} missing from manifest`);
       }
-      if (step.kind === 'choice' || step.kind === 'deduction') {
+      if (step.kind === 'choice' || step.kind === 'deduction' || step.kind === 'present') {
         if (choiceIds.has(step.id)) problems.push(`${where}: duplicate choice id ${step.id}`);
         choiceIds.add(step.id);
         for (const o of step.options) if (o.goto && !sceneIds.has(o.goto)) problems.push(`${where}: goto ${o.goto} is not a scene in ${script.id}`);
@@ -90,6 +92,5 @@ export function crossCheck(): string[] {
     }
   }
   for (const s of shards) if (s.media.image && !shotInfo.has(s.media.image)) problems.push(`shard ${s.id}: image ${s.media.image} missing from manifest`);
-  for (const g of GUYS) for (const o of safehouse.outfits[g] ?? []) if (!shotInfo.has(o.shot)) problems.push(`outfit ${o.id}: shot missing from manifest`);
   return problems;
 }

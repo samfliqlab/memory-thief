@@ -33,7 +33,8 @@ export function PerkBadge({ shard, small = false }: { shard: Shard; small?: bool
 export function PerkNote({ shard }: { shard: Shard }) {
   const label = perkLabel(shard.perk);
   if (!label || !shard.perk) return null;
-  return <div className="perk-note">{shard.perk.currency === 'soul' ? <Gem /> : <Coin />} {label} on {NAME[shard.guy]}'s missions</div>;
+  const when = shard.perk.flat ? 'once, when you first find it' : `on ${NAME[shard.guy]}'s missions`;
+  return <div className="perk-note">{shard.perk.currency === 'soul' ? <Gem /> : <Coin />} {label} {when}</div>;
 }
 
 /** Card that flips from its back to the shard, with a tier glow. */

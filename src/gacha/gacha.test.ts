@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { config, shards } from '../content';
 import type { Config } from '../content/schema';
-import { addShard, missionPerks, mulberry32, pull, rollFreeShard, rollTier, superRareChance } from './gacha';
+import { addShard, commonBonus, missionPerks, mulberry32, pull, rollFreeShard, rollTier, superRareChance } from './gacha';
 
 const fresh = () => ({ sinceSuperRare: 0, sinceRare: 0 });
 
@@ -118,14 +118,15 @@ describe('duplicates and multipliers', () => {
     expect((owned as Record<string, { level: number }>)[s.id].level).toBe(config.maxShardLevel);
   });
 
-  it('perks pay only on the guy\'s own missions; strongest multiplier per currency; commons add flat credits', () => {
+  it('perks pay only on the guy\'s own missions; strongest multiplier per currency; commons never pay on missions', () => {
     const by = (id: string) => shards.find((x) => x.id === id)!;
     const own = (...ids: string[]) => ids.reduce((o, id) => addShard(o, by(id), config).owned, {} as Record<string, { level: number; at: number }>);
     // sb09 +8% credits, sb10 +35% credits, sb01 +6 flat credits
     expect(missionPerks(own('sb09', 'sb10', 'sb01'), 'brett', shards, { credits: 300, soul: 0 })).toEqual([
       { shardId: 'sb10', currency: 'credits', amount: 105 },
-      { shardId: 'sb01', currency: 'credits', amount: 6 },
     ]);
+    // commons pay their flat credits once, only when new
+    expect(commonBonus([{ shard: by('sb01'), isNew: true }, { shard: by('sb01'), isNew: false }, { shard: by('sb09'), isNew: true }])).toEqual([{ shardId: 'sb01', currency: 'credits', amount: 6 }]);
     // a super rare's ×2 beats any rare %
     expect(missionPerks(own('sb10', 'sb12'), 'brett', shards, { credits: 300, soul: 0 })).toEqual([{ shardId: 'sb12', currency: 'credits', amount: 300 }]);
     // nothing for another guy's mission, and nothing on a currency the mission doesn't pay

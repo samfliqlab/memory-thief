@@ -4,7 +4,7 @@ import { config, shards, scriptById, missionById } from '../content';
 import type { Guy, Scene, Script, LeafStepKind } from './types';
 import type { ChatMsg, RunState, Save } from '../state/save';
 import { program, type Instr, type LeafStep } from './compile';
-import { missionPerks, rollFreeShard, addShard, type Rng } from '../gacha/gacha';
+import { missionPerks, commonBonus, rollFreeShard, addShard, type Rng } from '../gacha/gacha';
 import { earn, spend, startNextTimer } from '../economy/economy';
 
 export type Fx =
@@ -25,7 +25,7 @@ export type Fx =
 export interface Result { save: Save; fx: Fx[] }
 
 /** Steps that wait for the player. Everything else runs instantly. */
-const INTERACTIVE = new Set<LeafStepKind>(['line', 'msg', 'voice', 'photo', 'radio', 'lockscreen', 'notif', 'choice', 'deduction', 'imagePick', 'evidence', 'exhibit', 'surge', 'end']);
+const INTERACTIVE = new Set<LeafStepKind>(['line', 'msg', 'voice', 'photo', 'radio', 'lockscreen', 'notif', 'choice', 'deduction', 'present', 'imagePick', 'evidence', 'exhibit', 'surge', 'end']);
 
 export function getScript(id: string): Script {
   const s = scriptById(id);
@@ -116,6 +116,13 @@ function settle(save: Save, fx: Fx[]): Save {
     }
     if (ins.op === 'jump') { s = { ...s, run: { ...run, pc: ins.to } }; continue; }
     if (ins.op === 'retry') { s = { ...s, run: { ...run, pc: ins.to } }; continue; }
+    if (ins.op === 'again') {
+      const list = prog[ins.to] as Extract<Instr, { op: 'step' }>;
+      const st = list.step as Extract<LeafStep, { kind: 'present' }>;
+      const done = (run.tried[st.id] ?? []).length >= st.options.length;
+      s = { ...s, run: { ...run, pc: done ? list.after! : ins.to } };
+      continue;
+    }
     if (ins.op === 'ifNot') { s = { ...s, run: { ...run, pc: s.flags[ins.flag] ? run.pc + 1 : ins.to } }; continue; }
     if (ins.op === 'gotoScene') {
       const idx = script.scenes.findIndex((sc) => sc.id === ins.scene);
@@ -170,7 +177,7 @@ export function next(save: Save): Result {
 export function choose(save: Save, optionId: string): Result {
   const fx: Fx[] = [];
   const ins = currentInstr(save);
-  if (!ins || (ins.step.kind !== 'choice' && ins.step.kind !== 'deduction')) throw new Error('not at a choice');
+  if (!ins || (ins.step.kind !== 'choice' && ins.step.kind !== 'deduction' && ins.step.kind !== 'present')) throw new Error('not at a choice');
   const step = ins.step;
   const opt = step.options.find((o) => o.id === optionId);
   if (!opt) throw new Error(`unknown option ${optionId}`);
@@ -178,7 +185,7 @@ export function choose(save: Save, optionId: string): Result {
   const scene = currentScene(s)!;
   if (scene.mode === 'phone') s = pushChat(s, { from: 'nia', text: opt.text }, threadPartner(s));
   fx.push({ type: 'choice', choiceId: step.id, optionId, correct: step.kind === 'deduction' ? !!opt.correct : opt.correct });
-  if (step.kind === 'deduction' && !opt.correct) {
+  if ((step.kind === 'deduction' && !opt.correct) || step.kind === 'present') {
     s = { ...s, run: { ...s.run!, tried: { ...s.run!.tried, [step.id]: [...(s.run!.tried[step.id] ?? []), optionId] } } };
   }
   s = applyInterest(s, opt.interest, fx);
@@ -216,7 +223,6 @@ export function pickImage(save: Save, optionId: string): Result {
   if (step?.kind !== 'imagePick') throw new Error('not at imagePick');
   const opt = step.options.find((o) => o.id === optionId)!;
   let s: Save = { ...save, run: { ...save.run!, bg: opt.shot } };
-  if (step.target === 'safehouse_style') s = { ...s, safehouse: { ...s.safehouse, style: optionId } };
   fx.push({ type: 'imagePick', target: step.target, optionId });
   const r = next(s);
   return { save: r.save, fx: [...fx, ...r.fx] };
@@ -255,8 +261,11 @@ export function keepFree(save: Save, now = Date.now()): Result {
   if (!p) throw new Error('no pending shard');
   const shard = shards.find((x) => x.id === p.shardId)!;
   const added = addShard(save.owned, shard, config, now);
-  const s: Save = { ...save, owned: added.owned, pendingFree: null, run: save.run ? { ...save.run, freeShard: shard.id } : null };
-  return next(s);
+  let s: Save = { ...save, owned: added.owned, pendingFree: null, run: save.run ? { ...save.run, freeShard: shard.id } : null };
+  const bonus = commonBonus([{ shard, isNew: added.isNew }]);
+  for (const b of bonus) s = earn(s, { credits: b.amount });
+  const r = next(s);
+  return { save: r.save, fx: [...bonus.map((b) => ({ type: 'perk' as const, ...b })), ...r.fx] };
 }
 
 // ---- End of a script ----

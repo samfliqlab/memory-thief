@@ -1,9 +1,10 @@
 import { create } from 'zustand';
-import { config, shards, idle, missionById } from '../content';
+import { config, shards, idle, missionById, studio } from '../content';
+import * as Studio from '../studio/studio';
 import type { Guy } from '../content/schema';
 import { newSave, type Save } from './save';
 import * as R from '../engine/runner';
-import { pull as gachaPull, addShard, mulberry32, type PullResult } from '../gacha/gacha';
+import { pull as gachaPull, addShard, commonBonus, mulberry32, type PullResult } from '../gacha/gacha';
 import { canAfford, convertToSoul, earn, fakeDoorTap, productCredits, skipTimer, spend } from '../economy/economy';
 import { analytics, track } from '../analytics/analytics';
 import * as Small from '../phone/smalltalk';
@@ -18,6 +19,7 @@ interface UI {
   screen: Screen;
   storeEntry: string | null;      // open store sheet (null = closed)
   phoneApp: string | null;        // app opened from the hub phone
+  sub: string | null;             // sub-view of a screen (safe house: design / dress), for the Memory's hints
   reveal: { results: PullResult[]; source: 'wall' | 'speakeasy' } | null;
   viewing: string | null;         // shard id in the full viewer
   toasts: Toast[];
@@ -51,9 +53,8 @@ interface State extends UI {
   skipTimer: (missionId: string) => void;
   pull: (count: 1 | 10) => boolean;
   orderCrude: () => boolean;
-  buyOutfit: (guy: Guy, outfitId: string, cost: number) => boolean;
-  equip: (guy: Guy, outfitId: string) => void;
-  setStyle: (styleId: string) => void;
+  /** Design ('room') or Dress (a guy): put option optId in slot i, paying if needed. False = can't afford (store opens). */
+  placePiece: (owner: 'room' | Guy, i: number, optId: string) => boolean;
   signupReminder: (phone: string) => void;
   markRead: (contact: string) => void;
   smallDeliver: () => void;
@@ -65,10 +66,16 @@ interface State extends UI {
   debug: { addSoul: (n: number) => void; addCredits: (n: number) => void; reset: () => void; skipTimers: () => void; jump: (id: string) => void; toggleTest: () => void };
 }
 
+/** Keep only the current safe-house fields from an older save (the old style / outfit fields are dropped). */
+function pick(sh: Partial<Save['safehouse']> | undefined): Partial<Save['safehouse']> {
+  if (!sh || typeof sh.design !== 'string') return {};
+  return sh;
+}
+
 function load(): Save {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw) as Save; if (s.v === 1) return { ...newSave(), ...s }; }
+    if (raw) { const s = JSON.parse(raw) as Save; if (s.v === 1) { const d = newSave(); return { ...d, ...s, safehouse: { ...d.safehouse, lastInvite: s.safehouse?.lastInvite ?? {}, ...pick(s.safehouse) } }; } }
   } catch { /* corrupted or blocked storage: start fresh */ }
   const s = newSave();
   try {
@@ -81,6 +88,17 @@ function load(): Save {
 function persist(s: Save) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ } }
 
 let toastId = 0;
+
+/** New commons with a flat bonus pay their credits once, with a toast at the top. */
+function payCommons(save: Save, results: PullResult[], toast: (t: string, a?: string) => void): Save {
+  let s = save;
+  for (const b of commonBonus(results)) {
+    s = earn(s, { credits: b.amount });
+    const sh = shards.find((x) => x.id === b.shardId);
+    setTimeout(() => toast(`${sh?.title ?? 'Memory'}  +${b.amount} credits`, ACCENT[sh?.guy ?? '']), 2200);
+  }
+  return s;
+}
 const ACCENT: Record<string, string> = { brett: 'var(--brett)', naird: 'var(--naird)', callum: 'var(--callum)' };
 const NAME: Record<string, string> = { brett: 'Brett', naird: 'Naird', callum: 'Callum' };
 
@@ -90,6 +108,7 @@ export const useGame = create<State>((set, get) => ({
   screen: 'title',
   storeEntry: null,
   phoneApp: null,
+  sub: null,
   reveal: null,
   viewing: null,
   toasts: [],
@@ -122,7 +141,6 @@ export const useGame = create<State>((set, get) => ({
         case 'bonus': t([f.credits ? `+${f.credits} credits` : '', f.soul ? `+${f.soul} soul` : ''].filter(Boolean).join('  ')); break;
         case 'unlock': t(f.feature === 'safehouse' ? 'Safe house unlocked' : 'The Underworld speakeasy is open to you'); break;
         case 'note': t('Case notes updated'); break;
-        case 'imagePick': if (f.target === 'safehouse_style') track('safehouse_style', { style_id: f.optionId }); break;
       }
     }
   },
@@ -201,7 +219,7 @@ export const useGame = create<State>((set, get) => ({
     const cost = count === 10 ? config.tenPullCostSoul : config.pullCostSoul;
     if (s.wallet.soul < cost) { get().openStore('pull_no_soul'); return false; }
     const r = gachaPull({ pity: s.pity, owned: s.owned }, count, shards, config, Math.random, s.settings.testMode);
-    const save = { ...spend(s, { soul: cost }), pity: r.pity, owned: r.owned };
+    const save = payCommons({ ...spend(s, { soul: cost }), pity: r.pity, owned: r.owned }, r.results, get().toast);
     track('pull', { count, soul_spent: cost, credits_spent: 0, source: 'wall', results: r.results.map((x) => ({ id: x.shard.id, tier: x.tier, new: x.isNew })), pity_count: r.pity.sinceSuperRare });
     set({ save, reveal: { results: r.results, source: 'wall' } });
     return true;
@@ -212,21 +230,23 @@ export const useGame = create<State>((set, get) => ({
     const cost = free ? 0 : config.crudeCostCredits;
     if (s.wallet.credits < cost) { get().openStore('speakeasy_no_credits'); return false; }
     const r = gachaPull({ pity: s.pity, owned: s.owned }, 1, shards, config, Math.random, s.settings.testMode);
-    const save = { ...spend(s, { credits: cost }), pity: r.pity, owned: r.owned, crudeCount: s.crudeCount + 1 };
+    const save = payCommons({ ...spend(s, { credits: cost }), pity: r.pity, owned: r.owned, crudeCount: s.crudeCount + 1 }, r.results, get().toast);
     track('crude_order', { credits_spent: cost, free });
     track('pull', { count: 1, soul_spent: 0, credits_spent: cost, source: 'speakeasy', results: r.results.map((x) => ({ id: x.shard.id, tier: x.tier, new: x.isNew })), pity_count: r.pity.sinceSuperRare });
     set({ save, reveal: { results: r.results, source: 'speakeasy' } });
     return true;
   },
-  buyOutfit: (guy, outfitId, cost) => {
+  placePiece: (owner, i, optId) => {
     const s = get().save;
-    if (!canAfford(s, { credits: cost })) { get().openStore('fashion_no_credits'); return false; }
-    track('safehouse_outfit', { guy, outfit_id: outfitId, credits_spent: cost });
-    set({ save: { ...spend(s, { credits: cost }), safehouse: { ...s.safehouse, outfitsOwned: [...s.safehouse.outfitsOwned, outfitId], equipped: { ...s.safehouse.equipped, [guy]: outfitId } } } });
+    const slots = owner === 'room' ? studio.room.slots : studio.dress[owner].slots;
+    const r = Studio.place(s, owner, slots, i, optId);
+    if (!r.ok) { get().openStore(`${owner === 'room' ? 'design' : 'fashion'}_no_${r.short}`); return false; }
+    const spent = { credits_spent: r.price.credits, soul_spent: r.price.soul, free: r.price.free };
+    if (owner === 'room') track('safehouse_style', { slot: slots[i].id, option_id: optId, ...spent });
+    else track('safehouse_outfit', { guy: owner, slot: slots[i].id, option_id: optId, ...spent });
+    set({ save: r.save });
     return true;
   },
-  equip: (guy, outfitId) => { const s = get().save; set({ save: { ...s, safehouse: { ...s.safehouse, equipped: { ...s.safehouse.equipped, [guy]: outfitId } } } }); },
-  setStyle: (styleId) => { const s = get().save; track('safehouse_style', { style_id: styleId }); set({ save: { ...s, safehouse: { ...s.safehouse, style: styleId } } }); },
   signupReminder: (phone) => {
     const s = get().save;
     const top = (Object.entries(s.interest) as [Guy, number][]).sort((a, b) => b[1] - a[1])[0][0];

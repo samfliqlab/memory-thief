@@ -1,0 +1,89 @@
+{
+  "_note": "Design (safe house) and Dress (the guys). Aesthetic / Cover Club style: one image per combination, slots filled in order. Option '0' is the starting look (clay room, plain grey basics). Prices: the first design change is free, then every change costs what the option says. Fashion always costs. Images: RM.<wall><floor><sofa> and DR.<B|N|C>.<top><trousers><jacket>, digits 0-3.",
+  "room": {
+    "title": "Riverside apartment",
+    "clayPrompt": "Interior of a Manhattan apartment living room, portrait composition, eye-level camera. A back wall with a tall arched window showing the city at dusk. A three-seat sofa in the centre facing the camera, a low round coffee table in front of it, an open bare floor in the foreground. Everything in the room (walls, floor, sofa, table, window frame) is untextured matte light-grey clay, like an unpainted 3D architectural model. The skyline outside is also grey clay. Soft even studio light. No people, no text, no decorations.",
+    "slots": [
+      { "id": "wall", "label": "Wall", "options": [
+        { "id": "1", "label": "Moonlit Limewash", "desc": "deep midnight-blue limewash plaster walls with a soft brushed texture", "price": { "credits": 200 } },
+        { "id": "2", "label": "Gilded Rococo", "desc": "cream wall panels with ornate gold rococo moulding", "price": { "credits": 300 } },
+        { "id": "3", "label": "Witchwood", "desc": "dark carved wood panelling with faint violet glowing runes", "price": { "soul": 3 } }
+      ]},
+      { "id": "floor", "label": "Floor", "options": [
+        { "id": "1", "label": "Herringbone Oak", "desc": "warm honey-coloured oak herringbone parquet floor", "price": { "credits": 200 } },
+        { "id": "2", "label": "Black Marble", "desc": "polished black marble floor with fine gold veining", "price": { "credits": 300 } },
+        { "id": "3", "label": "Moss & Stone", "desc": "irregular grey flagstone floor with soft green moss growing between the stones", "price": { "soul": 3 } }
+      ]},
+      { "id": "sofa", "label": "Sofa", "options": [
+        { "id": "1", "label": "Cognac Chesterfield", "desc": "a cognac-brown leather chesterfield sofa", "price": { "credits": 250 } },
+        { "id": "2", "label": "Violet Velvet", "desc": "a plush violet velvet curved sofa", "price": { "credits": 350 } },
+        { "id": "3", "label": "Cloud Bouclé", "desc": "a rounded cream bouclé cloud sofa", "price": { "soul": 4 } }
+      ]}
+    ]
+  },
+  "dress": {
+    "brett": {
+      "code": "B",
+      "backdrop": "a Brooklyn brownstone street in soft morning light, stoops and trees",
+      "slots": [
+        { "id": "top", "label": "Top", "options": [
+          { "id": "1", "label": "Cream Cable Knit", "desc": "a chunky cream cable-knit sweater", "price": { "credits": 300 } },
+          { "id": "2", "label": "Rust Henley", "desc": "a fitted rust-orange henley shirt", "price": { "credits": 400 } },
+          { "id": "3", "label": "Silver Silk Shirt", "desc": "a white silk shirt with fine silver embroidery at the collar", "price": { "soul": 4 } }
+        ]},
+        { "id": "trousers", "label": "Trousers", "options": [
+          { "id": "1", "label": "Charcoal Wool", "desc": "tailored charcoal wool trousers", "price": { "credits": 300 } },
+          { "id": "2", "label": "Selvedge Denim", "desc": "dark indigo selvedge denim jeans", "price": { "credits": 350 } },
+          { "id": "3", "label": "Forest Cords", "desc": "deep forest-green corduroy trousers", "price": { "soul": 3 } }
+        ]},
+        { "id": "jacket", "label": "Jacket", "options": [
+          { "id": "1", "label": "Guard Greatcoat", "desc": "a long navy greatcoat with brass buttons, worn open", "price": { "credits": 500 } },
+          { "id": "2", "label": "Tan Suede Bomber", "desc": "a tan suede bomber jacket, worn open", "price": { "credits": 450 } },
+          { "id": "3", "label": "Midnight Velvet", "desc": "a midnight-blue velvet blazer, worn open", "price": { "soul": 5 } }
+        ]}
+      ]
+    },
+    "naird": {
+      "code": "N",
+      "backdrop": "a Bronx side street at night with violet and pink neon signs and wet pavement",
+      "slots": [
+        { "id": "top", "label": "Top", "options": [
+          { "id": "1", "label": "Black Mesh Tank", "desc": "a fitted black mesh tank top", "price": { "credits": 300 } },
+          { "id": "2", "label": "Violet Silk", "desc": "a violet silk shirt with the top buttons open", "price": { "credits": 400 } },
+          { "id": "3", "label": "Gold Chain Knit", "desc": "a black fine-knit sweater with a gold chain necklace", "price": { "soul": 4 } }
+        ]},
+        { "id": "trousers", "label": "Trousers", "options": [
+          { "id": "1", "label": "Black Leather", "desc": "slim black leather trousers", "price": { "credits": 350 } },
+          { "id": "2", "label": "Pleated Charcoal", "desc": "wide pleated charcoal trousers", "price": { "credits": 300 } },
+          { "id": "3", "label": "Distressed Denim", "desc": "distressed black jeans", "price": { "soul": 3 } }
+        ]},
+        { "id": "jacket", "label": "Jacket", "options": [
+          { "id": "1", "label": "Cropped Leather", "desc": "a cropped black leather jacket, worn open", "price": { "credits": 500 } },
+          { "id": "2", "label": "Plum Velvet", "desc": "a plum velvet suit jacket, worn open", "price": { "credits": 450 } },
+          { "id": "3", "label": "Embroidered Bomber", "desc": "a black bomber jacket with gold and violet embroidery, worn open", "price": { "soul": 5 } }
+        ]}
+      ]
+    },
+    "callum": {
+      "code": "C",
+      "backdrop": "the stone steps of a university library at golden hour, columns behind him",
+      "slots": [
+        { "id": "top", "label": "Top", "options": [
+          { "id": "1", "label": "White Linen", "desc": "a loose white linen shirt with rolled sleeves", "price": { "credits": 300 } },
+          { "id": "2", "label": "Navy Turtleneck", "desc": "a fitted navy turtleneck", "price": { "credits": 400 } },
+          { "id": "3", "label": "Fisherman Knit", "desc": "an oatmeal fisherman sweater", "price": { "soul": 4 } }
+        ]},
+        { "id": "trousers", "label": "Trousers", "options": [
+          { "id": "1", "label": "Stone Chinos", "desc": "stone-coloured chinos", "price": { "credits": 300 } },
+          { "id": "2", "label": "Brown Cords", "desc": "chocolate-brown corduroy trousers", "price": { "credits": 350 } },
+          { "id": "3", "label": "Black Tailored", "desc": "slim black tailored trousers", "price": { "soul": 3 } }
+        ]},
+        { "id": "jacket", "label": "Jacket", "options": [
+          { "id": "1", "label": "Tweed Blazer", "desc": "a brown tweed blazer, worn open", "price": { "credits": 450 } },
+          { "id": "2", "label": "Camel Overcoat", "desc": "a long camel overcoat, worn open", "price": { "credits": 500 } },
+          { "id": "3", "label": "Black Denim", "desc": "a black denim jacket, worn open", "price": { "soul": 5 } }
+        ]}
+      ]
+    }
+  }
+}

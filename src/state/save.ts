@@ -34,7 +34,8 @@ export interface Save {
   pendingFree: { scriptId: string; guy: Guy; shardId: string; rerolls: number } | null;
   fakeDoorGranted: boolean;
   unlocked: { safehouse: boolean; speakeasy: boolean };
-  safehouse: { style: string | null; outfitsOwned: string[]; equipped: Partial<Record<Guy, string>>; lastInvite: Partial<Record<Guy, number>> };
+  /** design / dress looks are 3 digits, one per slot ('0' = clay). See src/studio/studio.ts. */
+  safehouse: { design: string; designOwned: string[]; freeDesignUsed: boolean; dress: Partial<Record<Guy, string>>; fashionOwned: string[]; lastInvite: Partial<Record<Guy, number>> };
   crudeCount: number;
   phone: { threads: Record<string, ChatMsg[]>; unread: Record<string, number>; notes: { id: string; text: string }[]; idleDelivered: string[]; seenClues: string[] };
   /** Side chat: exchanges finished per guy, whether an opener is waiting, when the next one may arrive. */
@@ -66,7 +67,7 @@ export function newSave(now = Date.now(), id: string = crypto.randomUUID()): Sav
     pendingFree: null,
     fakeDoorGranted: false,
     unlocked: { safehouse: false, speakeasy: false },
-    safehouse: { style: null, outfitsOwned: [], equipped: {}, lastInvite: {} },
+    safehouse: { design: '000', designOwned: [], freeDesignUsed: false, dress: {}, fashionOwned: [], lastInvite: {} },
     crudeCount: 0,
     phone: { threads: {}, unread: {}, notes: [], idleDelivered: [], seenClues: [] },
     small: { done: {}, open: {}, nextAt: {} },

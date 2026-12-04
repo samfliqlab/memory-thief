@@ -1,14 +1,14 @@
 import type { ChoiceOption } from '../content/schema';
 import { audio } from '../audio/audio';
 
-export function ChoiceList({ prompt, options, disabled = [], onPick, hint }: { prompt?: string; options: ChoiceOption[]; disabled?: string[]; onPick: (id: string) => void; hint?: string }) {
+/** `used` marks options already played (evidence shown): greyed with a tick, not struck through like a wrong guess. */
+export function ChoiceList({ prompt, options, disabled = [], onPick, used = false }: { prompt?: string; options: ChoiceOption[]; disabled?: string[]; onPick: (id: string) => void; used?: boolean }) {
   return (
     <div className="choices" role="group" aria-label={prompt ?? 'Choose'}>
       {prompt && <p className="choice-prompt">{prompt}</p>}
       {options.map((o) => (
-        <button key={o.id} className="choice" disabled={disabled.includes(o.id)} onClick={() => { audio.tap(); onPick(o.id); }}>
-          {o.text}
-          {hint && o === options[0] ? null : null}
+        <button key={o.id} className={`choice ${used ? 'used' : ''}`} disabled={disabled.includes(o.id)} onClick={() => { audio.tap(); onPick(o.id); }}>
+          {used && disabled.includes(o.id) && <span className="choice-tick">✓ </span>}{o.text}
         </button>
       ))}
     </div>

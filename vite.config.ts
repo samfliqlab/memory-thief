@@ -49,8 +49,10 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         // App shell + art are precached; videos and music stream and are cached on first play.
         globPatterns: ['**/*.{js,css,html,png,svg,webp}'],
+        globIgnores: ['**/media/studio/**'], // ~200 design/dress states: cached as they're viewed, not on install
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
+          { urlPattern: /\/media\/studio\/.*\.webp$/, handler: 'CacheFirst', options: { cacheName: 'studio', expiration: { maxEntries: 250 } } },
           { urlPattern: /\/audio\/.*\.mp3$/, handler: 'CacheFirst', options: { cacheName: 'audio', expiration: { maxEntries: 40 }, rangeRequests: true } },
           { urlPattern: /\/video\/.*\.(mp4|jpg|vtt)$/, handler: 'CacheFirst', options: { cacheName: 'video', expiration: { maxEntries: 12 }, rangeRequests: true } },
           { urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\//, handler: 'StaleWhileRevalidate', options: { cacheName: 'fonts' } },

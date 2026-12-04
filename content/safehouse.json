@@ -1,27 +1,5 @@
 {
   "room": { "title": "Riverside flat, main room", "baseShot": "M3.03" },
-  "styles": [
-    { "id": "riverside", "label": "Riverside Calm", "shot": "SH.1" },
-    { "id": "velvet", "label": "Velvet Noir", "shot": "SH.2" },
-    { "id": "bloom", "label": "Kyoto Bloom", "shot": "SH.3" }
-  ],
-  "outfits": {
-    "brett": [
-      { "id": "brett.guard", "label": "Guard uniform", "shot": "OF.B1", "cost": 0 },
-      { "id": "brett.knit", "label": "Off-duty knit", "shot": "OF.B2", "cost": 1500 },
-      { "id": "brett.formal", "label": "Midnight gala", "shot": "OF.B3", "cost": 3000 }
-    ],
-    "naird": [
-      { "id": "naird.street", "label": "Bronx street", "shot": "OF.N1", "cost": 0 },
-      { "id": "naird.leather", "label": "Violet leather", "shot": "OF.N2", "cost": 1500 },
-      { "id": "naird.silk", "label": "Silk after hours", "shot": "OF.N3", "cost": 3000 }
-    ],
-    "callum": [
-      { "id": "callum.linen", "label": "White linen", "shot": "OF.C1", "cost": 0 },
-      { "id": "callum.lecturer", "label": "Lecturer", "shot": "OF.C2", "cost": 1500 },
-      { "id": "callum.kyoto", "label": "Kyoto evening", "shot": "OF.C3", "cost": 3000 }
-    ]
-  },
   "invites": {
     "brett": {
       "id": "sh.brett", "title": "Brett comes over", "placeholder": true,

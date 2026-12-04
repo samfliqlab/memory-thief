@@ -229,61 +229,86 @@
           "text": "I lay it all out on the table between us. Everything from Brooklyn."
         },
         {
-          "kind": "exhibit",
-          "prompt": "Show Naird",
-          "clue": {
-            "id": "drain_photo",
-            "title": "Drain photo",
-            "app": "photos",
-            "kind": "photo",
-            "shot": "M1.E1"
-          }
-        },
-        {
-          "kind": "line",
-          "who": "naird",
-          "text": "That's witch fire. So is every candle in the Bronx."
-        },
-        {
-          "kind": "exhibit",
-          "prompt": "Show Naird",
-          "clue": {
-            "id": "police_radio",
-            "title": "Police radio clip",
-            "app": "radio",
-            "kind": "audio",
-            "audio": "radio-m1",
-            "transcript": "All units, Brooklyn. Motorcycle, no plates, heading for the Bronx."
-          }
-        },
-        {
-          "kind": "line",
-          "who": "naird",
-          "text": "Lots of bikes in the Bronx. Mine's prettier."
-        },
-        {
-          "kind": "exhibit",
-          "prompt": "Show Naird",
-          "clue": {
-            "id": "vault_log",
-            "title": "Vault log (3:13 AM)",
-            "app": "notes",
-            "kind": "log",
-            "lines": [
-              "TUE 03:13  VAULT LOCK OPENED",
-              "TUE 03:13  Key used: NONE"
-            ]
-          }
-        },
-        {
-          "kind": "line",
-          "who": "narration",
-          "text": "He goes quiet."
-        },
-        {
-          "kind": "line",
-          "who": "naird",
-          "text": "Tuesday at three I was here. Ask anyone. Ask the bouncer, he hates me."
+          "kind": "present",
+          "id": "m2.p1",
+          "prompt": "What do you show him?",
+          "options": [
+            {
+              "id": "drain_photo",
+              "text": "The drain photo",
+              "then": [
+                {
+                  "kind": "exhibit",
+                  "prompt": "Show Naird",
+                  "clue": {
+                    "id": "drain_photo",
+                    "title": "Drain photo",
+                    "app": "photos",
+                    "kind": "photo",
+                    "shot": "M1.E1"
+                  }
+                },
+                {
+                  "kind": "line",
+                  "who": "naird",
+                  "text": "That's witch fire. So is every candle in the Bronx."
+                }
+              ]
+            },
+            {
+              "id": "police_radio",
+              "text": "The police radio clip",
+              "then": [
+                {
+                  "kind": "exhibit",
+                  "prompt": "Show Naird",
+                  "clue": {
+                    "id": "police_radio",
+                    "title": "Police radio clip",
+                    "app": "radio",
+                    "kind": "audio",
+                    "audio": "radio-m1",
+                    "transcript": "All units, Brooklyn. Motorcycle, no plates, heading for the Bronx."
+                  }
+                },
+                {
+                  "kind": "line",
+                  "who": "naird",
+                  "text": "Lots of bikes in the Bronx. Mine's prettier."
+                }
+              ]
+            },
+            {
+              "id": "vault_log",
+              "text": "The vault log",
+              "then": [
+                {
+                  "kind": "exhibit",
+                  "prompt": "Show Naird",
+                  "clue": {
+                    "id": "vault_log",
+                    "title": "Vault log (3:13 AM)",
+                    "app": "notes",
+                    "kind": "log",
+                    "lines": [
+                      "TUE 03:13  VAULT LOCK OPENED",
+                      "TUE 03:13  Key used: NONE"
+                    ]
+                  }
+                },
+                {
+                  "kind": "line",
+                  "who": "narration",
+                  "text": "He goes quiet."
+                },
+                {
+                  "kind": "line",
+                  "who": "naird",
+                  "text": "Tuesday at three I was here. Ask anyone. Ask the bouncer, he hates me."
+                }
+              ]
+            }
+          ]
         },
         {
           "kind": "choice",
