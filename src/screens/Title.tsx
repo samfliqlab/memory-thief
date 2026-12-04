@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useGame } from '../state/store';
 import { audio } from '../audio/audio';
 import { mediaUrl } from '../components/media';
+import prologue from '../../content/prologue.json';
 
 export function TitleScreen() {
   const save = useGame((s) => s.save);
@@ -48,21 +49,24 @@ function Prologue({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     const P = PROLOGUE;
     const t: number[] = [];
-    for (let i = 1; i <= 4; i++) t.push(window.setTimeout(() => setShown(i), P.firstLine + (i - 1) * P.perLine));
-    const allIn = P.firstLine + 3 * P.perLine + 1500 + P.hold;
+    for (let i = 1; i <= prologue.lines.length; i++) t.push(window.setTimeout(() => setShown(i), P.firstLine + (i - 1) * P.perLine));
+    const allIn = P.firstLine + (prologue.lines.length - 1) * P.perLine + 1500 + P.hold;
     t.push(window.setTimeout(() => setPhase('distill'), allIn));
     t.push(window.setTimeout(() => setPhase('gone'), allIn + P.distill + P.linger));
     t.push(window.setTimeout(onDone, allIn + P.distill + P.linger + P.fadeLast + 400));
     return () => t.forEach(clearTimeout);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const line = (i: number, children: React.ReactNode) => <p className={`pl-line ${shown >= i ? 'in' : ''}`}>{children}</p>;
+  const n = prologue.lines.length;
+  const last = prologue.lines[n - 1];
+  const k = last.lastIndexOf(prologue.keep);
   return (
     <div className={`prologue ${phase}`} onClick={(e) => e.stopPropagation()}>
       <div className="pl-text">
-        {line(1, <>In 1914, the War of Witches, Humans, and Elves nearly tore the world apart.</>)}
-        {line(2, <>In its aftermath, the Entente Cordiale bound the world’s Collective Memory together.</>)}
-        {line(3, <>A lucky few found their soulmates thanks to the Collective. They rule the world.</>)}
-        {line(4, <>The rest are called Mateless. And there’s only one hope for them: guarding <span className="pl-keep">the Collective Memory</span>.</>)}
+        {prologue.lines.map((text, i) => (
+          <p key={i} className={`pl-line ${shown > i ? 'in' : ''}`}>
+            {i === n - 1 && k >= 0 ? <>{last.slice(0, k)}<span className="pl-keep">{prologue.keep}</span>{last.slice(k + prologue.keep.length)}</> : text}
+          </p>
+        ))}
       </div>
       <button className="pl-skip" onClick={onDone}>Skip</button>
     </div>
