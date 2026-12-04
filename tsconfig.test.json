@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.app.json",
-  "compilerOptions": { "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.test.tsbuildinfo", "types": ["vite/client", "node"] },
+  "compilerOptions": { "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.test.tsbuildinfo", "types": ["vite/client", "vite-plugin-pwa/client", "node"] },
   "include": ["src"],
   "exclude": []
 }

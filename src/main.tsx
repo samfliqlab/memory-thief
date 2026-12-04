@@ -1,6 +1,19 @@
 import { StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/app.css';
+import { registerSW } from 'virtual:pwa-register';
+
+// Offline cache: when a new deploy is found, swap to it and reload (the save survives reloads).
+// Check on launch, whenever the app comes back to the foreground, and every 20 minutes.
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, reg) {
+    if (!reg) return;
+    const check = () => { if (navigator.onLine) reg.update().catch(() => {}); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+    setInterval(check, 20 * 60_000);
+  },
+});
 
 const root = createRoot(document.getElementById('root')!);
 

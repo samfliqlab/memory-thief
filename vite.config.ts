@@ -43,6 +43,10 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // New deploys take over at once (the page then reloads itself, see main.tsx).
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         // App shell + art are precached; videos and music stream and are cached on first play.
         globPatterns: ['**/*.{js,css,html,png,svg,webp}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
