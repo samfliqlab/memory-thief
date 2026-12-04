@@ -94,3 +94,6 @@ export function crossCheck(): string[] {
   for (const s of shards) if (s.media.image && !shotInfo.has(s.media.image)) problems.push(`shard ${s.id}: image ${s.media.image} missing from manifest`);
   return problems;
 }
+
+/** How a character appears in Nia's phone (contacts, threads, notifications). */
+export const phoneName = (id: string) => characters[id]?.contact ?? characters[id]?.short ?? id;

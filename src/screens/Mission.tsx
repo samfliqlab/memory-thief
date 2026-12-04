@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
-import { characters, missionById, config, studio } from '../content';
+import { characters, missionById, config, studio, phoneName } from '../content';
 import { dressShot, CLAY } from '../studio/studio';
 import type { Clue, Guy } from '../content/schema';
 import { useGame } from '../state/store';
@@ -170,7 +170,7 @@ function TabbedChat({ time }: { time: string }) {
           return (
             <button key={k} role="tab" aria-selected={k === active} className={`chat-tab ${k === active ? 'on' : ''}`} onClick={() => setTab(k)}>
               <Avatar who={k} size="sm" />
-              <span style={{ color: k === active ? c?.accent : undefined }}>{c?.short ?? k}</span>
+              <span style={{ color: k === active ? c?.accent : undefined }}>{phoneName(k)}</span>
               {unread && <i className="dot" />}
             </button>
           );
@@ -180,7 +180,7 @@ function TabbedChat({ time }: { time: string }) {
       {isChoice && (active === latest ? (
         <div className="reply-bar"><ChoiceList key={run.lastStep} prompt={step.prompt} options={step.options} disabled={run.tried[step.id]} used={step.kind === 'present'} onPick={choose} /></div>
       ) : (
-        <div className="reply-bar"><button className="choice" onClick={() => setTab(latest)}>Reply to {characters[latest]?.short ?? latest} →</button></div>
+        <div className="reply-bar"><button className="choice" onClick={() => setTab(latest)}>Reply to {phoneName(latest)} →</button></div>
       ))}
     </div>
   );
@@ -232,7 +232,7 @@ function ChatLog({ filter }: { filter?: string }) {
             <div key={i} className={`bubble-row ${me ? 'me' : ''}`}>
               {!me && (showName ? <Avatar who={m.from} size="sm" /> : <div style={{ width: 30 }} />)}
               <div className="bubble">
-                {showName && <span className="from" style={{ color: c?.accent }}>{c?.short ?? m.from}</span>}
+                {showName && <span className="from" style={{ color: c?.accent }}>{phoneName(m.from)}</span>}
                 {m.text}
               </div>
             </div>

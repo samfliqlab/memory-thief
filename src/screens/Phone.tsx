@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
-import { contacts, characters, missions } from '../content';
+import { contacts, characters, missions, phoneName } from '../content';
 import { useGame } from '../state/store';
 import { track } from '../analytics/analytics';
 import { StatusBar, ClueSheet } from './Mission';
@@ -140,7 +140,7 @@ function Messages({ onBack }: { onBack: () => void }) {
               <span className={`dot ${n > 0 ? 'on' : ''}`} />
               <Avatar who={c} />
               <div className="main">
-                <div className="top"><span className="t">{seedName && !save.phone.threads[c] ? seedName : characters[c]?.short}</span><span className="when">{n > 0 ? 'now' : 'Yesterday'}</span></div>
+                <div className="top"><span className="t">{seedName && !save.phone.threads[c] ? seedName : phoneName(c)}</span><span className="when">{n > 0 ? 'now' : 'Yesterday'}</span></div>
                 <div className="s">{last.from === 'nia' ? 'You: ' : ''}{last.text}</div>
               </div>
             </button>
@@ -176,7 +176,7 @@ function Thread({ contact, onBack }: { contact: string; onBack: () => void }) {
     <>
       <div className="thread-head">
         <button className="nav-back" onClick={onBack} aria-label="Back"><IconBack width={22} height={22} /></button>
-        <div className="who"><Avatar who={contact} /><span>{c?.short ?? contact}<i>›</i></span></div>
+        <div className="who"><Avatar who={contact} /><span>{phoneName(contact)}<i>›</i></span></div>
         <span style={{ width: 40 }} />
       </div>
       <div className="chat">

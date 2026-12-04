@@ -5,7 +5,7 @@
   "brett":      { "name": "Brett Bravetongue", "short": "Brett", "accent": "#d0834a", "avatar": "avatars/brett.webp", "species": "Elf" },
   "naird":      { "name": "Naird the Eye",  "short": "Naird",   "accent": "#9b6bff", "avatar": "avatars/naird.webp", "species": "Witch" },
   "callum":     { "name": "Callum Ortega",  "short": "Callum",  "accent": "#ff5c8a", "avatar": "avatars/callum.webp", "species": "Human" },
-  "allan":      { "name": "Mayor Allan Ewing", "short": "Allan", "accent": "#7f93b3", "avatar": "avatars/allan.webp" },
+  "allan":      { "name": "Mayor Allan Ewing", "short": "Allan", "contact": "Dad", "accent": "#7f93b3", "avatar": "avatars/allan.webp" },
   "keeper":     { "name": "The Keeper",     "short": "Keeper",  "accent": "#d9b56a" },
   "bouncer":    { "name": "Bouncer",        "short": "Bouncer", "accent": "#5fd3d0" },
   "dispatch":   { "name": "Memory Guard Dispatch", "short": "Dispatch", "accent": "#8ab4ff" },
