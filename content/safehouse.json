@@ -1,0 +1,80 @@
+{
+  "room": { "title": "Riverside flat, main room", "baseShot": "M3.03" },
+  "styles": [
+    { "id": "riverside", "label": "Riverside Calm", "shot": "SH.1" },
+    { "id": "velvet", "label": "Velvet Noir", "shot": "SH.2" },
+    { "id": "bloom", "label": "Kyoto Bloom", "shot": "SH.3" }
+  ],
+  "outfits": {
+    "brett": [
+      { "id": "brett.guard", "label": "Guard uniform", "shot": "OF.B1", "cost": 0 },
+      { "id": "brett.knit", "label": "Off-duty knit", "shot": "OF.B2", "cost": 1500 },
+      { "id": "brett.formal", "label": "Midnight gala", "shot": "OF.B3", "cost": 3000 }
+    ],
+    "naird": [
+      { "id": "naird.street", "label": "Bronx street", "shot": "OF.N1", "cost": 0 },
+      { "id": "naird.leather", "label": "Violet leather", "shot": "OF.N2", "cost": 1500 },
+      { "id": "naird.silk", "label": "Silk after hours", "shot": "OF.N3", "cost": 3000 }
+    ],
+    "callum": [
+      { "id": "callum.linen", "label": "White linen", "shot": "OF.C1", "cost": 0 },
+      { "id": "callum.lecturer", "label": "Lecturer", "shot": "OF.C2", "cost": 1500 },
+      { "id": "callum.kyoto", "label": "Kyoto evening", "shot": "OF.C3", "cost": 3000 }
+    ]
+  },
+  "invites": {
+    "brett": {
+      "id": "sh.brett", "title": "Brett comes over", "placeholder": true,
+      "scenes": [{ "id": "sh.brett.s1", "mode": "story", "music": "tender", "steps": [
+        { "kind": "line", "who": "brett", "text": "I brought coffee. Hot, this time. I'm learning." },
+        { "kind": "line", "who": "brett", "text": "Nice place. Your dad has good taste for a man with no heart." },
+        { "kind": "if", "flag": "told_brett", "then": [
+          { "kind": "line", "who": "brett", "text": "About Naird. You told me the truth on those steps. That mattered." }
+        ], "else": [
+          { "kind": "line", "who": "brett", "text": "You don't have to tell me everything. Just tell me when you're in trouble." }
+        ]},
+        { "kind": "line", "who": "nia_inner", "text": "He sits on the arm of the sofa, like sitting properly would break the code." },
+        { "kind": "choice", "id": "sh.brett.c1", "options": [
+          { "id": "a", "text": "Sit properly. I won't report you.", "interest": { "brett": 3 }, "reply": { "from": "brett", "text": "That's exactly what someone who'd report me would say." } },
+          { "id": "b", "text": "What would you do if there were no code?", "interest": { "brett": 2 }, "reply": { "from": "brett", "text": "Something extremely against code. Ask me again sometime." } }
+        ]},
+        { "kind": "line", "who": "brett", "text": "Lock the door after I go. I'll be downstairs for a while. Not for any reason." }
+      ]}]
+    },
+    "naird": {
+      "id": "sh.naird", "title": "Naird drops by", "placeholder": true,
+      "scenes": [{ "id": "sh.naird.s1", "mode": "story", "music": "underworld", "steps": [
+        { "kind": "line", "who": "naird", "text": "A Guard safe house. I've always wanted to be invited somewhere I could be arrested." },
+        { "kind": "line", "who": "naird", "text": "Relax. I came up the fire escape. Your elf's watching the front door." },
+        { "kind": "if", "flag": "drank_crude", "then": [
+          { "kind": "line", "who": "naird", "text": "Still tasting it? Crude stays with you. So do some people." }
+        ], "else": [
+          { "kind": "line", "who": "naird", "text": "You pushed my drink back. Nobody does that. I've been thinking about it all week." }
+        ]},
+        { "kind": "choice", "id": "sh.naird.c1", "options": [
+          { "id": "a", "text": "Tell me one true thing.", "interest": { "naird": 3 }, "reply": { "from": "naird", "text": "I missed you. Don't ask me since when." } },
+          { "id": "b", "text": "You should go before he sees you.", "interest": { "naird": 1 }, "reply": { "from": "naird", "text": "Sweetheart, I've been avoiding elves for sixty years." } }
+        ]},
+        { "kind": "line", "who": "nia_inner", "text": "He leaves the way he came. A violet ember glows on the windowsill for an hour after." }
+      ]}]
+    },
+    "callum": {
+      "id": "sh.callum", "title": "Callum visits", "placeholder": true,
+      "scenes": [{ "id": "sh.callum.s1", "mode": "story", "music": "tender", "steps": [
+        { "kind": "line", "who": "callum", "text": "I brought the rest of my notes. And a plant. It seemed rude to bring only Blackhood." },
+        { "kind": "line", "who": "callum", "text": "It's a cherry. Don't ask me why. I walked past six other trees." },
+        { "kind": "line", "who": "nia_inner", "text": "Of course it's a cherry." },
+        { "kind": "if", "flag": "told_callum", "then": [
+          { "kind": "line", "who": "callum", "text": "You said you thought you knew me. I've been trying to prove you wrong all week. I can't." }
+        ], "else": [
+          { "kind": "line", "who": "callum", "text": "You look at me like you're waiting for me to remember something." }
+        ]},
+        { "kind": "choice", "id": "sh.callum.c1", "options": [
+          { "id": "a", "text": "Stay for dinner.", "interest": { "callum": 3 }, "reply": { "from": "callum", "text": "I'll cook. I'm terrible. You'll love it." } },
+          { "id": "b", "text": "Tell me about Blackhood.", "interest": { "callum": 2 }, "reply": { "from": "callum", "text": "Tonight? I'd rather hear about you." } }
+        ]},
+        { "kind": "line", "who": "callum", "text": "Goodnight, Guard. Water the tree. It's the only one of us that doesn't forget." }
+      ]}]
+    }
+  }
+}

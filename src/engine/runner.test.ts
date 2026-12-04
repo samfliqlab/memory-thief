@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+import { missions, inviteScripts } from '../content';
+import { newSave, type Save } from '../state/save';
+import { mulberry32 } from '../gacha/gacha';
+import * as R from './runner';
+
+/** Play a script to the end, choosing with `pick`. Returns the final save and every step seen. */
+function play(save: Save, id: string, pick: (opts: string[], tried: string[]) => string, reload = false) {
+  let s = R.startScript(save, id).save;
+  const seen: string[] = [];
+  const rng = mulberry32(3);
+  for (let guard = 0; guard < 2000; guard++) {
+    if (reload) s = JSON.parse(JSON.stringify(s)); // every step survives a reload
+    if (s.pendingFree) { s = R.keepFree(s).save; continue; }
+    const step = R.currentStep(s);
+    if (!step || step.kind === 'end') return { save: R.finishScript(s).save, seen, endStep: step };
+    seen.push(step.kind);
+    switch (step.kind) {
+      case 'choice': case 'deduction': {
+        const tried = s.run!.tried[step.id] ?? [];
+        s = R.choose(s, pick(step.options.map((o) => o.id).filter((o) => !tried.includes(o)), tried)).save;
+        break;
+      }
+      case 'evidence': for (const c of step.clues) s = R.openClue(s, c.id).save; expect(R.evidenceDone(s)).toBe(true); s = R.next(s).save; break;
+      case 'imagePick': s = R.pickImage(s, step.options[0].id).save; break;
+      case 'surge': s = R.beginSurge(s, rng).save; break;
+      default: s = R.next(s).save;
+    }
+  }
+  throw new Error(`dead end in ${id}`);
+}
+
+const first = (o: string[]) => o[0];
+const last = (o: string[]) => o[o.length - 1];
+
+describe('missions play end to end with no dead ends', () => {
+  for (const m of missions) {
+    for (const [name, pick] of [['first options', first], ['last options', last]] as const) {
+      it(`${m.id} (${name})`, () => {
+        const r = play(newSave(0, 'p'), m.id, pick);
+        expect(r.save.run).toBeNull();
+        expect(r.save.missions[m.id].completedAt).toBeTruthy();
+        expect(r.seen).toContain('surge');
+      });
+    }
+  }
+  for (const [g, script] of Object.entries(inviteScripts)) {
+    it(`safe house invite ${g}`, () => {
+      const r = play(newSave(0, 'p'), script.id, first);
+      expect(r.save.safehouse.lastInvite[g as 'brett']).toBeTruthy();
+    });
+  }
+});
+
+describe('the free shard', () => {
+  it('is always the mission guy', () => {
+    for (const m of missions) {
+      for (let seed = 0; seed < 30; seed++) {
+        let s = R.startScript(newSave(0, 'p'), m.id).save;
+        while (R.currentStep(s)?.kind !== 'surge') {
+          const step = R.currentStep(s)!;
+          if (step.kind === 'choice' || step.kind === 'deduction') s = R.choose(s, step.options.find((o) => o.correct)?.id ?? step.options[0].id).save;
+          else if (step.kind === 'evidence') { for (const c of step.clues) s = R.openClue(s, c.id).save; s = R.next(s).save; }
+          else if (step.kind === 'imagePick') s = R.pickImage(s, step.options[0].id).save;
+          else s = R.next(s).save;
+        }
+        s = R.beginSurge(s, mulberry32(seed)).save;
+        const pf = s.pendingFree!;
+        expect(pf.guy).toBe(m.rewards.freeShardGuy);
+        expect(pf.shardId.startsWith(`s${m.lead[0]}`)).toBe(true);
+        const before = s.pity;
+        s = R.rerollFree(s, mulberry32(seed + 100)).save;
+        expect(s.pendingFree!.guy).toBe(m.lead);
+        expect(s.pity).toEqual(before);
+      }
+    }
+  });
+});
+
+describe('save and resume', () => {
+  it('reloading after every step resumes at the same step (m1, m2, m3)', () => {
+    let save = newSave(0, 'p');
+    for (const m of missions) save = play(save, m.id, first, true).save;
+    expect(save.actComplete).toBe(true);
+  });
+});
+
+describe('choices, flags and rewards', () => {
+  it('m1: interest, flags and the deduction bonus apply; wrong answers retry', () => {
+    // pick the last option everywhere: deduction tries c (faint), then b, then a (correct)
+    const r = play(newSave(0, 'p'), 'm1', last);
+    // c1 c "Coming." +1, c2 b +2, deduction a +3, c3 b +2 = 8
+    expect(r.save.interest.brett).toBe(8);
+    expect(r.save.flags.told_brett).toBe(true);
+    expect(r.save.wallet.credits).toBe(500 + 300 + 100);
+  });
+
+  it('m2: correct read gives +20 bonus soul, speakeasy unlocks, Ask the Mayor note lands', () => {
+    const r = play(newSave(0, 'p'), 'm2', first);
+    expect(r.save.wallet.soul).toBe(60 + 40 + 20);
+    expect(r.save.unlocked.speakeasy).toBe(true);
+    expect(r.save.phone.notes.some((n) => n.text.includes('Ask the Mayor'))).toBe(true);
+  });
+
+  it('m3: unlocks the safe house, sets the room style and ends Act One', () => {
+    const r = play(newSave(0, 'p'), 'm3', first);
+    expect(r.save.unlocked.safehouse).toBe(true);
+    expect(r.save.safehouse.style).toBe('riverside');
+    expect(r.save.actComplete).toBe(true);
+    expect(r.endStep).toMatchObject({ kind: 'end', actEnd: true });
+  });
+
+  it('if-steps branch on flags', () => {
+    const base = newSave(0, 'p');
+    const told = play({ ...base, flags: { told_brett: true } }, 'sh.brett', first);
+    const hid = play(base, 'sh.brett', first);
+    expect(told.seen.length).toBe(hid.seen.length);
+    const lineAt = (save: Save) => { let s = R.startScript(save, 'sh.brett').save; s = R.next(R.next(s).save).save; return (R.currentStep(s) as { text: string }).text; };
+    expect(lineAt({ ...base, flags: { told_brett: true } })).toMatch(/truth on those steps/);
+    expect(lineAt(base)).toMatch(/when you're in trouble/);
+  });
+});

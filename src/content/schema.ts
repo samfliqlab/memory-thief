@@ -1,0 +1,212 @@
+import { z } from 'zod';
+
+export const GUYS = ['brett', 'naird', 'callum'] as const;
+export const Guy = z.enum(GUYS);
+export type Guy = z.infer<typeof Guy>;
+
+export const CharacterId = z.enum([
+  'nia', 'nia_inner', 'narration', 'brett', 'naird', 'callum', 'allan', 'keeper', 'bouncer', 'dispatch', 'unknown',
+]);
+export type CharacterId = z.infer<typeof CharacterId>;
+
+export const Tier = z.enum(['common', 'rare', 'superRare']);
+export type Tier = z.infer<typeof Tier>;
+
+const Interest = z.partialRecord(Guy, z.number().int());
+const Bonus = z.object({ credits: z.number().int().optional(), soul: z.number().int().optional() });
+const Reply = z.object({ from: CharacterId, text: z.string().min(1) });
+
+// Steps are recursive (choice.then, if.then/else), so declare the type first.
+export type Step =
+  | { kind: 'bg'; shot: string }
+  | { kind: 'line'; who: CharacterId; text: string }
+  | { kind: 'choice'; id: string; prompt?: string; options: ChoiceOption[] }
+  | { kind: 'deduction'; id: string; prompt?: string; options: ChoiceOption[] }
+  | { kind: 'imagePick'; id: string; prompt: string; target: string; options: { id: string; label: string; shot: string }[] }
+  | { kind: 'msg'; from: CharacterId; text: string }
+  | { kind: 'voice'; from: CharacterId; audio: string; text: string }
+  | { kind: 'photo'; from: CharacterId; shot: string; caption?: string }
+  | { kind: 'radio'; audio: string; text: string }
+  | { kind: 'evidence'; id: string; prompt: string; clues: Clue[] }
+  | { kind: 'lockscreen'; time: string; countdown: string }
+  | { kind: 'countdown'; value: string }
+  | { kind: 'notif'; from: CharacterId; text: string; replyText?: string }
+  | { kind: 'note'; id: string; text: string }
+  | { kind: 'surge'; guy: Guy; shot: string; flash: string }
+  | { kind: 'unlock'; feature: 'safehouse' | 'speakeasy' }
+  | { kind: 'if'; flag: string; then: Step[]; else?: Step[] }
+  | { kind: 'end'; actEnd?: boolean };
+
+export type ChoiceOption = {
+  id: string;
+  text: string;
+  interest?: Partial<Record<Guy, number>>;
+  flags?: string[];
+  reply?: { from: CharacterId; text: string };
+  then?: Step[];
+  bonus?: { credits?: number; soul?: number };
+  goto?: string;
+  correct?: boolean;
+};
+
+export type Clue = z.infer<typeof ClueSchema>;
+const ClueSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  app: z.enum(['notes', 'photos', 'radio', 'snap', 'podcasts']),
+  kind: z.enum(['log', 'photo', 'audio', 'snap']),
+  lines: z.array(z.string()).optional(),
+  shot: z.string().optional(),
+  audio: z.string().optional(),
+  transcript: z.string().optional(),
+  reveal: z.string().optional(),
+  reply: z.array(Reply).optional(),
+  profile: z.object({ handle: z.string(), name: z.string(), bio: z.string(), followers: z.string(), avatar: z.string() }).optional(),
+  posts: z.array(z.object({ shot: z.string(), caption: z.string(), likes: z.string() })).optional(),
+});
+
+const OptionSchema: z.ZodType<ChoiceOption> = z.lazy(() =>
+  z.object({
+    id: z.string(),
+    text: z.string().min(1),
+    interest: Interest.optional(),
+    flags: z.array(z.string()).optional(),
+    reply: Reply.optional(),
+    then: z.array(StepSchema).optional(),
+    bonus: Bonus.optional(),
+    goto: z.string().optional(),
+    correct: z.boolean().optional(),
+  }).strict(),
+);
+
+export const StepSchema: z.ZodType<Step> = z.lazy(() =>
+  z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('bg'), shot: z.string() }).strict(),
+    z.object({ kind: z.literal('line'), who: CharacterId, text: z.string().min(1) }).strict(),
+    z.object({ kind: z.literal('choice'), id: z.string(), prompt: z.string().optional(), options: z.array(OptionSchema).min(2).max(4) }).strict(),
+    z.object({ kind: z.literal('deduction'), id: z.string(), prompt: z.string().optional(), options: z.array(OptionSchema).min(2).max(4) }).strict()
+      .refine((s) => s.options.filter((o) => o.correct).length === 1, 'deduction needs exactly one correct option'),
+    z.object({ kind: z.literal('imagePick'), id: z.string(), prompt: z.string(), target: z.string(),
+      options: z.array(z.object({ id: z.string(), label: z.string(), shot: z.string() })).length(3) }).strict(),
+    z.object({ kind: z.literal('msg'), from: CharacterId, text: z.string().min(1) }).strict(),
+    z.object({ kind: z.literal('voice'), from: CharacterId, audio: z.string(), text: z.string() }).strict(),
+    z.object({ kind: z.literal('photo'), from: CharacterId, shot: z.string(), caption: z.string().optional() }).strict(),
+    z.object({ kind: z.literal('radio'), audio: z.string(), text: z.string() }).strict(),
+    z.object({ kind: z.literal('evidence'), id: z.string(), prompt: z.string(), clues: z.array(ClueSchema).min(1) }).strict(),
+    z.object({ kind: z.literal('lockscreen'), time: z.string(), countdown: z.string() }).strict(),
+    z.object({ kind: z.literal('countdown'), value: z.string() }).strict(),
+    z.object({ kind: z.literal('notif'), from: CharacterId, text: z.string(), replyText: z.string().optional() }).strict(),
+    z.object({ kind: z.literal('note'), id: z.string(), text: z.string() }).strict(),
+    z.object({ kind: z.literal('surge'), guy: Guy, shot: z.string(), flash: z.string() }).strict(),
+    z.object({ kind: z.literal('unlock'), feature: z.enum(['safehouse', 'speakeasy']) }).strict(),
+    z.object({ kind: z.literal('if'), flag: z.string(), then: z.array(StepSchema), else: z.array(StepSchema).optional() }).strict(),
+    z.object({ kind: z.literal('end'), actEnd: z.boolean().optional() }).strict(),
+  ]),
+);
+
+export const SceneSchema = z.object({
+  id: z.string(),
+  title: z.string().optional(),
+  mode: z.enum(['story', 'phone']),
+  music: z.string().optional(),
+  steps: z.array(StepSchema).min(1),
+});
+export type Scene = z.infer<typeof SceneSchema>;
+
+export const MissionSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  type: z.enum(['official', 'secret']),
+  typeLabel: z.string(),
+  lead: Guy,
+  goal: z.string(),
+  lengthMinutes: z.number(),
+  rewards: z.object({ credits: z.number().int(), soul: z.number().int(), freeShardGuy: Guy }),
+  caseProgress: z.string(),
+  teaser: z.string(),
+  countdownAfter: z.string(),
+  cover: z.string(),
+  scenes: z.array(SceneSchema).min(1),
+});
+export type Mission = z.infer<typeof MissionSchema>;
+
+/** A script is anything the runner can play: missions and safe house invites. */
+export type Script = { id: string; scenes: Scene[] };
+
+export const ShardSchema = z.object({
+  id: z.string(),
+  guy: Guy,
+  tier: Tier,
+  title: z.string(),
+  line: z.string(),
+  draft: z.boolean().optional(),
+  kind: z.enum(['photo', 'voice', 'video']).optional(),
+  voiceText: z.string().optional(),
+  scene: z.string().optional(),
+  media: z.object({ image: z.string().optional(), audio: z.string().optional(), video: z.string().optional(), poster: z.string().optional() }),
+});
+export type Shard = z.infer<typeof ShardSchema>;
+export const ShardsSchema = z.array(ShardSchema).superRefine((list, ctx) => {
+  for (const g of GUYS) {
+    const mine = list.filter((s) => s.guy === g);
+    const count = (t: Tier) => mine.filter((s) => s.tier === t).length;
+    if (mine.length !== 12 || count('common') !== 8 || count('rare') !== 3 || count('superRare') !== 1)
+      ctx.addIssue({ code: 'custom', message: `${g} needs 12 shards: 8 common, 3 rare, 1 super rare` });
+  }
+  const ids = new Set(list.map((s) => s.id));
+  if (ids.size !== list.length) ctx.addIssue({ code: 'custom', message: 'duplicate shard ids' });
+});
+
+export const ConfigSchema = z.object({
+  buildVersion: z.string(),
+  startingWallet: z.object({ credits: z.number(), soul: z.number() }),
+  creditsPerSoul: z.number(),
+  pullCostSoul: z.number(),
+  tenPullCostSoul: z.number(),
+  rerollCostSoul: z.number(),
+  rates: z.object({ superRare: z.number(), rare: z.number(), common: z.number() }),
+  rareGuaranteeEvery: z.number(),
+  softPityStart: z.number(),
+  hardPity: z.number(),
+  softPityStep: z.number(),
+  multipliers: z.object({ common: z.number(), rare: z.number(), superRare: z.number() }),
+  duplicateLevelBonus: z.number(),
+  maxShardLevel: z.number(),
+  missionTimerHours: z.number(),
+  timerSkipCredits: z.number(),
+  crudeCostCredits: z.number(),
+  firstCrudeFree: z.boolean(),
+  fakeDoorGiftSoul: z.number(),
+  inviteCooldownHours: z.number(),
+  analytics: z.object({ endpoint: z.string(), batchSize: z.number(), posthogKey: z.string(), posthogHost: z.string() }),
+  testMode: z.object({ compressPity: z.boolean(), softPityStart: z.number(), hardPity: z.number() }),
+}).refine((c) => Math.abs(c.rates.common + c.rates.rare + c.rates.superRare - 1) < 1e-9, 'rates must sum to 1');
+export type Config = z.infer<typeof ConfigSchema>;
+
+export const CharactersSchema = z.record(z.string(), z.object({
+  name: z.string(), short: z.string(), accent: z.string(), avatar: z.string().optional(), species: z.string().optional(),
+}));
+
+export const OutfitSchema = z.object({ id: z.string(), label: z.string(), shot: z.string(), cost: z.number() });
+export const SafehouseSchema = z.object({
+  room: z.object({ title: z.string(), baseShot: z.string() }),
+  styles: z.array(z.object({ id: z.string(), label: z.string(), shot: z.string() })),
+  outfits: z.record(Guy, z.array(OutfitSchema)),
+  invites: z.record(Guy, z.object({ id: z.string(), title: z.string(), placeholder: z.boolean().optional(), scenes: z.array(SceneSchema) })),
+});
+export type Outfit = z.infer<typeof OutfitSchema>;
+
+export const IdleSchema = z.object({
+  draft: z.boolean().optional(),
+  messages: z.array(z.object({ id: z.string(), after: z.string(), from: CharacterId, text: z.string() })),
+});
+export const ContactsSchema = z.object({
+  order: z.array(CharacterId),
+  seed: z.array(z.object({ from: CharacterId, text: z.string(), ts: z.string(), contactName: z.string().optional() })),
+  radio: z.array(z.object({ id: z.string(), title: z.string(), audio: z.string(), transcript: z.string() })),
+});
+export const SpeakeasySchema = z.object({ title: z.string(), shot: z.string(), draft: z.boolean().optional(), greetings: z.array(z.string()), firstFree: z.string() });
+export const ManifestSchema = z.object({
+  style: z.string(),
+  shots: z.array(z.object({ code: z.string(), group: z.string(), description: z.string(), prompt: z.string() }).passthrough()),
+}).passthrough();

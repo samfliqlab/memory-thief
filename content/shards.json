@@ -1,0 +1,459 @@
+[
+  {
+    "id": "sb01",
+    "guy": "brett",
+    "tier": "common",
+    "title": "First Day Partners",
+    "line": "He offered his hand like it was a dare. \"Bravetongue. I'm told you're trouble.\"\n\"You were told right.\"\nHe grinned like he'd been waiting years to hear it.",
+    "draft": true,
+    "media": {
+      "image": "SB01"
+    },
+    "scene": "Memory Guard academy hall, morning light through tall windows, Brett in a crisp new Guard uniform offering his hand to the camera with a sweet crooked smile"
+  },
+  {
+    "id": "sb02",
+    "guy": "brett",
+    "tier": "common",
+    "title": "The Rooftop Stakeout",
+    "line": "Six hours on a Queens rooftop. He shared his scarf without asking.\nAt 3 AM he whispered, \"If we were allowed, I'd ask you to dinner.\"\nWe weren't allowed.",
+    "draft": true,
+    "media": {
+      "image": "SB02"
+    },
+    "scene": "night rooftop in Queens, city lights below, Brett sitting close beside the camera wrapping a copper-coloured knit scarf toward the viewer, breath visible in the cold"
+  },
+  {
+    "id": "sb03",
+    "guy": "brett",
+    "tier": "common",
+    "title": "Cold Coffee, Version One",
+    "line": "The first cold coffee. Before it was a joke.\n\"I waited outside for an hour.\" \"Why?\" \"I wanted to be the first thing you saw.\"",
+    "draft": true,
+    "media": {
+      "image": "SB03"
+    },
+    "scene": "early morning Brooklyn street, Brett holding out a paper coffee cup to the camera, slightly sheepish, golden sunrise behind"
+  },
+  {
+    "id": "sb04",
+    "guy": "brett",
+    "tier": "common",
+    "title": "Elf Ears, Explained",
+    "line": "\"They're not sensitive.\" I touched one. He went pink to the collar.\n\"Okay. They're a little sensitive.\"",
+    "draft": true,
+    "media": {
+      "image": "SB04"
+    },
+    "scene": "cosy apartment at night, warm lamp light, Brett blushing and laughing, one hand half-raised to his pointed ear, looking at camera"
+  },
+  {
+    "id": "sb05",
+    "guy": "brett",
+    "tier": "common",
+    "title": "Sparring Match",
+    "line": "He let me win. I made him fight again until he didn't.\nThen he lay on the mat laughing, and said my name like it was a secret.",
+    "draft": true,
+    "media": {
+      "image": "SB05"
+    },
+    "scene": "Guard training gym, Brett lying on a blue sparring mat, hair messy, laughing up at the camera, sweat and soft overhead light"
+  },
+  {
+    "id": "sb06",
+    "guy": "brett",
+    "tier": "common",
+    "title": "The Lantern Festival",
+    "line": "Paper lanterns over the Hudson. He wrote a wish and wouldn't show me.\nI found it years later in his coat pocket. It said my name.",
+    "draft": true,
+    "media": {
+      "image": "SB06"
+    },
+    "scene": "night riverside festival on the Hudson, floating paper lanterns, Brett holding a glowing paper lantern, looking at camera with a soft smile"
+  },
+  {
+    "id": "sb07",
+    "guy": "brett",
+    "tier": "common",
+    "title": "Code Violation",
+    "line": "\"Romance violates code,\" he said, very close.\n\"So does this.\"\nNeither of us moved away.",
+    "draft": true,
+    "media": {
+      "image": "SB07"
+    },
+    "scene": "dim Memory Guard locker room, Brett leaning very close to camera, foreheads almost touching, tense tender expression, blue-grey light"
+  },
+  {
+    "id": "sb08",
+    "guy": "brett",
+    "tier": "common",
+    "title": "Snow on Fifth",
+    "line": "The first snow. He caught a flake on his tongue like a kid, then pretended he hadn't.\n\"Guards don't do that.\" \"You just did.\"",
+    "draft": true,
+    "media": {
+      "image": "SB08"
+    },
+    "scene": "Fifth Avenue in heavy snowfall at dusk, Brett in a dark wool coat with snow in his copper curls, tongue out catching a snowflake, laughing"
+  },
+  {
+    "id": "sb09",
+    "guy": "brett",
+    "tier": "rare",
+    "title": "Photo: Asleep on Duty",
+    "line": "A photo I took and swore I'd delete. Brett, asleep at his desk, my jacket over his shoulders.\nI never deleted it.",
+    "draft": true,
+    "media": {
+      "image": "SB09"
+    },
+    "kind": "photo",
+    "scene": "Memory Guard precinct at night, Brett asleep at a desk with his head on his folded arms, a woman's black jacket draped over his shoulders, soft desk lamp, intimate candid photo"
+  },
+  {
+    "id": "sb10",
+    "guy": "brett",
+    "tier": "rare",
+    "title": "Voice: Voicemail, 2:14 AM",
+    "line": "A voicemail I don't remember receiving.",
+    "draft": true,
+    "media": {
+      "image": "SB10",
+      "audio": "sb10"
+    },
+    "kind": "voice",
+    "voiceText": "Hey. It's me. You're asleep, obviously. I just... I wanted to hear your voice say hello on the message. That's all. Okay. Goodnight, Nia. Lock your door.",
+    "scene": "Brett on a dark street at 2 AM holding a phone to his ear, rain, neon reflections, looking at camera"
+  },
+  {
+    "id": "sb11",
+    "guy": "brett",
+    "tier": "rare",
+    "title": "Voice: The Promise",
+    "line": "His voice, very close, in the dark of a stakeout car.",
+    "draft": true,
+    "media": {
+      "image": "SB11",
+      "audio": "sb11"
+    },
+    "kind": "voice",
+    "voiceText": "If they ever make us forget, I'll find you anyway. I don't care what the code says. I'll find you. That's a promise.",
+    "scene": "inside a car at night, rain on the windows, Brett in the passenger seat turned toward the camera, streetlight across his face, serious and tender"
+  },
+  {
+    "id": "sb12",
+    "guy": "brett",
+    "tier": "superRare",
+    "title": "Central Park, Before",
+    "line": "The day in Central Park the city made me forget.",
+    "draft": true,
+    "media": {
+      "video": "shard-brett-top",
+      "poster": "shard-brett-top-poster"
+    },
+    "kind": "video",
+    "scene": "video"
+  },
+  {
+    "id": "sn01",
+    "guy": "naird",
+    "tier": "common",
+    "title": "The First Deal",
+    "line": "\"First one's free,\" he said. \"After that, it's your soul.\"\nHe was joking. I think.",
+    "draft": true,
+    "media": {
+      "image": "SN01"
+    },
+    "scene": "dark Bronx speakeasy booth, neon pink and cyan, Naird sliding a small glowing violet vial across the table toward the camera, sly smirk"
+  },
+  {
+    "id": "sn02",
+    "guy": "naird",
+    "tier": "common",
+    "title": "Fire Escape",
+    "line": "We sat on his fire escape until the sun came up.\nHe named every star wrong on purpose until I laughed.",
+    "draft": true,
+    "media": {
+      "image": "SN02"
+    },
+    "scene": "Bronx fire escape at dawn, Naird sitting on the iron steps, pointing up at the fading stars, laughing, violet eyes glinting"
+  },
+  {
+    "id": "sn03",
+    "guy": "naird",
+    "tier": "common",
+    "title": "The Motorcycle",
+    "line": "\"Hold on.\" \"To what?\" \"Me, sweetheart. Obviously.\"\nThe Bronx went by in streaks of neon.",
+    "draft": true,
+    "media": {
+      "image": "SN03"
+    },
+    "scene": "Naird on a black motorcycle at night on a neon-lit Bronx street, looking back over his shoulder at the camera, grinning"
+  },
+  {
+    "id": "sn04",
+    "guy": "naird",
+    "tier": "common",
+    "title": "Witch Fire",
+    "line": "He lit a candle with two fingers, showing off.\nThen he burned himself and swore so creatively I nearly fell off the bar stool.",
+    "draft": true,
+    "media": {
+      "image": "SN04"
+    },
+    "scene": "speakeasy bar counter, Naird holding up two fingers with a small violet flame dancing above them, candlelight, mischievous look at camera"
+  },
+  {
+    "id": "sn05",
+    "guy": "naird",
+    "tier": "common",
+    "title": "The Jacket",
+    "line": "\"You're cold.\" \"I'm fine.\" His jacket was already around me.\nIt smelled like smoke and something sweet I still can't name.",
+    "draft": true,
+    "media": {
+      "image": "SN05"
+    },
+    "scene": "rainy Bronx alley, Naird taking off his leather jacket and holding it out toward the camera, rain on his shoulders, soft smile"
+  },
+  {
+    "id": "sn06",
+    "guy": "naird",
+    "tier": "common",
+    "title": "Last Call",
+    "line": "He wiped the bar down slowly so I'd have a reason to stay.\n\"We're closed.\" \"Then why are you still pouring?\"",
+    "draft": true,
+    "media": {
+      "image": "SN06"
+    },
+    "scene": "empty speakeasy after closing, chairs on tables, Naird behind the bar pouring a glowing violet drink, looking at camera with a half smile"
+  },
+  {
+    "id": "sn07",
+    "guy": "naird",
+    "tier": "common",
+    "title": "The Scar",
+    "line": "He let me trace the scar on his collarbone.\n\"A gangster gave me that when I was seven.\" A pause. \"I gave him worse at twenty.\"",
+    "draft": true,
+    "media": {
+      "image": "SN07"
+    },
+    "scene": "dim bedroom lit by violet neon through the window, Naird in a loose tank top, looking down at the camera, vulnerable expression"
+  },
+  {
+    "id": "sn08",
+    "guy": "naird",
+    "tier": "common",
+    "title": "Rooftop Garden",
+    "line": "He grew herbs on his roof for elixirs. And roses, for no reason he'd admit.\n\"For the Crude.\" \"Roses aren't in Crude.\" \"Don't tell anyone.\"",
+    "draft": true,
+    "media": {
+      "image": "SN08"
+    },
+    "scene": "Bronx rooftop garden at golden hour, Naird crouching among herbs and red roses, holding out a single rose to the camera, smirking"
+  },
+  {
+    "id": "sn09",
+    "guy": "naird",
+    "tier": "rare",
+    "title": "Voice: Don't Come Back",
+    "line": "A voice note he sent, and then tried to unsend.",
+    "draft": true,
+    "media": {
+      "image": "SN09",
+      "audio": "sn09"
+    },
+    "kind": "voice",
+    "voiceText": "Don't come back here, Nia. I mean it. People who know what I know end up forgotten, and I... I'd rather be forgotten than watch it happen to you.",
+    "scene": "Naird alone in a dark booth at the speakeasy, phone in hand, violet neon on his face, troubled expression"
+  },
+  {
+    "id": "sn10",
+    "guy": "naird",
+    "tier": "rare",
+    "title": "Photo: Polaroid at the Bar",
+    "line": "A polaroid tucked behind the register. Me, laughing. Him, looking at me instead of the camera.",
+    "draft": true,
+    "media": {
+      "image": "SN10"
+    },
+    "kind": "photo",
+    "scene": "polaroid-style flash photo inside a neon speakeasy, Naird beside the bar looking sideways at someone off-frame with an unguarded fond smile, slightly overexposed flash"
+  },
+  {
+    "id": "sn11",
+    "guy": "naird",
+    "tier": "rare",
+    "title": "Photo: The Bronx at 4 AM",
+    "line": "He sent me the photo with no caption. The street outside my old apartment. His bike, parked, waiting.",
+    "draft": true,
+    "media": {
+      "image": "SN11"
+    },
+    "kind": "photo",
+    "scene": "Bronx street at 4 AM, empty, sodium lights, a black motorcycle parked under a streetlamp outside a brownstone, Naird leaning on it looking up at a window"
+  },
+  {
+    "id": "sn12",
+    "guy": "naird",
+    "tier": "superRare",
+    "title": "Bronx Alley, Before",
+    "line": "The alley where he first said my name like it mattered.",
+    "draft": true,
+    "media": {
+      "video": "shard-naird-top",
+      "poster": "shard-naird-top-poster"
+    },
+    "kind": "video",
+    "scene": "video"
+  },
+  {
+    "id": "sc01",
+    "guy": "callum",
+    "tier": "common",
+    "title": "The Library Stacks",
+    "line": "He was reading in my favourite corner. I told him so.\n\"Then I'll come back tomorrow,\" he said, \"to annoy you properly.\"",
+    "draft": true,
+    "media": {
+      "image": "SC01"
+    },
+    "scene": "Columbia library stacks, warm lamp light, Callum in a white linen shirt sitting on the floor between shelves with a book, looking up at the camera, amused"
+  },
+  {
+    "id": "sc02",
+    "guy": "callum",
+    "tier": "common",
+    "title": "Cherry Blossom, First",
+    "line": "He caught a petal before it hit my hair.\n\"Make a wish.\" \"That's eyelashes.\" \"I won't tell the petals.\"",
+    "draft": true,
+    "media": {
+      "image": "SC02"
+    },
+    "scene": "cherry blossom park in spring, petals falling, Callum holding a single pink petal on his fingertip toward the camera, gentle smile"
+  },
+  {
+    "id": "sc03",
+    "guy": "callum",
+    "tier": "common",
+    "title": "Margins",
+    "line": "He wrote in the margins of my books. Little arguments with the authors.\nOn the last page of one: \"You're right. I'm wrong. Don't tell her.\"",
+    "draft": true,
+    "media": {
+      "image": "SC03"
+    },
+    "scene": "close view of Callum at a wooden desk writing in the margin of an old book with a fountain pen, white shirt sleeves rolled, warm evening light, looking up at camera"
+  },
+  {
+    "id": "sc04",
+    "guy": "callum",
+    "tier": "common",
+    "title": "The Protest",
+    "line": "He held my hand through the crowd at Washington Square.\n\"What are we marching for?\" \"Each other,\" he said. I thought it was a line.",
+    "draft": true,
+    "media": {
+      "image": "SC04"
+    },
+    "scene": "night protest in Washington Square Park, candles and signs, Callum turned toward the camera holding a candle, earnest expression, crowd blurred behind"
+  },
+  {
+    "id": "sc05",
+    "guy": "callum",
+    "tier": "common",
+    "title": "Morningside Dawn",
+    "line": "Coffee on his windowsill at 6 AM. He didn't speak until the sun was fully up.\nThen: \"I dreamed about you before I met you.\"",
+    "draft": true,
+    "media": {
+      "image": "SC05"
+    },
+    "scene": "small apartment window in Morningside Heights at dawn, Callum sitting on the windowsill with a mug, soft pink sunrise light, looking at camera"
+  },
+  {
+    "id": "sc06",
+    "guy": "callum",
+    "tier": "common",
+    "title": "Glasses Off",
+    "line": "He takes his glasses off when he's about to say something true.\nHe took them off a lot around me.",
+    "draft": true,
+    "media": {
+      "image": "SC06"
+    },
+    "scene": "cramped professor's office, books everywhere, Callum taking off his reading glasses, looking intently at the camera, warm lamp light"
+  },
+  {
+    "id": "sc07",
+    "guy": "callum",
+    "tier": "common",
+    "title": "The Train to Kyoto",
+    "line": "He fell asleep on my shoulder somewhere past Nagoya.\nI didn't move for two hours. My arm never forgave me.",
+    "draft": true,
+    "media": {
+      "image": "SC07"
+    },
+    "scene": "Japanese bullet train interior, window light, Callum asleep against the camera's shoulder, blond hair falling over his face, peaceful"
+  },
+  {
+    "id": "sc08",
+    "guy": "callum",
+    "tier": "common",
+    "title": "Ink Stains",
+    "line": "He always had ink on his hands. I'd find it on my wrists after.\nLike he'd been writing me down so he wouldn't forget.",
+    "draft": true,
+    "media": {
+      "image": "SC08"
+    },
+    "scene": "close shot of Callum's ink-stained fingers holding the camera-holder's wrist gently, his face soft in the background, warm dim light"
+  },
+  {
+    "id": "sc09",
+    "guy": "callum",
+    "tier": "rare",
+    "title": "Photo: Kyoto Temple Steps",
+    "line": "The photo he took of me, then turned the camera around. Us. Petals in the frame.",
+    "draft": true,
+    "media": {
+      "image": "SC09"
+    },
+    "kind": "photo",
+    "scene": "Kyoto temple stone steps with cherry blossoms, Callum in a white shirt taking a close selfie-style photo, laughing, petals drifting through the frame, warm film photo look"
+  },
+  {
+    "id": "sc10",
+    "guy": "callum",
+    "tier": "rare",
+    "title": "Voice: Lecture Notes",
+    "line": "A recording on his phone, labelled only with my initial.",
+    "draft": true,
+    "media": {
+      "image": "SC10",
+      "audio": "sc10"
+    },
+    "kind": "voice",
+    "voiceText": "Note to self. She asked if I think he's right. I said ask me in my office. Really, I wanted to say: I don't know anything anymore, except that I want you to keep asking.",
+    "scene": "Callum at a lectern in an empty lecture hall at night, holding his phone close to his mouth, recording a voice note, soft spotlight"
+  },
+  {
+    "id": "sc11",
+    "guy": "callum",
+    "tier": "rare",
+    "title": "Voice: Wake Up",
+    "line": "Morning. His voice, half asleep, the sheets rustling.",
+    "draft": true,
+    "media": {
+      "image": "SC11",
+      "audio": "sc11"
+    },
+    "kind": "voice",
+    "voiceText": "Wake up. No, don't. Stay. Five more minutes. I had the strangest dream that I'd forgotten you. Stay where I can see you.",
+    "scene": "bedroom at dawn, white sheets, Callum half-asleep on a pillow looking at the camera, soft golden light, tousled blond hair"
+  },
+  {
+    "id": "sc12",
+    "guy": "callum",
+    "tier": "superRare",
+    "title": "Kyoto, Before",
+    "line": "The garden in Kyoto. His hands over my eyes. The kiss the city made me forget.",
+    "draft": true,
+    "media": {
+      "video": "shard-callum-top",
+      "poster": "shard-callum-top-poster"
+    },
+    "kind": "video",
+    "scene": "video"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "music": [
+    { "id": "theme", "prompt": "Soft, eerie cinematic background music for a romantic mystery otome game. Delicate felt piano and music box melody, airy wordless choir pad, slow strings, distant glassy bells, lots of reverb. Melancholy, dreamy and romantic, a little unsettling. Slow tempo, quiet and seamless, loop-friendly. Instrumental, no vocals." },
+    { "id": "investigation", "prompt": "Quiet eerie investigation underscore for a romantic mystery game. Soft pulsing synth bass, ticking clock-like percussion, sparse piano notes, cold airy pads, tension but gentle. Slow, minimal, loop-friendly. Instrumental, no vocals." },
+    { "id": "underworld", "prompt": "Sultry dark speakeasy ambience for a fantasy romance game. Slow trip-hop beat, muted jazz double bass, smoky Rhodes chords, distant muted trumpet, neon noir mood, intimate and dangerous. Quiet, loop-friendly. Instrumental, no vocals." },
+    { "id": "tender", "prompt": "Tender, bittersweet romantic underscore for an otome game. Solo felt piano with soft cello, warm strings swelling gently, hints of koto, falling cherry blossom feeling, nostalgic and aching. Slow, quiet, loop-friendly. Instrumental, no vocals." },
+    { "id": "tension", "prompt": "Cold, oppressive tension underscore for a political fantasy drama. Low sustained strings, deep sub drones, slow heartbeat timpani, dissonant high violin harmonics, eerie and quiet. Slow, loop-friendly. Instrumental, no vocals." }
+  ],
+  "voices": {
+    "brett": "English_Gentle-voiced_man",
+    "naird": "English_magnetic_voiced_man",
+    "callum": "English_ReservedYoungMan",
+    "dispatch": "English_Trustworth_Man",
+    "host": "English_expressive_narrator"
+  },
+  "clips": [
+    { "id": "radio-m1", "fx": "radio", "parts": [{ "voice": "dispatch", "text": "All units, Brooklyn. Be advised. Motorcycle, no plates, heading for the Bronx. Rider unknown. Do not pursue across the river. Repeat, motorcycle, no plates, heading for the Bronx." }] },
+    { "id": "radio-ambient", "fx": "radio", "parts": [{ "voice": "dispatch", "text": "All units, Collective Memory breach confirmed. Midtown cordon in effect. Civilians reporting memory gaps. Do not engage the Unthreaded. Await Guard instructions." }] },
+    { "id": "podcast-m3", "fx": "podcast", "parts": [
+      { "voice": "host", "text": "Welcome back to The Night Desk. My guest tonight literally wrote the book on Blackhood. Professor Ortega, everyone in this city wants to know. Who is he?" },
+      { "voice": "callum", "text": "Blackhood isn't a man. He's a symptom. You can arrest a symptom. You can wipe it, you can forget it. But it comes back, every time, until you fix the disease." },
+      { "voice": "host", "text": "And the disease is?" },
+      { "voice": "callum", "text": "Fix the disease. That's all I'll say on air." }
+    ]}
+  ]
+}

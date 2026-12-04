@@ -1,0 +1,785 @@
+{
+  "generatedBy": "scripts/gen-media.mjs",
+  "style": "Cinematic film still from a premium dark fantasy romance series set in modern New York. Photoreal, moody teal-and-amber grade, shallow depth of field. POV: the camera is the viewer, Nia; characters look and speak straight to camera. No text unless specified, no watermark, no logos.",
+  "shots": [
+    {
+      "code": "M1.01",
+      "group": "story",
+      "description": "Brett leans on a brass railing outside the Brooklyn Bank, two coffees, hands one to camera.",
+      "prompt": "Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile) wearing his dark grey tactical Memory Guard uniform with silver piping and straps, leaning on a brass railing outside an old marble bank in Brooklyn on a grey morning, holding two paper coffee cups and offering one straight toward the camera, sweet crooked smile, looking into the lens.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M1.02",
+      "group": "story",
+      "description": "Brooklyn Bank vault: a dimmer amber memory orb; an old nervous elf keeper waves them in.",
+      "prompt": "Interior of a marble and brass bank vault. In the centre floats a large faceted amber-gold crystal sphere made of glowing memory fragments (like the reference image orb), dimmer and smaller. An old, nervous elf keeper with long white hair, pointed ears and a brass-buttoned waistcoat waves toward the camera. Warm dim amber light, dust in the air.",
+      "refs": [],
+      "sceneRefs": [
+        "orb"
+      ],
+      "size": "portrait"
+    },
+    {
+      "code": "M1.03",
+      "group": "story",
+      "description": "Sealed drain under the orb, a crust of glittering residue around it.",
+      "prompt": "Close-up of a round brass floor drain beneath a glowing amber crystal orb in a marble vault. Around the drain, a crust of glittering iridescent gold residue like crystallised memories. Moody, mysterious, shallow depth of field.",
+      "refs": [],
+      "sceneRefs": [
+        "orb"
+      ],
+      "size": "portrait"
+    },
+    {
+      "code": "M1.04",
+      "group": "story",
+      "description": "Brett on the bank steps reading a file on a tablet.",
+      "prompt": "Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile) in his dark grey tactical Memory Guard uniform with silver piping and straps, standing on the stone steps of an old Brooklyn bank, reading a glowing tablet, glancing up at the camera with a worried look. Overcast daylight.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M1.E1",
+      "group": "evidence",
+      "description": "Evidence photo: purple scorch marks on the brass drain. Witch magic.",
+      "prompt": "Evidence photograph, flash-lit close-up: a brass drain grate with scorched purple-violet burn marks spiralling outward, faint glittering residue, evidence ruler at the edge. Forensic photo look.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "square"
+    },
+    {
+      "code": "M1.F1",
+      "group": "surge",
+      "description": "Memory flash: same bank steps, a different sunlit day; Nia and Brett, laughing.",
+      "prompt": "Dreamlike sunlit memory: the stone steps of a Brooklyn bank in warm summer light. Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile) in a casual white t-shirt and denim jacket, laughing at something off screen, sunlight flare, golden haze, soft-focus edges like a half-remembered dream.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M2.01",
+      "group": "story",
+      "description": "Graffiti hallway to the Underworld bar, neon under the far door; a huge witch bouncer.",
+      "prompt": "A narrow graffiti-covered hallway at night, pink and cyan neon glowing under a heavy far door. A huge, broad-shouldered witch bouncer with tattoos and a shaved head blocks the way, sniffing the air suspiciously, looking at camera.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M2.02",
+      "group": "story",
+      "description": "Underworld bar main room: velvet booths, glowing bottles; Naird alone with a violet drink, not looking up.",
+      "prompt": "A 1920s-style speakeasy with neon pink and cyan light, velvet booths and glowing bottles. Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face) wearing a dark open shirt and leather jacket, sits alone in a booth with a glass of glowing violet liquid, looking down at it, not at camera.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M2.03",
+      "group": "story",
+      "description": "Naird looks up, straight to camera. Smirk.",
+      "prompt": "Close-up in a neon speakeasy booth: Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face) looks up straight into the camera with a slow knowing smirk, violet eyes glinting, pink and cyan neon rim light.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M2.04",
+      "group": "story",
+      "description": "Naird slides the glowing violet glass of Crude across the table.",
+      "prompt": "Speakeasy table close-up: Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face)'s hand sliding a glass of glowing violet liquid across a dark wooden table toward the camera; his smirking face softly out of focus behind it. Neon pink and cyan.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M2.05",
+      "group": "story",
+      "description": "Back in the booth; Naird closer now, very still.",
+      "prompt": "Intimate close shot in a velvet speakeasy booth: Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face) sitting very close to the camera, very still, serious, almost tender expression, violet neon on his face.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M2.F1",
+      "group": "surge",
+      "description": "Memory flash: a warmer Bronx alley, Nia laughing, Naird's jacket around her shoulders.",
+      "prompt": "Dreamlike warm memory: a Bronx alley at night glowing amber instead of cold, string lights. Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face) laughing, draping his leather jacket toward the camera's shoulders. Soft-focus edges like a half-remembered dream.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.01",
+      "group": "story",
+      "description": "Mayor's office: Allan behind the oak desk.",
+      "prompt": "A grand mayor's office with oak panelling, bookshelves and a New York city seal on the wall (like the reference office). Mayor Allan Ewing (the man from the reference image: wavy dark brown hair, cold blue eyes, navy suit, burgundy tie, city seal lapel pin) sits behind a large oak desk, fingers steepled, looking coldly at the camera.",
+      "refs": [
+        "allan"
+      ],
+      "sceneRefs": [
+        "mayor-office"
+      ],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.02",
+      "group": "story",
+      "description": "Allan stands. Close on his face. Cold.",
+      "prompt": "Close-up: Mayor Allan Ewing (the man from the reference image: wavy dark brown hair, cold blue eyes, navy suit, burgundy tie, city seal lapel pin) standing, leaning toward the camera across an oak desk, cold contemptuous expression, hard side light, office bookshelves blurred behind.",
+      "refs": [
+        "allan"
+      ],
+      "sceneRefs": [
+        "mayor-office"
+      ],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.03",
+      "group": "story",
+      "description": "Safe house: a bare, beautiful apartment with a river view and dust sheets.",
+      "prompt": "A bare but beautiful Riverside Drive apartment at dusk: tall windows with a view over the Hudson river, white dust sheets over furniture, parquet floor, soft blue evening light. Empty, no people.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.04",
+      "group": "story",
+      "description": "Columbia lecture hall: Callum at the lectern, half-empty hall, evening.",
+      "prompt": "A wood-panelled tiered lecture hall at Columbia in the evening, half empty. Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle) in a rolled-sleeve white oxford shirt and reading glasses stands at the lectern, looking up toward the camera in the back row, caught mid-sentence.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.05",
+      "group": "story",
+      "description": "Callum's office: books, a map of memory banks with pins; he takes off his glasses.",
+      "prompt": "A cramped professor's office crammed with books, a large world map of memory banks with red pins, a window onto Morningside Heights at night. Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle) in a rolled-sleeve white shirt takes off his reading glasses, looking intently at the camera. Warm lamp light.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.06",
+      "group": "story",
+      "description": "Callum hands Nia his notes on Blackhood.",
+      "prompt": "Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle) in his office holds out a worn leather notebook of handwritten notes toward the camera, warm lamp light, books behind.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.07",
+      "group": "story",
+      "description": "Extreme close-up of the handwriting: 'They're lying to you. Go to him.'",
+      "prompt": "Extreme close-up of a handwritten note on old cream paper in slanted ink handwriting that reads exactly: \"They're lying to you. Go to him.\" Dramatic shallow focus, warm lamp light, a cherry blossom petal resting on the page.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.F1",
+      "group": "surge",
+      "description": "Memory flash: the Kyoto garden, petals, Callum's hands over her eyes.",
+      "prompt": "Dreamlike memory in a Kyoto garden in full cherry blossom: Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle) in a white linen shirt standing close, smiling softly, pink petals swirling between him and the camera, his hands reaching toward the viewer's eyes. Soft-focus edges like a half-remembered dream.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.S1",
+      "group": "phone",
+      "description": "Snap! post: Callum lecturing to a full hall.",
+      "prompt": "Social media photo: Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle) lecturing to a full wood-panelled hall, photographed from the audience, warm light.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "square"
+    },
+    {
+      "code": "M3.S2",
+      "group": "phone",
+      "description": "Snap! post: book cover 'Blackhood: Anatomy of a Movement'.",
+      "prompt": "Hardcover book on a wooden desk, dark cover with a hooded silhouette made of broken golden threads, title text exactly: \"BLACKHOOD\" and subtitle \"Anatomy of a Movement\", author \"Callum Ortega\". Product photo, soft light.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "square"
+    },
+    {
+      "code": "M3.S3",
+      "group": "phone",
+      "description": "Snap! post: Morningside at dawn.",
+      "prompt": "Social media photo: Morningside Heights rooftops at pink dawn from an apartment window, a coffee mug on the sill, one cherry blossom petal on the glass.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "square"
+    },
+    {
+      "code": "SH.1",
+      "group": "safehouse",
+      "description": "Safe house style: Riverside Calm.",
+      "prompt": "The same Riverside Drive apartment living room with tall windows over the Hudson at dusk, now styled 'Riverside Calm': soft linen sofa, pale oak, cream and sage textiles, plants, warm lamps. Interior design photo, no people.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SH.2",
+      "group": "safehouse",
+      "description": "Safe house style: Velvet Noir.",
+      "prompt": "The same Riverside Drive apartment living room with tall windows over the Hudson at night, now styled 'Velvet Noir': deep plum velvet sofa, black lacquer, brass lamps, moody violet accents, candles. Interior design photo, no people.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SH.3",
+      "group": "safehouse",
+      "description": "Safe house style: Kyoto Bloom.",
+      "prompt": "The same Riverside Drive apartment living room with tall windows over the Hudson at dusk, now styled 'Kyoto Bloom': low wooden furniture, paper lanterns, cherry blossom branches in vases, blush pink and white textiles. Interior design photo, no people.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SP.1",
+      "group": "hub",
+      "description": "Speakeasy bar counter at the Underworld, Naird behind the bar.",
+      "prompt": "Neon pink and cyan speakeasy bar counter lined with glowing violet bottles. Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face) behind the bar polishing a glass, looking at the camera with a sly welcoming smirk.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "HUB.1",
+      "group": "hub",
+      "description": "Hub backdrop: New York at night, golden memory threads over the skyline.",
+      "prompt": "Manhattan skyline at night from a high rooftop, faint golden glowing threads weaving between the buildings like a net of memories, a huge golden faceted orb glowing faintly above midtown. Moody, cinematic, no people.",
+      "refs": [],
+      "sceneRefs": [
+        "orb"
+      ],
+      "size": "portrait"
+    },
+    {
+      "code": "KEY.1",
+      "group": "hub",
+      "description": "Title key art: Nia with Brett, Naird and Callum behind her.",
+      "prompt": "Cinematic key art poster without any text: Nia (the young woman from the reference image: wavy light-brown hair, blue eyes) in a dark grey tactical jacket in the foreground looking at camera; behind her, faded into golden memory light, Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile), Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face) and Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle). Golden memory threads connect them. Dark, romantic, mysterious.",
+      "refs": [
+        "nia",
+        "brett",
+        "naird",
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "OF.B1",
+      "group": "outfit",
+      "description": "Outfit 1 for brett.",
+      "prompt": "Full-length fashion portrait in a softly lit studio with a dusky violet backdrop: Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile) wearing his dark grey tactical Memory Guard uniform with silver piping and straps, relaxed confident pose, looking at camera. Fashion editorial, otome game dress-up card.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "OF.B2",
+      "group": "outfit",
+      "description": "Outfit 2 for brett.",
+      "prompt": "Full-length fashion portrait in a softly lit studio with a dusky violet backdrop: Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile) wearing a cosy cream cable-knit sweater and dark jeans, relaxed confident pose, looking at camera. Fashion editorial, otome game dress-up card.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "OF.B3",
+      "group": "outfit",
+      "description": "Outfit 3 for brett.",
+      "prompt": "Full-length fashion portrait in a softly lit studio with a dusky violet backdrop: Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile) wearing a midnight-blue velvet tuxedo jacket with a black silk shirt, relaxed confident pose, looking at camera. Fashion editorial, otome game dress-up card.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "OF.N1",
+      "group": "outfit",
+      "description": "Outfit 1 for naird.",
+      "prompt": "Full-length fashion portrait in a softly lit studio with a dusky violet backdrop: Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face) wearing a black leather jacket over a mint tank top and plaid trousers, relaxed confident pose, looking at camera. Fashion editorial, otome game dress-up card.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "OF.N2",
+      "group": "outfit",
+      "description": "Outfit 2 for naird.",
+      "prompt": "Full-length fashion portrait in a softly lit studio with a dusky violet backdrop: Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face) wearing a violet leather jacket over a black mesh shirt and silver rings, relaxed confident pose, looking at camera. Fashion editorial, otome game dress-up card.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "OF.N3",
+      "group": "outfit",
+      "description": "Outfit 3 for naird.",
+      "prompt": "Full-length fashion portrait in a softly lit studio with a dusky violet backdrop: Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face) wearing an open black silk shirt and tailored trousers, gold chain, relaxed confident pose, looking at camera. Fashion editorial, otome game dress-up card.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "OF.C1",
+      "group": "outfit",
+      "description": "Outfit 1 for callum.",
+      "prompt": "Full-length fashion portrait in a softly lit studio with a dusky violet backdrop: Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle) wearing a loose white linen shirt and beige trousers, relaxed confident pose, looking at camera. Fashion editorial, otome game dress-up card.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "OF.C2",
+      "group": "outfit",
+      "description": "Outfit 2 for callum.",
+      "prompt": "Full-length fashion portrait in a softly lit studio with a dusky violet backdrop: Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle) wearing a rolled-sleeve white oxford shirt, dark trousers and reading glasses, relaxed confident pose, looking at camera. Fashion editorial, otome game dress-up card.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "OF.C3",
+      "group": "outfit",
+      "description": "Outfit 3 for callum.",
+      "prompt": "Full-length fashion portrait in a softly lit studio with a dusky violet backdrop: Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle) wearing a dark indigo yukata-inspired evening jacket over a white shirt, relaxed confident pose, looking at camera. Fashion editorial, otome game dress-up card.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB01",
+      "group": "shard",
+      "description": "Shard: First Day Partners (brett, common).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): Memory Guard academy hall, morning light through tall windows, Brett in a crisp new Guard uniform offering his hand to the camera with a sweet crooked smile.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB02",
+      "group": "shard",
+      "description": "Shard: The Rooftop Stakeout (brett, common).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): night rooftop in Queens, city lights below, Brett sitting close beside the camera wrapping a copper-coloured knit scarf toward the viewer, breath visible in the cold.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB03",
+      "group": "shard",
+      "description": "Shard: Cold Coffee, Version One (brett, common).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): early morning Brooklyn street, Brett holding out a paper coffee cup to the camera, slightly sheepish, golden sunrise behind.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB04",
+      "group": "shard",
+      "description": "Shard: Elf Ears, Explained (brett, common).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): cosy apartment at night, warm lamp light, Brett blushing and laughing, one hand half-raised to his pointed ear, looking at camera.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB05",
+      "group": "shard",
+      "description": "Shard: Sparring Match (brett, common).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): Guard training gym, Brett lying on a blue sparring mat, hair messy, laughing up at the camera, sweat and soft overhead light.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB06",
+      "group": "shard",
+      "description": "Shard: The Lantern Festival (brett, common).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): night riverside festival on the Hudson, floating paper lanterns, Brett holding a glowing paper lantern, looking at camera with a soft smile.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB07",
+      "group": "shard",
+      "description": "Shard: Code Violation (brett, common).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): dim Memory Guard locker room, Brett leaning very close to camera, foreheads almost touching, tense tender expression, blue-grey light.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB08",
+      "group": "shard",
+      "description": "Shard: Snow on Fifth (brett, common).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): Fifth Avenue in heavy snowfall at dusk, Brett in a dark wool coat with snow in his copper curls, tongue out catching a snowflake, laughing.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB09",
+      "group": "shard",
+      "description": "Shard: Photo: Asleep on Duty (brett, rare).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): Memory Guard precinct at night, Brett asleep at a desk with his head on his folded arms, a woman's black jacket draped over his shoulders, soft desk lamp, intimate candid photo.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB10",
+      "group": "shard",
+      "description": "Shard: Voice: Voicemail, 2:14 AM (brett, rare).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): Brett on a dark street at 2 AM holding a phone to his ear, rain, neon reflections, looking at camera.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SB11",
+      "group": "shard",
+      "description": "Shard: Voice: The Promise (brett, rare).",
+      "prompt": "Memory of a past life with Brett (the copper-haired elf from the reference image: pointed ears, copper-red curls, freckles, bright blue eyes, sweet crooked smile): inside a car at night, rain on the windows, Brett in the passenger seat turned toward the camera, streetlight across his face, serious and tender.",
+      "refs": [
+        "brett"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN01",
+      "group": "shard",
+      "description": "Shard: The First Deal (naird, common).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): dark Bronx speakeasy booth, neon pink and cyan, Naird sliding a small glowing violet vial across the table toward the camera, sly smirk.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN02",
+      "group": "shard",
+      "description": "Shard: Fire Escape (naird, common).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): Bronx fire escape at dawn, Naird sitting on the iron steps, pointing up at the fading stars, laughing, violet eyes glinting.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN03",
+      "group": "shard",
+      "description": "Shard: The Motorcycle (naird, common).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): Naird on a black motorcycle at night on a neon-lit Bronx street, looking back over his shoulder at the camera, grinning.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN04",
+      "group": "shard",
+      "description": "Shard: Witch Fire (naird, common).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): speakeasy bar counter, Naird holding up two fingers with a small violet flame dancing above them, candlelight, mischievous look at camera.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN05",
+      "group": "shard",
+      "description": "Shard: The Jacket (naird, common).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): rainy Bronx alley, Naird taking off his leather jacket and holding it out toward the camera, rain on his shoulders, soft smile.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN06",
+      "group": "shard",
+      "description": "Shard: Last Call (naird, common).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): empty speakeasy after closing, chairs on tables, Naird behind the bar pouring a glowing violet drink, looking at camera with a half smile.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN07",
+      "group": "shard",
+      "description": "Shard: The Scar (naird, common).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): dim bedroom lit by violet neon through the window, Naird in a loose tank top, looking down at the camera, vulnerable expression.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN08",
+      "group": "shard",
+      "description": "Shard: Rooftop Garden (naird, common).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): Bronx rooftop garden at golden hour, Naird crouching among herbs and red roses, holding out a single rose to the camera, smirking.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN09",
+      "group": "shard",
+      "description": "Shard: Voice: Don't Come Back (naird, rare).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): Naird alone in a dark booth at the speakeasy, phone in hand, violet neon on his face, troubled expression.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN10",
+      "group": "shard",
+      "description": "Shard: Photo: Polaroid at the Bar (naird, rare).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): polaroid-style flash photo inside a neon speakeasy, Naird beside the bar looking sideways at someone off-frame with an unguarded fond smile, slightly overexposed flash.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SN11",
+      "group": "shard",
+      "description": "Shard: Photo: The Bronx at 4 AM (naird, rare).",
+      "prompt": "Memory of a past life with Naird (the man from the reference image: light brown skin, short twisted dreadlocks, violet eyes, long handsome smirking face): Bronx street at 4 AM, empty, sodium lights, a black motorcycle parked under a streetlamp outside a brownstone, Naird leaning on it looking up at a window.",
+      "refs": [
+        "naird"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC01",
+      "group": "shard",
+      "description": "Shard: The Library Stacks (callum, common).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): Columbia library stacks, warm lamp light, Callum in a white linen shirt sitting on the floor between shelves with a book, looking up at the camera, amused.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC02",
+      "group": "shard",
+      "description": "Shard: Cherry Blossom, First (callum, common).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): cherry blossom park in spring, petals falling, Callum holding a single pink petal on his fingertip toward the camera, gentle smile.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC03",
+      "group": "shard",
+      "description": "Shard: Margins (callum, common).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): close view of Callum at a wooden desk writing in the margin of an old book with a fountain pen, white shirt sleeves rolled, warm evening light, looking up at camera.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC04",
+      "group": "shard",
+      "description": "Shard: The Protest (callum, common).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): night protest in Washington Square Park, candles and signs, Callum turned toward the camera holding a candle, earnest expression, crowd blurred behind.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC05",
+      "group": "shard",
+      "description": "Shard: Morningside Dawn (callum, common).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): small apartment window in Morningside Heights at dawn, Callum sitting on the windowsill with a mug, soft pink sunrise light, looking at camera.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC06",
+      "group": "shard",
+      "description": "Shard: Glasses Off (callum, common).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): cramped professor's office, books everywhere, Callum taking off his reading glasses, looking intently at the camera, warm lamp light.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC07",
+      "group": "shard",
+      "description": "Shard: The Train to Kyoto (callum, common).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): Japanese bullet train interior, window light, Callum asleep against the camera's shoulder, blond hair falling over his face, peaceful.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC08",
+      "group": "shard",
+      "description": "Shard: Ink Stains (callum, common).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): close shot of Callum's ink-stained fingers holding the camera-holder's wrist gently, his face soft in the background, warm dim light.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC09",
+      "group": "shard",
+      "description": "Shard: Photo: Kyoto Temple Steps (callum, rare).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): Kyoto temple stone steps with cherry blossoms, Callum in a white shirt taking a close selfie-style photo, laughing, petals drifting through the frame, warm film photo look.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC10",
+      "group": "shard",
+      "description": "Shard: Voice: Lecture Notes (callum, rare).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): Callum at a lectern in an empty lecture hall at night, holding his phone close to his mouth, recording a voice note, soft spotlight.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "SC11",
+      "group": "shard",
+      "description": "Shard: Voice: Wake Up (callum, rare).",
+      "prompt": "Memory of a past life with Callum (the man from the reference image: wavy dirty-blond hair, green eyes, lean, gentle): bedroom at dawn, white sheets, Callum half-asleep on a pillow looking at the camera, soft golden light, tousled blond hair.",
+      "refs": [
+        "callum"
+      ],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "ICON",
+      "group": "app",
+      "description": "App icon.",
+      "prompt": "App icon artwork, square, centered: a glowing faceted golden crystal orb made of tiny memory fragments, a single thin cherry-pink thread winding around it, on a deep midnight-violet background with soft vignette. Simple bold silhouette that reads at small sizes. No text.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "square"
+    }
+  ]
+}

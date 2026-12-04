@@ -1,0 +1,12 @@
+{
+  "order": ["brett", "naird", "callum", "dispatch", "allan", "unknown"],
+  "seed": [
+    { "from": "allan", "text": "48 hours, daughter. Do not embarrass this office.", "ts": "Yesterday" },
+    { "from": "dispatch", "text": "MANHATTAN BANK BREACH. All Guard units report.", "ts": "Yesterday" },
+    { "from": "brett", "text": "You okay? You went white back there. Call me.", "ts": "Yesterday" },
+    { "from": "naird", "text": "Same time Thursday?", "ts": "Last week", "contactName": "N." }
+  ],
+  "radio": [
+    { "id": "radio-ambient", "title": "Scanner: Manhattan, live", "audio": "radio-ambient", "transcript": "...all units, Collective Memory breach confirmed, midtown cordon in effect... civilians reporting memory gaps, do not engage..." }
+  ]
+}
