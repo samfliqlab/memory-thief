@@ -3,6 +3,19 @@
   "style": "Cinematic film still from a premium dark fantasy romance series set in modern New York. Photoreal, moody teal-and-amber grade, shallow depth of field. POV: the camera is the viewer, Nia; characters look and speak straight to camera. No text unless specified, no watermark, no logos.",
   "shots": [
     {
+      "code": "M1.00",
+      "group": "story",
+      "description": "Mayor Allan Ewing in his office at dawn, briefing Nia",
+      "refs": [
+        "allan"
+      ],
+      "sceneRefs": [
+        "mayor-office"
+      ],
+      "size": "portrait",
+      "prompt": "The mayor's office from the reference office, just before dawn: oak panelling, city seal, tall window behind the desk showing the Manhattan skyline with a faint plume of smoke rising over Brooklyn in the blue pre-dawn light. Mayor Allan Ewing (the man from the reference image: wavy dark brown hair, cold blue eyes, navy suit, burgundy tie loosened, city seal lapel pin) stands behind his desk, both hands flat on it, looking straight at the camera, grave and hard, a desk lamp lighting his face from below, papers and a police radio on the desk. He has not slept."
+    },
+    {
       "code": "M1.01",
       "group": "story",
       "description": "Brett leans on a brass railing outside the Brooklyn Bank, two coffees, hands one to camera.",

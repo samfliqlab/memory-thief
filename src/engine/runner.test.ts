@@ -5,8 +5,8 @@ import { commonBonus, missionPerks, mulberry32 } from '../gacha/gacha';
 import * as R from './runner';
 
 /** Play a script to the end, choosing with `pick`. Returns the final save and every step seen. */
-function play(save: Save, id: string, pick: (opts: string[], tried: string[]) => string, reload = false) {
-  let s = R.startScript(save, id).save;
+function play(save: Save, id: string, pick: (opts: string[], tried: string[]) => string, reload = false, started = false) {
+  let s = started ? save : R.startScript(save, id).save;
   const seen: string[] = [];
   const rng = mulberry32(3);
   for (let guard = 0; guard < 2000; guard++) {
@@ -166,5 +166,20 @@ describe('presenting evidence', () => {
     expect(shown).toEqual(order);
     const after = R.currentStep(s)!;
     expect(after.kind === 'choice' && after.id).toBe('m2.c4');
+  });
+});
+
+describe('replaying a mission', () => {
+  it('plays the mission again without changing the story, then restores the save', () => {
+    const done = play(newSave(0, 'p'), 'm1', first).save;
+    const before = JSON.stringify({ ...done, run: null });
+    let s = R.startReplay(done, 'm1').save;
+    expect(s.run!.replay).toBe(true);
+    const r = play(s, 'm1', last, false, true);
+    expect(r.seen).not.toContain('surge'); // no free shard on a replay
+    s = r.save;
+    expect(s.replayOf ?? null).toBeNull();
+    const after = JSON.parse(JSON.stringify({ ...s, run: null })), was = JSON.parse(before);
+    for (const k of Object.keys(was)) expect([k, after[k]]).toEqual([k, was[k]]);
   });
 });

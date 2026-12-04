@@ -34,7 +34,7 @@ export function CinematicScreen() {
     }
     let next = { ...s, cinematic: { seen: true, completed: s.cinematic.completed || !skipped } };
     // First time out of the pilot: the Mayor's reminder lands as a text.
-    if (!next.phone.idleDelivered.includes('allan.pilot')) {
+    if (!next.phone.idleDelivered.includes('allan.pilot') && !next.missions.m1?.startedAt) {
       const msg = { from: 'allan', text: "Don't forget. You have less than 48 hours to return the Memory. Start your first mission now!" };
       next = { ...next, phone: { ...next.phone, idleDelivered: [...next.phone.idleDelivered, 'allan.pilot'], threads: { ...next.phone.threads, allan: [...(next.phone.threads.allan ?? []), msg] }, unread: { ...next.phone.unread, allan: (next.phone.unread.allan ?? 0) + 1 } } };
     }

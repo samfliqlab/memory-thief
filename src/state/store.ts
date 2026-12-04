@@ -37,6 +37,9 @@ interface State extends UI {
   apply: (r: R.Result) => void;
   // story
   startMission: (id: string) => void;
+  /** After the first-run prologue: straight into Mission 1 (the pilot stays on the hub to rewatch). */
+  finishPrologue: () => void;
+  replayMission: (id: string) => void;
   startInvite: (guy: Guy) => void;
   next: () => void;
   choose: (optionId: string) => void;
@@ -59,6 +62,7 @@ interface State extends UI {
   markRead: (contact: string) => void;
   smallDeliver: () => void;
   smallAnswer: (guy: Guy, option: 0 | 1) => void;
+  smallStart: (guy: Guy, option: 0 | 1) => void;
   addMyNote: (text: string) => void;
   deleteMyNote: (id: string) => void;
   resetPrototype: () => void;
@@ -145,8 +149,20 @@ export const useGame = create<State>((set, get) => ({
     }
   },
 
-  startMission: (id) => {
+  finishPrologue: () => {
     const s = get().save;
+    set({ save: { ...s, cinematic: { ...s.cinematic, seen: true } } });
+    get().startMission('m1');
+  },
+  replayMission: (id) => {
+    track('mission_replay', { mission_id: id });
+    get().apply(R.startReplay(get().save, id));
+    set({ screen: 'mission', summary: null });
+  },
+  startMission: (id) => {
+    let s = get().save;
+    if (s.run?.scriptId === id) { set({ screen: 'mission' }); return; }
+    if (s.replayOf) { s = R.endReplay(s); set({ save: s }); } // leaving a replay for something else puts the story back
     if (s.run?.scriptId === id) { set({ screen: 'mission' }); return; }
     track('mission_start', { mission_id: id });
     get().apply(R.startScript(s, id));
@@ -177,6 +193,12 @@ export const useGame = create<State>((set, get) => ({
     const s = get().save;
     const run = s.run;
     if (!run) return;
+    if (run.replay) {
+      get().apply(R.finishScript(s));
+      set({ screen: 'hub', summary: null });
+      get().toast('Replay complete. Your story is unchanged.');
+      return;
+    }
     const isMission = missionById.has(run.scriptId);
     const shardId = run.freeShard;
     const r = R.finishScript(s);
@@ -254,6 +276,13 @@ export const useGame = create<State>((set, get) => ({
     set({ save: { ...s, reminder: { phone, at: Date.now() } } });
   },
   smallDeliver: () => { const s = get().save; const n = Small.deliverOpeners(s, Date.now()); if (n !== s) set({ save: n }); },
+  smallStart: (guy, option) => {
+    const s = get().save;
+    const st = Small.currentStarter(s, guy);
+    if (!st) return;
+    track('smalltalk_start', { guy, starter_id: st.id, option });
+    set({ save: Small.start(s, guy, option) });
+  },
   smallAnswer: (guy, option) => {
     const s = get().save;
     const ex = Small.currentExchange(s, guy);
@@ -289,7 +318,7 @@ export const useGame = create<State>((set, get) => ({
     skipTimers: () => set((st) => ({ save: { ...st.save, missions: Object.fromEntries(Object.entries(st.save.missions).map(([k, v]) => [k, { ...v, unlockAt: 0 }])) } })),
     jump: (id) => {
       const st = get();
-      let s = { ...st.save, run: null, pendingFree: null };
+      let s = { ...st.save, run: null, pendingFree: null, replayOf: null };
       const order = ['m1', 'm2', 'm3'];
       const now = Date.now();
       for (const m of order.slice(0, order.indexOf(id))) s = { ...s, missions: { ...s.missions, [m]: { startedAt: now, completedAt: now } } };

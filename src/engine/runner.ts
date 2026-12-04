@@ -130,7 +130,7 @@ function settle(save: Save, fx: Fx[]): Save {
       continue;
     }
     const step = ins.step;
-    if (!INTERACTIVE.has(step.kind)) {
+    if (!INTERACTIVE.has(step.kind) || (step.kind === 'surge' && run.replay)) { // replays skip the free shard
       if (step.kind === 'bg') s = { ...s, run: { ...run, bg: step.shot } };
       else if (step.kind === 'countdown') s = { ...s, countdown: step.value };
       else if (step.kind === 'note') { s = addNote(s, step.id, step.text); fx.push({ type: 'note', text: step.text }); }
@@ -154,11 +154,11 @@ function settle(save: Save, fx: Fx[]): Save {
   throw new Error('runner loop guard tripped');
 }
 
-export function startScript(save: Save, scriptId: string, now = Date.now()): Result {
+export function startScript(save: Save, scriptId: string, now = Date.now(), opts: { replay?: boolean } = {}): Result {
   const fx: Fx[] = [];
-  const run: RunState = { scriptId, sceneIdx: 0, pc: 0, bg: null, chat: [], tried: {}, opened: {}, earned: { credits: 0, soul: 0, interest: {} }, lastStep: '' };
+  const run: RunState = { replay: opts.replay || undefined, scriptId, sceneIdx: 0, pc: 0, bg: null, chat: [], tried: {}, opened: {}, earned: { credits: 0, soul: 0, interest: {} }, lastStep: '' };
   let s: Save = { ...save, run };
-  if (missionById.has(scriptId)) s = { ...s, missions: { ...s.missions, [scriptId]: { ...s.missions[scriptId], startedAt: s.missions[scriptId]?.startedAt ?? now } } };
+  if (missionById.has(scriptId) && !opts.replay) s = { ...s, missions: { ...s.missions, [scriptId]: { ...s.missions[scriptId], startedAt: s.missions[scriptId]?.startedAt ?? now } } };
   s = settle(s, fx);
   return { save: s, fx };
 }
@@ -188,8 +188,10 @@ export function choose(save: Save, optionId: string): Result {
   if ((step.kind === 'deduction' && !opt.correct) || step.kind === 'present') {
     s = { ...s, run: { ...s.run!, tried: { ...s.run!.tried, [step.id]: [...(s.run!.tried[step.id] ?? []), optionId] } } };
   }
-  s = applyInterest(s, opt.interest, fx);
-  s = applyBonus(s, opt.bonus, fx);
+  if (!s.run!.replay) {
+    s = applyInterest(s, opt.interest, fx);
+    s = applyBonus(s, opt.bonus, fx);
+  }
   if (opt.flags?.length) s = { ...s, flags: { ...s.flags, ...Object.fromEntries(opt.flags.map((f) => [f, true])) } };
   s = { ...s, run: { ...s.run!, pc: ins.targets![optionId] } };
   return { save: settle(s, fx), fx };
@@ -292,6 +294,7 @@ export function finishScript(save: Save, now = Date.now()): Result {
   const fx: Fx[] = [];
   if (!save.run) return { save, fx };
   const id = save.run.scriptId;
+  if (save.run.replay) return { save: endReplay(save), fx: [{ type: 'scriptEnd', id }] };
   let s = save;
   const mission = missionById.get(id);
   if (mission) {
@@ -312,4 +315,18 @@ export function finishScript(save: Save, now = Date.now()): Result {
   }
   fx.push({ type: 'scriptEnd', id });
   return { save: { ...s, run: null }, fx };
+}
+
+// ---- Replays ----
+
+/** Start replaying a finished mission. The current save (including any run in progress) is kept aside. */
+export function startReplay(save: Save, scriptId: string, now = Date.now()): Result {
+  const base = save.replayOf ? endReplay(save) : save;
+  return startScript({ ...base, replayOf: { ...base, replayOf: null } }, scriptId, now, { replay: true });
+}
+
+/** Put the save back exactly as it was before the replay (settings and wallet changes made meanwhile are kept). */
+export function endReplay(save: Save): Save {
+  if (!save.replayOf) return { ...save, run: save.run?.replay ? null : save.run };
+  return { ...save.replayOf, replayOf: null, settings: save.settings, wallet: save.wallet, owned: save.owned, pity: save.pity, safehouse: save.safehouse, small: save.small };
 }

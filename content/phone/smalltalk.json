@@ -1,82 +1,666 @@
 {
-  "_note": "Side chat in the Messages app. Pure flavour: no interest, no flags, no story progress. One exchange at a time, a new one every cooldownMinutes.",
+  "_note": "Side chat in the Messages app. Pure flavour: no interest, no flags, no story progress. Guy openers: one at a time, a new one every cooldownMinutes. Starters: Nia texts first, any time, two options; they cycle.",
   "cooldownMinutes": 3,
   "brett": [
-    { "id": "b1", "them": "Rate today's coffee. Be honest. I can take it.", "options": [
-      { "text": "Two stars. One for effort, one for the cup.", "reply": "Harsh. Fair. I'm keeping the cup star." },
-      { "text": "Perfect. Because you brought it.", "reply": "Okay, now I have to keep bringing it. Trap." } ] },
-    { "id": "b2", "them": "Do you think elves look good in Guard grey? Asking for me.", "options": [
-      { "text": "You look like a very tall filing cabinet.", "reply": "A handsome filing cabinet. Say handsome." },
-      { "text": "Better than anyone has a right to.", "reply": "Writing that down. Framing it." } ] },
-    { "id": "b3", "them": "Found a cat outside the station. He has one ear. I've named him Detective.", "options": [
-      { "text": "Detective needs a partner.", "reply": "That's what I said! He looked at me like I was the problem." },
-      { "text": "You can't keep a station cat.", "reply": "He's not kept. He's consulting." } ] },
-    { "id": "b4", "them": "Hundred and nineteen years and I still can't fold a fitted sheet.", "options": [
-      { "text": "Nobody can. It's a conspiracy.", "reply": "Add it to the case board." },
-      { "text": "Come over, I'll teach you.", "reply": "That's either very kind or a trick to make me do your laundry." } ] },
-    { "id": "b5", "them": "What's the worst thing you ever ate on patrol?", "options": [
-      { "text": "The 3 AM hot dog. You were there.", "reply": "I was there. I still think about that hot dog. Not fondly." },
-      { "text": "Your cooking.", "reply": "Wow. Okay. Blocking you. (Not really.)" } ] },
-    { "id": "b6", "them": "Can't sleep. Counting memory banks instead of sheep.", "options": [
-      { "text": "Try counting them backwards.", "reply": "Got to Queens and gave up. Queens is a lot." },
-      { "text": "Same. Talk to me instead.", "reply": "Okay. Tell me something you've never told me." } ] },
-    { "id": "b7", "them": "Rain's coming. You have an umbrella? You never have an umbrella.", "options": [
-      { "text": "I have you.", "reply": "I am not an umbrella, Ewing. I'm barely a raincoat." },
-      { "text": "Umbrellas are for the Mated.", "reply": "Then we'll get wet together. Very dignified." } ] },
-    { "id": "b8", "them": "Remind me why we joined the Guard again?", "options": [
-      { "text": "Honor. Duty. The dental plan.", "reply": "The dental plan is honestly carrying this job." },
-      { "text": "So I'd meet you.", "reply": "…You can't just say that and then leave me on read." } ] }
+    {
+      "id": "b1",
+      "them": "Rate today's coffee. Be honest. I can take it.",
+      "options": [
+        {
+          "text": "Two stars. One for effort, one for the cup.",
+          "reply": "Harsh. Fair. I'm keeping the cup star."
+        },
+        {
+          "text": "Perfect. Because you brought it.",
+          "reply": "Okay, now I have to keep bringing it. Trap."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "them": "Do you think elves look good in Guard grey? Asking for me.",
+      "options": [
+        {
+          "text": "You look like a very tall filing cabinet.",
+          "reply": "A handsome filing cabinet. Say handsome."
+        },
+        {
+          "text": "Better than anyone has a right to.",
+          "reply": "Writing that down. Framing it."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "them": "Found a cat outside the station. He has one ear. I've named him Detective.",
+      "options": [
+        {
+          "text": "Detective needs a partner.",
+          "reply": "That's what I said! He looked at me like I was the problem."
+        },
+        {
+          "text": "You can't keep a station cat.",
+          "reply": "He's not kept. He's consulting."
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "them": "Hundred and nineteen years and I still can't fold a fitted sheet.",
+      "options": [
+        {
+          "text": "Nobody can. It's a conspiracy.",
+          "reply": "Add it to the case board."
+        },
+        {
+          "text": "Come over, I'll teach you.",
+          "reply": "That's either very kind or a trick to make me do your laundry."
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "them": "What's the worst thing you ever ate on patrol?",
+      "options": [
+        {
+          "text": "The 3 AM hot dog. You were there.",
+          "reply": "I was there. I still think about that hot dog. Not fondly."
+        },
+        {
+          "text": "Your cooking.",
+          "reply": "Wow. Okay. Blocking you. (Not really.)"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "them": "Can't sleep. Counting memory banks instead of sheep.",
+      "options": [
+        {
+          "text": "Try counting them backwards.",
+          "reply": "Got to Queens and gave up. Queens is a lot."
+        },
+        {
+          "text": "Same. Talk to me instead.",
+          "reply": "Okay. Tell me something you've never told me."
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "them": "Rain's coming. You have an umbrella? You never have an umbrella.",
+      "options": [
+        {
+          "text": "I have you.",
+          "reply": "I am not an umbrella, Ewing. I'm barely a raincoat."
+        },
+        {
+          "text": "Umbrellas are for the Mated.",
+          "reply": "Then we'll get wet together. Very dignified."
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "them": "Remind me why we joined the Guard again?",
+      "options": [
+        {
+          "text": "Honor. Duty. The dental plan.",
+          "reply": "The dental plan is honestly carrying this job."
+        },
+        {
+          "text": "So I'd meet you.",
+          "reply": "…You can't just say that and then leave me on read."
+        }
+      ]
+    }
   ],
   "naird": [
-    { "id": "n1", "them": "Still thinking about me, Guard?", "options": [
-      { "text": "Only professionally.", "reply": "Pity. I'm much better unprofessionally." },
-      { "text": "Who gave you this number?", "reply": "You did. Two years ago. You were very persuasive." } ] },
-    { "id": "n2", "them": "New batch tonight. Plum and smoke. Thought of you.", "options": [
-      { "text": "Why would plum and smoke make you think of me?", "reply": "Sweet first. Then it lingers." },
-      { "text": "I'm on duty.", "reply": "You're always on duty. That's what makes it fun." } ] },
-    { "id": "n3", "them": "The bouncer says you smell like elf. Rude of him. Accurate, though.", "options": [
-      { "text": "Tell him I said hi.", "reply": "He blushed. I've never seen him blush. Stop doing that to my staff." },
-      { "text": "Jealous?", "reply": "Of an elf? Please. …A little." } ] },
-    { "id": "n4", "them": "Do you know what my name means?", "options": [
-      { "text": "Nothing. You made it up.", "reply": "Everyone in the Bronx makes their name up, darling. Mine just stuck." },
-      { "text": "Tell me.", "reply": "Later. Some things you earn." } ] },
-    { "id": "n5", "them": "You walked past the bar today. Didn't come in.", "options": [
-      { "text": "Are you watching me?", "reply": "They don't call me the Eye for my eyelashes. Although they are excellent." },
-      { "text": "I was busy.", "reply": "Busy. Hm. Next time, be busy inside." } ] },
-    { "id": "n6", "them": "What's your poison, if not mine?", "options": [
-      { "text": "Black coffee. Cold.", "reply": "That's not a poison, that's a cry for help." },
-      { "text": "You're not a poison.", "reply": "Careful. Say nice things and I'll start believing them." } ] },
-    { "id": "n7", "them": "Rainy night. Bad for business, good for secrets.", "options": [
-      { "text": "Tell me one.", "reply": "I hate the rain. Ruins the hair. That's all you get." },
-      { "text": "I don't trade secrets.", "reply": "Everyone trades secrets. Most people just undercharge." } ] },
-    { "id": "n8", "them": "Goodnight, Guard. Lock your door.", "options": [
-      { "text": "Is that a threat?", "reply": "A kindness. I'm allowed one a week." },
-      { "text": "Goodnight, Naird.", "reply": "Say it again. I like how it sounds when you mean it." } ] }
+    {
+      "id": "n1",
+      "them": "Still thinking about me, Guard?",
+      "options": [
+        {
+          "text": "Only professionally.",
+          "reply": "Pity. I'm much better unprofessionally."
+        },
+        {
+          "text": "Who gave you this number?",
+          "reply": "You did. Two years ago. You were very persuasive."
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "them": "New batch tonight. Plum and smoke. Thought of you.",
+      "options": [
+        {
+          "text": "Why would plum and smoke make you think of me?",
+          "reply": "Sweet first. Then it lingers."
+        },
+        {
+          "text": "I'm on duty.",
+          "reply": "You're always on duty. That's what makes it fun."
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "them": "The bouncer says you smell like elf. Rude of him. Accurate, though.",
+      "options": [
+        {
+          "text": "Tell him I said hi.",
+          "reply": "He blushed. I've never seen him blush. Stop doing that to my staff."
+        },
+        {
+          "text": "Jealous?",
+          "reply": "Of an elf? Please. …A little."
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "them": "Do you know what my name means?",
+      "options": [
+        {
+          "text": "Nothing. You made it up.",
+          "reply": "Everyone in the Bronx makes their name up, darling. Mine just stuck."
+        },
+        {
+          "text": "Tell me.",
+          "reply": "Later. Some things you earn."
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "them": "You walked past the bar today. Didn't come in.",
+      "options": [
+        {
+          "text": "Are you watching me?",
+          "reply": "They don't call me the Eye for my eyelashes. Although they are excellent."
+        },
+        {
+          "text": "I was busy.",
+          "reply": "Busy. Hm. Next time, be busy inside."
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "them": "What's your poison, if not mine?",
+      "options": [
+        {
+          "text": "Black coffee. Cold.",
+          "reply": "That's not a poison, that's a cry for help."
+        },
+        {
+          "text": "You're not a poison.",
+          "reply": "Careful. Say nice things and I'll start believing them."
+        }
+      ]
+    },
+    {
+      "id": "n7",
+      "them": "Rainy night. Bad for business, good for secrets.",
+      "options": [
+        {
+          "text": "Tell me one.",
+          "reply": "I hate the rain. Ruins the hair. That's all you get."
+        },
+        {
+          "text": "I don't trade secrets.",
+          "reply": "Everyone trades secrets. Most people just undercharge."
+        }
+      ]
+    },
+    {
+      "id": "n8",
+      "them": "Goodnight, Guard. Lock your door.",
+      "options": [
+        {
+          "text": "Is that a threat?",
+          "reply": "A kindness. I'm allowed one a week."
+        },
+        {
+          "text": "Goodnight, Naird.",
+          "reply": "Say it again. I like how it sounds when you mean it."
+        }
+      ]
+    }
   ],
   "callum": [
-    { "id": "c1", "them": "Did you get home alright after the lecture?", "options": [
-      { "text": "I did. Thanks for asking.", "reply": "Good. The city's not kind after dark lately." },
-      { "text": "Worried about me, Professor?", "reply": "Professionally curious. Mostly." } ] },
-    { "id": "c2", "them": "Reading recommendation: anything pre-Threading. People wrote love letters without knowing who they'd end up with.", "options": [
-      { "text": "Sounds terrifying.", "reply": "It was. It was also the bravest thing they did." },
-      { "text": "Sounds romantic.", "reply": "That's the word I didn't want to use. Thank you." } ] },
-    { "id": "c3", "them": "I'm grading essays. One student wrote 'soulmates are a government plot.' Should I give him an A?", "options": [
-      { "text": "Only if he cited his sources.", "reply": "He cited a podcast. Mine. So, conflict of interest." },
-      { "text": "Is he wrong?", "reply": "…Let's say I gave him a B+ and a lot to think about." } ] },
-    { "id": "c4", "them": "You have a very particular way of listening. Like you're remembering, not hearing.", "options": [
-      { "text": "Is that a bad thing?", "reply": "No. It's rare. It's… nice." },
-      { "text": "Maybe I am.", "reply": "Then I hope it's a good memory." } ] },
-    { "id": "c5", "them": "Coffee shop on 116th does a terrible espresso. I go every day.", "options": [
-      { "text": "Why?", "reply": "Habit. And the window seat. You can watch the whole street argue." },
-      { "text": "Brett would love it. He likes terrible coffee.", "reply": "Your partner has interesting taste. In coffee." } ] },
-    { "id": "c6", "them": "Do you ever dream about places you've never been?", "options": [
-      { "text": "A garden. Cherry blossoms.", "reply": "…That's oddly specific. I dream about one too." },
-      { "text": "I don't dream.", "reply": "Everyone dreams. Some of us just wake up faster." } ] },
-    { "id": "c7", "them": "Teaching tomorrow at nine. Twelve students will be asleep. You're welcome to be the thirteenth.", "options": [
-      { "text": "I'll sit in the back.", "reply": "The back is where the trouble sits. I'll keep an eye on you." },
-      { "text": "Front row. Obviously.", "reply": "Then I'll have to be interesting. No pressure." } ] },
-    { "id": "c8", "them": "Night, Nia. Don't let them tell you who you are.", "options": [
-      { "text": "Who's 'them'?", "reply": "Everyone who's ever been sure about you. Goodnight." },
-      { "text": "Night, Callum.", "reply": "Sleep well. Dream of somewhere good." } ] }
-  ]
+    {
+      "id": "c1",
+      "them": "Did you get home alright after the lecture?",
+      "options": [
+        {
+          "text": "I did. Thanks for asking.",
+          "reply": "Good. The city's not kind after dark lately."
+        },
+        {
+          "text": "Worried about me, Professor?",
+          "reply": "Professionally curious. Mostly."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "them": "Reading recommendation: anything pre-Threading. People wrote love letters without knowing who they'd end up with.",
+      "options": [
+        {
+          "text": "Sounds terrifying.",
+          "reply": "It was. It was also the bravest thing they did."
+        },
+        {
+          "text": "Sounds romantic.",
+          "reply": "That's the word I didn't want to use. Thank you."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "them": "I'm grading essays. One student wrote 'soulmates are a government plot.' Should I give him an A?",
+      "options": [
+        {
+          "text": "Only if he cited his sources.",
+          "reply": "He cited a podcast. Mine. So, conflict of interest."
+        },
+        {
+          "text": "Is he wrong?",
+          "reply": "…Let's say I gave him a B+ and a lot to think about."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "them": "You have a very particular way of listening. Like you're remembering, not hearing.",
+      "options": [
+        {
+          "text": "Is that a bad thing?",
+          "reply": "No. It's rare. It's… nice."
+        },
+        {
+          "text": "Maybe I am.",
+          "reply": "Then I hope it's a good memory."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "them": "Coffee shop on 116th does a terrible espresso. I go every day.",
+      "options": [
+        {
+          "text": "Why?",
+          "reply": "Habit. And the window seat. You can watch the whole street argue."
+        },
+        {
+          "text": "Brett would love it. He likes terrible coffee.",
+          "reply": "Your partner has interesting taste. In coffee."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "them": "Do you ever dream about places you've never been?",
+      "options": [
+        {
+          "text": "A garden. Cherry blossoms.",
+          "reply": "…That's oddly specific. I dream about one too."
+        },
+        {
+          "text": "I don't dream.",
+          "reply": "Everyone dreams. Some of us just wake up faster."
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "them": "Teaching tomorrow at nine. Twelve students will be asleep. You're welcome to be the thirteenth.",
+      "options": [
+        {
+          "text": "I'll sit in the back.",
+          "reply": "The back is where the trouble sits. I'll keep an eye on you."
+        },
+        {
+          "text": "Front row. Obviously.",
+          "reply": "Then I'll have to be interesting. No pressure."
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "them": "Night, Nia. Don't let them tell you who you are.",
+      "options": [
+        {
+          "text": "Who's 'them'?",
+          "reply": "Everyone who's ever been sure about you. Goodnight."
+        },
+        {
+          "text": "Night, Callum.",
+          "reply": "Sleep well. Dream of somewhere good."
+        }
+      ]
+    }
+  ],
+  "starters": {
+    "brett": [
+      {
+        "id": "bs1",
+        "options": [
+          {
+            "text": "You up?",
+            "reply": "Always. The Guard doesn't sleep. The Guard naps aggressively."
+          },
+          {
+            "text": "Bring coffee tomorrow. Hot this time.",
+            "reply": "Hot coffee. Bold demand. I'll see what the cart guy can do."
+          }
+        ]
+      },
+      {
+        "id": "bs2",
+        "options": [
+          {
+            "text": "What are you doing right now?",
+            "reply": "Reading the incident manual. For fun. Please don't tell anyone."
+          },
+          {
+            "text": "Tell me something good.",
+            "reply": "Detective the cat sat on my lap today. Voluntarily. I'm a changed elf."
+          }
+        ]
+      },
+      {
+        "id": "bs3",
+        "options": [
+          {
+            "text": "Do elves dream?",
+            "reply": "We do. Mostly about paperwork. Sometimes about other things."
+          },
+          {
+            "text": "What's the oldest thing you remember?",
+            "reply": "A lamplighter on Mulberry Street. 1911. He whistled the same song every night."
+          }
+        ]
+      },
+      {
+        "id": "bs4",
+        "options": [
+          {
+            "text": "Thank you for today.",
+            "reply": "You don't have to thank me. But I'm saving this text."
+          },
+          {
+            "text": "You were annoying today.",
+            "reply": "I was charming today. Annoying is Tuesdays."
+          }
+        ]
+      },
+      {
+        "id": "bs5",
+        "options": [
+          {
+            "text": "Favourite place in the city?",
+            "reply": "The roof of the Brooklyn station at dawn. Don't tell the captain I go up there."
+          },
+          {
+            "text": "If you weren't Guard, what would you be?",
+            "reply": "A baker. Elves make excellent bread. It's the patience."
+          }
+        ]
+      },
+      {
+        "id": "bs6",
+        "options": [
+          {
+            "text": "Do you ever wish you were Mated?",
+            "reply": "Some days. Then I remember I'd have to share my fries."
+          },
+          {
+            "text": "Is it lonely, living that long?",
+            "reply": "Less lonely lately. That's all I'm saying."
+          }
+        ]
+      },
+      {
+        "id": "bs7",
+        "options": [
+          {
+            "text": "Rate my driving. Honestly.",
+            "reply": "Honestly? I've written my will twice since Tuesday."
+          },
+          {
+            "text": "I think I'm a great partner.",
+            "reply": "You are. Don't let it go to your head. It's already quite big."
+          }
+        ]
+      },
+      {
+        "id": "bs8",
+        "options": [
+          {
+            "text": "Goodnight, Bravetongue.",
+            "reply": "Goodnight, Ewing. Lock your door. Text me when you have."
+          },
+          {
+            "text": "Sweet dreams. About paperwork.",
+            "reply": "Stop. You know me too well. It's unsettling."
+          }
+        ]
+      }
+    ],
+    "naird": [
+      {
+        "id": "ns1",
+        "options": [
+          {
+            "text": "What are you wearing?",
+            "reply": "Silk. Always silk. You're welcome for the mental image."
+          },
+          {
+            "text": "Are you working tonight?",
+            "reply": "I'm always working, darling. Some nights I just enjoy it more."
+          }
+        ]
+      },
+      {
+        "id": "ns2",
+        "options": [
+          {
+            "text": "Tell me a secret.",
+            "reply": "I've never told anyone my real birthday. Guess and I'll tell you if you're warm."
+          },
+          {
+            "text": "How did you get into the Crude trade?",
+            "reply": "A witch with no Mate and too many bills. It's not a sad story. I made it a glamorous one."
+          }
+        ]
+      },
+      {
+        "id": "ns3",
+        "options": [
+          {
+            "text": "Is the bouncer still mad at me?",
+            "reply": "He's mad at everyone. You're just his favourite person to be mad at."
+          },
+          {
+            "text": "Save me a seat at the bar.",
+            "reply": "Darling, I'd save you the whole bar."
+          }
+        ]
+      },
+      {
+        "id": "ns4",
+        "options": [
+          {
+            "text": "Do witches believe in soulmates?",
+            "reply": "We believe in choices. Soulmates are what elves call it when they're scared to make one."
+          },
+          {
+            "text": "What do you do when you can't sleep?",
+            "reply": "Brew. Count the stars over the Bronx. Text guards I shouldn't."
+          }
+        ]
+      },
+      {
+        "id": "ns5",
+        "options": [
+          {
+            "text": "Why do they call you the Eye?",
+            "reply": "Because I see everything. Including you, checking your phone for my texts."
+          },
+          {
+            "text": "You're trouble, you know that?",
+            "reply": "The best kind. Ask anyone. Actually, don't."
+          }
+        ]
+      },
+      {
+        "id": "ns6",
+        "options": [
+          {
+            "text": "What's your favourite flavour of Crude?",
+            "reply": "Plum and smoke. You know that. You've had it."
+          },
+          {
+            "text": "Do you ever drink your own Crude?",
+            "reply": "Never. A good dealer never samples. A bad one sometimes misses you anyway."
+          }
+        ]
+      },
+      {
+        "id": "ns7",
+        "options": [
+          {
+            "text": "I had a weird dream about you.",
+            "reply": "Only weird? I must be slipping."
+          },
+          {
+            "text": "Do you think about the war?",
+            "reply": "Every witch does. We just make it look like we don't."
+          }
+        ]
+      },
+      {
+        "id": "ns8",
+        "options": [
+          {
+            "text": "Goodnight, Naird.",
+            "reply": "Goodnight, Guard. Dream of something you'd never admit to."
+          },
+          {
+            "text": "Don't do anything illegal tonight.",
+            "reply": "Define illegal. No, don't. Goodnight."
+          }
+        ]
+      }
+    ],
+    "callum": [
+      {
+        "id": "cs1",
+        "options": [
+          {
+            "text": "What are you reading?",
+            "reply": "A 1916 diary from a woman in Harlem. She fell in love before the Threading. It's devastating."
+          },
+          {
+            "text": "Recommend me a book.",
+            "reply": "The Lost Letters of Lower Manhattan. Bring it back with notes in the margins."
+          }
+        ]
+      },
+      {
+        "id": "cs2",
+        "options": [
+          {
+            "text": "How was class?",
+            "reply": "Twelve students. Three awake. One asked if I'm a spy. I said no. Too quickly."
+          },
+          {
+            "text": "Do your students like you?",
+            "reply": "They like the grades. I'm a fairly generous marker. Don't spread it."
+          }
+        ]
+      },
+      {
+        "id": "cs3",
+        "options": [
+          {
+            "text": "Why Blackhood?",
+            "reply": "Because everyone calls him a villain and nobody asks why he started."
+          },
+          {
+            "text": "Do you ever stop working?",
+            "reply": "I'm told this counts as stopping. Texting you. I think it does."
+          }
+        ]
+      },
+      {
+        "id": "cs4",
+        "options": [
+          {
+            "text": "Do you believe in fate?",
+            "reply": "I believe in footnotes. Fate is just history nobody's checked yet."
+          },
+          {
+            "text": "What's your favourite place in the city?",
+            "reply": "The reading room at Butler at closing time. The lights hum. It feels like the past is listening."
+          }
+        ]
+      },
+      {
+        "id": "cs5",
+        "options": [
+          {
+            "text": "Coffee tomorrow?",
+            "reply": "Terrible espresso on 116th. Ten o'clock. I'll save the window seat."
+          },
+          {
+            "text": "I can't stop thinking about your lecture.",
+            "reply": "That's the nicest thing anyone's said about a lecture. Which part?"
+          }
+        ]
+      },
+      {
+        "id": "cs6",
+        "options": [
+          {
+            "text": "Do you ever feel like you've lived before?",
+            "reply": "Constantly. It's an occupational hazard for historians. Why do you ask?"
+          },
+          {
+            "text": "What did you want to be as a kid?",
+            "reply": "An explorer. Now I explore archives. The dust is similar."
+          }
+        ]
+      },
+      {
+        "id": "cs7",
+        "options": [
+          {
+            "text": "Is the Collective Memory fair?",
+            "reply": "Nothing that decides who gets to love is fair. Don't quote me in front of your father."
+          },
+          {
+            "text": "Tell me something about the war.",
+            "reply": "The Entente was signed in a garden. Cherry trees. Nobody remembers why there."
+          }
+        ]
+      },
+      {
+        "id": "cs8",
+        "options": [
+          {
+            "text": "Goodnight, Professor.",
+            "reply": "Goodnight, Nia. Try to dream about somewhere good."
+          },
+          {
+            "text": "Stop grading and go to sleep.",
+            "reply": "Two more essays. Then sleep. Probably. Goodnight."
+          }
+        ]
+      }
+    ]
+  }
 }

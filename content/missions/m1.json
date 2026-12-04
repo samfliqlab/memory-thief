@@ -28,6 +28,63 @@
   "cover": "M1.01",
   "scenes": [
     {
+      "id": "m1.s0",
+      "title": "City Hall, midnight",
+      "mode": "story",
+      "music": "tension",
+      "steps": [
+        {
+          "kind": "bg",
+          "shot": "M1.00"
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "City Hall. Midnight. My father hasn't slept. Neither have I."
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "Don't sit. You won't be here long."
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "Tonight, on your watch, Blackhood's crew walked out of Manhattan with the Collective Memory."
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "Without it, in less than two days this city forgets. Who loves whom. Who owes whom. Why we stopped killing each other."
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "And they're not finished. More memory banks were hit tonight. Brooklyn's, an hour ago."
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "The keeper swears nothing was taken. I want to know how they got in, and I want to know before the papers do."
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "First light, you and the elf go to Brooklyn. Don't make me regret keeping you on."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "He doesn't say good luck. He never has."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "And he doesn't know the rest. Since the Memory was taken, I remember things I shouldn't. About Brett. About us."
+        }
+      ]
+    },
+    {
       "id": "m1.s1",
       "title": "Morning after",
       "mode": "phone",

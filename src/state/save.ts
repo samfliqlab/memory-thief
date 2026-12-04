@@ -16,10 +16,14 @@ export interface RunState {
   earned: { credits: number; soul: number; interest: Partial<Record<Guy, number>> };
   lastStep: string;
   freeShard?: string;
+  /** A replay of a finished mission: no interest, bonuses or free shard, and the save is restored afterwards. */
+  replay?: boolean;
 }
 
 export interface Save {
   v: 1;
+  /** While replaying a mission: the save as it was before, restored when the replay ends. */
+  replayOf?: Save | null;
   playerId: string;
   installedAt: number;
   utm: { source: string; campaign: string; adVariant: string };
@@ -39,7 +43,7 @@ export interface Save {
   crudeCount: number;
   phone: { threads: Record<string, ChatMsg[]>; unread: Record<string, number>; notes: { id: string; text: string }[]; idleDelivered: string[]; seenClues: string[] };
   /** Side chat: exchanges finished per guy, whether an opener is waiting, when the next one may arrive. */
-  small: { done: Record<string, number>; open: Record<string, boolean>; nextAt: Record<string, number> };
+  small: { done: Record<string, number>; open: Record<string, boolean>; nextAt: Record<string, number>; started?: Record<string, number> };
   /** Nia's own free-text case notes. Private: never sent to analytics. */
   myNotes: { id: string; text: string; at: number }[];
   /** One-time explainers already shown (e.g. speakeasy, mission setups). */
@@ -70,7 +74,7 @@ export function newSave(now = Date.now(), id: string = crypto.randomUUID()): Sav
     safehouse: { design: '000', designOwned: [], freeDesignUsed: false, dress: {}, fashionOwned: [], lastInvite: {} },
     crudeCount: 0,
     phone: { threads: {}, unread: {}, notes: [], idleDelivered: [], seenClues: [] },
-    small: { done: {}, open: {}, nextAt: {} },
+    small: { done: {}, open: {}, nextAt: {}, started: {} },
     myNotes: [],
     intros: {},
     countdown: '46:00:00',

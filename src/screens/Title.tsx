@@ -23,7 +23,7 @@ export function TitleScreen() {
   };
   return (
     <div className={`screen title-orb ${prologue ? 'leaving' : ''}`} onClick={prologue ? undefined : start} role="button" aria-label="Tap to remember">
-      {prologue && <Prologue onDone={() => go('cinematic')} />}
+      {prologue && <Prologue onDone={() => useGame.getState().finishPrologue()} />}
       <div className="orb-stage" aria-hidden>
         <div className="orb-glow" />
         <img className="orb" src={mediaUrl('ORB.1')} alt="" draggable={false} />

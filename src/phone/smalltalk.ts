@@ -56,3 +56,19 @@ export function answer(s: Save, g: Guy, option: 0 | 1, now: number): Save {
     },
   };
 }
+
+/** The two openers Nia can send him right now. None while he's waiting on her reply to his own text. */
+export function currentStarter(s: Save, g: Guy) {
+  if (!hasMet(s, g) || s.small.open[g]) return null;
+  const list = smalltalk.starters[g];
+  return list[(s.small.started?.[g] ?? 0) % list.length];
+}
+
+/** Nia starts a chat: her line, then his reply. Flavour only. */
+export function start(s: Save, g: Guy, option: 0 | 1): Save {
+  const st = currentStarter(s, g);
+  if (!st) return s;
+  const o = st.options[option];
+  s = push(s, g, [{ from: 'nia', text: o.text }, { from: g, text: o.reply }]);
+  return { ...s, small: { ...s.small, started: { ...s.small.started, [g]: (s.small.started?.[g] ?? 0) + 1 } } };
+}

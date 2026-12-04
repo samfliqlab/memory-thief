@@ -38,3 +38,20 @@ describe('smalltalk', () => {
     expect(Small.deliverOpeners(s, t)).toBe(s);
   });
 });
+
+describe('starting a chat', () => {
+  it('Nia can text first any time; it cycles and never touches the story', () => {
+    let s = newSave(0, 'p');
+    const before = { interest: s.interest, flags: s.flags, wallet: s.wallet };
+    const n = smalltalk.starters.brett.length;
+    for (let i = 0; i < n + 1; i++) {
+      const st = Small.currentStarter(s, 'brett')!;
+      expect(st.id).toBe(smalltalk.starters.brett[i % n].id);
+      s = Small.start(s, 'brett', 1);
+    }
+    const t = s.phone.threads.brett!;
+    expect(t[t.length - 2]).toMatchObject({ from: 'nia', text: smalltalk.starters.brett[0].options[1].text });
+    expect({ interest: s.interest, flags: s.flags, wallet: s.wallet }).toEqual(before);
+    expect(Small.currentStarter(s, 'naird')).toBeNull(); // not met yet
+  });
+});

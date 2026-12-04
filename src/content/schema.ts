@@ -239,7 +239,10 @@ export const ContactsSchema = z.object({
   radio: z.array(z.object({ id: z.string(), title: z.string(), audio: z.string(), transcript: z.string() })),
 });
 const SmallEx = z.object({ id: z.string(), them: z.string(), options: z.array(z.object({ text: z.string(), reply: z.string() })).length(2) });
-export const SmalltalkSchema = z.object({ _note: z.string().optional(), cooldownMinutes: z.number(), brett: z.array(SmallEx), naird: z.array(SmallEx), callum: z.array(SmallEx) });
+const Starter = z.object({ id: z.string(), options: z.array(z.object({ text: z.string(), reply: z.string() })).length(2) }).strict();
+export const SmalltalkSchema = z.object({ _note: z.string().optional(), cooldownMinutes: z.number(), brett: z.array(SmallEx), naird: z.array(SmallEx), callum: z.array(SmallEx),
+  /** Nia texts first, any time: two options, he answers. They cycle. */
+  starters: z.object({ brett: z.array(Starter).min(1), naird: z.array(Starter).min(1), callum: z.array(Starter).min(1) }) });
 export const HintsSchema = z.object({
   _note: z.string().optional(),
   missions: z.record(z.string(), z.string()),

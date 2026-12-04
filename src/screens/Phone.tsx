@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
-import { contacts, characters, missions, smalltalk } from '../content';
+import { contacts, characters, missions } from '../content';
 import { useGame } from '../state/store';
 import { track } from '../analytics/analytics';
 import { StatusBar, ClueSheet } from './Mission';
@@ -154,6 +154,7 @@ function Messages({ onBack }: { onBack: () => void }) {
 function Thread({ contact, onBack }: { contact: string; onBack: () => void }) {
   const save = useGame((s) => s.save);
   const smallAnswer = useGame((s) => s.smallAnswer);
+  const smallStart = useGame((s) => s.smallStart);
   const msgs = threadFor(contact, save.phone.threads);
   const endRef = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState<0 | 1 | null>(null);
@@ -161,15 +162,16 @@ function Thread({ contact, onBack }: { contact: string; onBack: () => void }) {
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }); }, [msgs.length, typing]);
   const guy = Small.isSmallGuy(contact) ? contact : null;
   const ex = guy && save.small.open[guy] ? Small.currentExchange(save, guy) : null;
-  const left = guy ? smalltalk[guy].length - (save.small.done[guy] ?? 0) : 0;
+  const starter = guy && !ex ? Small.currentStarter(save, guy) : null;
+  const options = ex?.options ?? starter?.options ?? null;
   const c = characters[contact];
   const pick = (i: 0 | 1) => {
     if (!guy) return;
     // Show Nia's line, a beat of typing, then his reply.
     setPicked(i);
-    window.setTimeout(() => { setPicked(null); smallAnswer(guy, i); }, 1300);
+    window.setTimeout(() => { setPicked(null); (ex ? smallAnswer : smallStart)(guy, i); }, 1300);
   };
-  const shown = picked !== null && ex ? [...msgs, { from: 'nia', text: ex.options[picked].text }] : msgs;
+  const shown = picked !== null && options ? [...msgs, { from: 'nia', text: options[picked].text }] : msgs;
   return (
     <>
       <div className="thread-head">
@@ -194,13 +196,13 @@ function Thread({ contact, onBack }: { contact: string; onBack: () => void }) {
         <div ref={endRef} />
       </div>
       <div className="compose">
-        {ex && !typing && (
+        {options && !typing && (
           <div className="quick-replies">
-            {ex.options.map((o, i) => <button key={i} className="qr" onClick={() => pick(i as 0 | 1)}>{o.text}</button>)}
+            {options.map((o, i) => <button key={i} className="qr" onClick={() => pick(i as 0 | 1)}>{o.text}</button>)}
           </div>
         )}
         <div className="input-row">
-          <div className="input-pill">{ex ? 'Choose a reply' : guy && left > 0 ? `${c?.short} will text you soon` : 'iMessage'}</div>
+          <div className="input-pill">{ex ? 'Choose a reply' : starter ? `Text ${c?.short}` : 'iMessage'}</div>
           <span className="send" aria-hidden>↑</span>
         </div>
       </div>

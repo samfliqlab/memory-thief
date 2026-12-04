@@ -661,7 +661,8 @@ img, video { display: block; }
 .phone-shell.inmission .bubble-row:not(.me) .bubble { background: #26252a; }
 .reset-proto { display: block; margin: 22px auto 8px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line); color: var(--text-faint); font-size: 12px; letter-spacing: .04em; }
 .reset-proto.armed { color: #ff6b6b; border-color: rgba(255,107,107,.6); background: rgba(255,107,107,.08); }
-.memory-hint.phone { bottom: calc(96px + var(--safe-bottom)); }
+.memory-hint.phone { bottom: auto; top: calc(110px + var(--safe-top)); flex-direction: column-reverse; }
+.memory-hint.phone .memory-bubble { border-radius: 16px 4px 16px 16px; }
 
 /* ---------- Currency icons and shard perk badges ---------- */
 .gem .glint { opacity: 0; transform-box: fill-box; transform-origin: center; animation: glint 2.8s ease-in-out infinite; }

@@ -30,8 +30,8 @@ export type MissionStatus = 'locked' | 'timer' | 'available' | 'inProgress' | 'c
 
 export function missionStatus(s: Save, id: string, now = Date.now()): MissionStatus {
   const m = s.missions[id];
+  if (s.run?.scriptId === id) return 'inProgress'; // includes a replay in progress
   if (m?.completedAt) return 'complete';
-  if (s.run?.scriptId === id) return 'inProgress';
   const idx = MISSION_ORDER.indexOf(id as (typeof MISSION_ORDER)[number]);
   if (idx <= 0) return 'available';
   const prev = s.missions[MISSION_ORDER[idx - 1]];

@@ -1,11 +1,12 @@
 {
   "_note": "What the floating Memory says. Lookup order in a mission: scene, then step kind, then mission. Elsewhere: phone app, then screen.",
   "missions": {
-    "m1": "Brett's case. Find out how the Brooklyn Bank was broken into. What you choose shapes how close he feels to you.",
+    "m1": "Brett's case. The Collective Memory was stolen on your watch, and now Brooklyn's bank has been hit. What you choose shapes how close Brett feels to you.",
     "m2": "Naird's thread. You go into the Underworld alone. He knows more than he says. Read him carefully.",
     "m3": "Callum's thread. Your father takes you off the case, so you go around him. Find the man who knows Blackhood best."
   },
   "scenes": {
+    "m1.s0": "Your father, the Mayor. The Collective Memory was stolen on your watch, and now Brooklyn's memory bank has been hit too.",
     "m1.s1": "The morning after the raid. Dispatch has sent you to Brooklyn. Brett is waiting outside with coffee.",
     "m1.s2": "Twelve hours ago you remembered being with Brett. He doesn't remember any of it. Be careful what you give away.",
     "m1.s3": "Crude is a witch's elixir. One glass and, for an hour, you feel what the Mated feel. It's legal, but nobody admits to drinking it. You do. Brett doesn't know.",
@@ -46,7 +47,7 @@
     "speakeasy": "Crude is a witch's elixir that makes you feel what the Mated feel. Here, one glass also shakes loose a memory of whoever you choose.",
     "endcard": "Act One is over. Leave your number and you'll hear the moment Act Two lands.",
     "phone": "Your phone. Messages from the guys, your case notes, and every clue you've found.",
-    "phone.messages": "Texts from the guys. When one of them messages, pick a reply. It's just talk: it won't change the case.",
+    "phone.messages": "Texts from the guys. Reply when one of them messages, or text him first any time. It's just talk: it won't change the case.",
     "phone.notes": "Every clue you've found, in one place. Switch to Mine to write private notes. Only you can see them.",
     "phone.snap": "Snap! posts you've looked into. People share more than they mean to.",
     "phone.podcasts": "Episodes you've listened to for your cases.",

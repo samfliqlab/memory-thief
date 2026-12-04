@@ -16,7 +16,7 @@ const shown = new Set<string>(); // timer_shown once per mission per session
 
 export function HubScreen() {
   const save = useGame((s) => s.save);
-  const { startMission, go, skipTimer, openStore } = useGame.getState();
+  const { startMission, replayMission, go, skipTimer, openStore } = useGame.getState();
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
   useEffect(() => { audio.play('theme'); }, []);
@@ -26,7 +26,8 @@ export function HubScreen() {
   useEffect(() => { if (!banner) return; const t = setTimeout(() => setBanner(null), 6500); return () => clearTimeout(t); }, [banner]);
   const [brief, setBrief] = useState<string | null>(null);
   const open = (id: string, st: string) => {
-    if (st === 'inProgress') { startMission(id); return; }
+    if (st === 'complete') { replayMission(id); return; }
+    if (st === 'inProgress' || id === 'm1') { startMission(id); return; } // M1 opens on its own scene, no briefing
     track('mission_brief_view', { mission_id: id });
     setBrief(id);
   };
@@ -60,16 +61,16 @@ export function HubScreen() {
           if (st === 'timer' && !shown.has(m.id)) { shown.add(m.id); track('timer_shown', { mission_id: m.id }); }
           const clickable = st === 'available' || st === 'inProgress' || st === 'complete';
           return (
-            <div key={m.id} className={`mission-card ${st === 'locked' || st === 'timer' ? 'locked' : ''}`} style={{ opacity: st === 'timer' ? 0.9 : undefined, cursor: clickable && st !== 'complete' ? 'pointer' : 'default' }}
-              role="button" tabIndex={0} aria-disabled={st === 'locked' || st === 'complete'} aria-label={`${m.title}. ${st}`}
-              onClick={() => clickable && st !== 'complete' && open(m.id, st)}
-              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && clickable && st !== 'complete') open(m.id, st); }}>
+            <div key={m.id} className={`mission-card ${st === 'locked' || st === 'timer' ? 'locked' : ''}`} style={{ opacity: st === 'timer' ? 0.9 : undefined, cursor: clickable ? 'pointer' : 'default' }}
+              role="button" tabIndex={0} aria-disabled={st === 'locked'} aria-label={`${m.title}. ${st === 'complete' ? 'Complete. Tap to replay' : st}`}
+              onClick={() => clickable && open(m.id, st)}
+              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && clickable) open(m.id, st); }}>
               <div className="cover"><Shot code={m.cover} /></div>
               <div className="body">
                 <div className="card-top">
                   <span className="kicker" style={{ color: characters[m.lead].accent }}>{characters[m.lead].name}</span>
-                  {st === 'complete' && <span className="status done">Complete</span>}
-                  {st === 'inProgress' && <span className="status live">Resume</span>}
+                  {st === 'complete' && <span className="status done">Replay ↻</span>}
+                  {st === 'inProgress' && <span className="status live">{save.run?.replay ? 'Replaying' : 'Resume'}</span>}
                   {st === 'available' && <span className="status live">New</span>}
                   {(st === 'locked' || st === 'timer') && <span className="status"><IconLock width={12} height={12} /></span>}
                 </div>
