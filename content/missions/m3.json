@@ -5,8 +5,25 @@
   "typeLabel": "Official, then secret",
   "lead": "callum",
   "goal": "Ask the Mayor, then find the Blackhood expert.",
+  "setup": {
+    "where": "City Hall, then Columbia University · the next day",
+    "situation": [
+      "Naird told you to ask your father what the Memory Guard really protects. Your father is Mayor Allan Ewing.",
+      "He gave you 48 hours to bring the Memory back. He won't like being questioned.",
+      "If the Guard won't help, you'll find someone who will: Callum Ortega, the city's leading expert on Blackhood."
+    ],
+    "who": [
+      "allan",
+      "brett",
+      "callum"
+    ]
+  },
   "lengthMinutes": 15,
-  "rewards": { "credits": 200, "soul": 40, "freeShardGuy": "callum" },
+  "rewards": {
+    "credits": 200,
+    "soul": 40,
+    "freeShardGuy": "callum"
+  },
   "caseProgress": "Off the case. Callum Ortega, the Blackhood expert, agreed to help. His handwriting matches the note.",
   "teaser": "Act Two. Coming soon.",
   "countdownAfter": "20:00:00",
@@ -18,29 +35,107 @@
       "mode": "story",
       "music": "tension",
       "steps": [
-        { "kind": "countdown", "value": "22:00:00" },
-        { "kind": "bg", "shot": "M3.01" },
-        { "kind": "line", "who": "allan", "text": "Brooklyn. A drain. That is your progress?" },
-        { "kind": "choice", "id": "m3.c1", "options": [
-          { "id": "a", "text": "A witch named Naird knows who bought the residue.", "reply": { "from": "allan", "text": "You went into a witch bar. Alone." } },
-          { "id": "b", "text": "Father, what does the Guard actually protect?", "flags": ["asked_father"], "then": [
-            { "kind": "line", "who": "narration", "text": "He goes still." },
-            { "kind": "line", "who": "allan", "text": "Peace. As you were taught." }
-          ]}
-        ]},
-        { "kind": "bg", "shot": "M3.02" },
-        { "kind": "line", "who": "allan", "text": "You were given one task because it was the only task you could not ruin. A Mateless girl and an elf who confuses honor with usefulness." },
-        { "kind": "line", "who": "allan", "text": "You are off the case. Both of you." },
-        { "kind": "line", "who": "brett", "text": "Sir..." },
-        { "kind": "line", "who": "allan", "text": "The Guard has a flat on Riverside. You will stay there until this is over. That is not a request, daughter." },
-        { "kind": "choice", "id": "m3.c2", "options": [
-          { "id": "a", "text": "Say nothing.", "then": [
-            { "kind": "line", "who": "nia_inner", "text": "Not here. Not in front of him." }
-          ]},
-          { "id": "b", "text": "Yes, Mayor.", "interest": { "brett": 2 }, "then": [
-            { "kind": "line", "who": "nia_inner", "text": "I didn't say Father. Brett noticed." }
-          ]}
-        ]}
+        {
+          "kind": "countdown",
+          "value": "22:00:00"
+        },
+        {
+          "kind": "bg",
+          "shot": "M3.01"
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "Brooklyn. A drain. That is your progress?"
+        },
+        {
+          "kind": "choice",
+          "id": "m3.c1",
+          "options": [
+            {
+              "id": "a",
+              "text": "A witch named Naird knows who bought the residue.",
+              "reply": {
+                "from": "allan",
+                "text": "You went into a witch bar. Alone."
+              }
+            },
+            {
+              "id": "b",
+              "text": "Father, what does the Guard actually protect?",
+              "flags": [
+                "asked_father"
+              ],
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "narration",
+                  "text": "He goes still."
+                },
+                {
+                  "kind": "line",
+                  "who": "allan",
+                  "text": "Peace. As you were taught."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "bg",
+          "shot": "M3.02"
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "You were given one task because it was the only task you could not ruin. A Mateless girl and an elf who confuses honor with usefulness."
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "You are off the case. Both of you."
+        },
+        {
+          "kind": "line",
+          "who": "brett",
+          "text": "Sir..."
+        },
+        {
+          "kind": "line",
+          "who": "allan",
+          "text": "The Guard has a flat on Riverside. You will stay there until this is over. That is not a request, daughter."
+        },
+        {
+          "kind": "choice",
+          "id": "m3.c2",
+          "options": [
+            {
+              "id": "a",
+              "text": "Say nothing.",
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "nia_inner",
+                  "text": "Not here. Not in front of him."
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "text": "Yes, Mayor.",
+              "interest": {
+                "brett": 2
+              },
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "nia_inner",
+                  "text": "I didn't say Father. Brett noticed."
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -49,20 +144,72 @@
       "mode": "story",
       "music": "tender",
       "steps": [
-        { "kind": "bg", "shot": "M3.03" },
-        { "kind": "unlock", "feature": "safehouse" },
-        { "kind": "imagePick", "id": "m3.p1", "target": "safehouse_style", "prompt": "Make it yours. Pick a style for the main room.", "options": [
-          { "id": "riverside", "label": "Riverside Calm", "shot": "SH.1" },
-          { "id": "velvet", "label": "Velvet Noir", "shot": "SH.2" },
-          { "id": "bloom", "label": "Kyoto Bloom", "shot": "SH.3" }
-        ]},
-        { "kind": "line", "who": "brett", "text": "He's wrong about you." },
-        { "kind": "choice", "id": "m3.c3", "options": [
-          { "id": "a", "text": "He's wrong about you too.", "interest": { "brett": 3 } },
-          { "id": "b", "text": "Then help me prove it.", "interest": { "brett": 2 } }
-        ]},
-        { "kind": "line", "who": "brett", "text": "The Guard's file on Blackhood is thin. But there's a professor at Columbia who wrote the book on him. Literally." },
-        { "kind": "line", "who": "nia_inner", "text": "Callum Ortega. The man from my dream. The man in white." }
+        {
+          "kind": "bg",
+          "shot": "M3.03"
+        },
+        {
+          "kind": "unlock",
+          "feature": "safehouse"
+        },
+        {
+          "kind": "imagePick",
+          "id": "m3.p1",
+          "target": "safehouse_style",
+          "prompt": "Make it yours. Pick a style for the main room.",
+          "options": [
+            {
+              "id": "riverside",
+              "label": "Riverside Calm",
+              "shot": "SH.1"
+            },
+            {
+              "id": "velvet",
+              "label": "Velvet Noir",
+              "shot": "SH.2"
+            },
+            {
+              "id": "bloom",
+              "label": "Kyoto Bloom",
+              "shot": "SH.3"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "who": "brett",
+          "text": "He's wrong about you."
+        },
+        {
+          "kind": "choice",
+          "id": "m3.c3",
+          "options": [
+            {
+              "id": "a",
+              "text": "He's wrong about you too.",
+              "interest": {
+                "brett": 3
+              }
+            },
+            {
+              "id": "b",
+              "text": "Then help me prove it.",
+              "interest": {
+                "brett": 2
+              }
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "who": "brett",
+          "text": "The Guard's file on Blackhood is thin. But there's a professor at Columbia who wrote the book on him. Literally."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "Callum Ortega. The man from my dream. The man in white."
+        }
       ]
     },
     {
@@ -71,27 +218,103 @@
       "mode": "phone",
       "music": "investigation",
       "steps": [
-        { "kind": "evidence", "id": "m3.e1", "prompt": "Research Callum Ortega.", "clues": [
-          { "id": "snap_callum", "title": "Snap! @callum.ortega", "app": "snap", "kind": "snap",
-            "profile": { "handle": "callum.ortega", "name": "Callum Ortega", "bio": "Professor of Memory History, Columbia. Author of Blackhood: Anatomy of a Movement.", "followers": "40.2k", "avatar": "avatars/callum.webp" },
-            "posts": [
-              { "shot": "M3.S1", "caption": "Full house for Memory & Dissent tonight. Thank you, Columbia.", "likes": "3,118" },
-              { "shot": "M3.S2", "caption": "Out today. Blackhood: Anatomy of a Movement.", "likes": "9,402" },
-              { "shot": "M3.S3", "caption": "Morningside, 6 AM. Some mornings I dream in cherry blossom.", "likes": "5,771" }
-            ],
-            "reveal": "Callum Ortega wrote Blackhood: Anatomy of a Movement. 40k followers." },
-          { "id": "podcast_callum", "title": "The Night Desk podcast", "app": "podcasts", "kind": "audio", "audio": "podcast-m3",
-            "transcript": "HOST: My guest tonight wrote the book on Blackhood. Professor, who is he? CALLUM: Blackhood isn't a man. He's a symptom. Fix the disease.",
-            "reveal": "\"Blackhood isn't a man. He's a symptom. Fix the disease.\"" },
-          { "id": "lecture_schedule", "title": "Lecture schedule", "app": "notes", "kind": "log",
-            "lines": ["COLUMBIA PUBLIC LECTURES", "Prof. C. Ortega", "Memory & Dissent: The Unthreaded", "TONIGHT, 7:00 PM", "Havemeyer Hall"],
-            "reveal": "Callum lectures tonight at 7 PM, Havemeyer Hall." }
-        ]},
-        { "kind": "msg", "from": "brett", "text": "Lecture's at seven. How do you want to play it?" },
-        { "kind": "choice", "id": "m3.c4", "options": [
-          { "id": "a", "text": "Go tonight with Brett.", "interest": { "brett": 2 }, "flags": ["rogue_together"] },
-          { "id": "b", "text": "Go alone, Brett on lookout.", "flags": ["rogue_alone"] }
-        ]}
+        {
+          "kind": "evidence",
+          "id": "m3.e1",
+          "prompt": "Research Callum Ortega.",
+          "clues": [
+            {
+              "id": "snap_callum",
+              "title": "Snap! @callum.ortega",
+              "app": "snap",
+              "kind": "snap",
+              "profile": {
+                "handle": "callum.ortega",
+                "name": "Callum Ortega",
+                "bio": "Professor of Memory History, Columbia. Author of Blackhood: Anatomy of a Movement.",
+                "followers": "40.2k",
+                "avatar": "avatars/callum.webp"
+              },
+              "posts": [
+                {
+                  "shot": "M3.S1",
+                  "caption": "Full house for Memory & Dissent tonight. Thank you, Columbia.",
+                  "likes": "3,118"
+                },
+                {
+                  "shot": "M3.S2",
+                  "caption": "Out today. Blackhood: Anatomy of a Movement.",
+                  "likes": "9,402"
+                },
+                {
+                  "shot": "M3.S3",
+                  "caption": "Morningside, 6 AM. Some mornings I dream in cherry blossom.",
+                  "likes": "5,771"
+                }
+              ],
+              "reveal": "Callum Ortega wrote Blackhood: Anatomy of a Movement. 40k followers."
+            },
+            {
+              "id": "podcast_callum",
+              "title": "The Night Desk podcast",
+              "app": "podcasts",
+              "kind": "audio",
+              "audio": "podcast-m3",
+              "transcript": "HOST: My guest tonight wrote the book on Blackhood. Professor, who is he? CALLUM: Blackhood isn't a man. He's a symptom. Fix the disease.",
+              "reveal": "\"Blackhood isn't a man. He's a symptom. Fix the disease.\""
+            },
+            {
+              "id": "lecture_schedule",
+              "title": "Lecture schedule",
+              "app": "notes",
+              "kind": "log",
+              "lines": [
+                "COLUMBIA PUBLIC LECTURES",
+                "Prof. C. Ortega",
+                "Memory & Dissent: The Unthreaded",
+                "TONIGHT, 7:00 PM",
+                "Havemeyer Hall"
+              ],
+              "reveal": "Callum lectures tonight at 7 PM, Havemeyer Hall."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3.s3b",
+      "title": "Int. Safe house, evening",
+      "mode": "story",
+      "music": "investigation",
+      "steps": [
+        {
+          "kind": "line",
+          "who": "brett",
+          "text": "Lecture's at seven. How do you want to play it?"
+        },
+        {
+          "kind": "choice",
+          "id": "m3.c4",
+          "options": [
+            {
+              "id": "a",
+              "text": "Go tonight with Brett.",
+              "interest": {
+                "brett": 2
+              },
+              "flags": [
+                "rogue_together"
+              ]
+            },
+            {
+              "id": "b",
+              "text": "Go alone, Brett on lookout.",
+              "flags": [
+                "rogue_alone"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -100,13 +323,52 @@
       "mode": "story",
       "music": "tender",
       "steps": [
-        { "kind": "bg", "shot": "M3.04" },
-        { "kind": "line", "who": "nia_inner", "text": "He sees me in the back row. For a second, he loses his place." },
-        { "kind": "line", "who": "callum", "text": "...which is why the Unthreaded will always win the argument, even if they lose the war. Questions?" },
-        { "kind": "choice", "id": "m3.c5", "prompt": "Raise your hand", "options": [
-          { "id": "a", "text": "Where would Blackhood hide a stolen memory?", "interest": { "callum": 2 }, "reply": { "from": "callum", "text": "Somewhere you'd never think to look. In plain sight." } },
-          { "id": "b", "text": "Do you think he's right?", "interest": { "callum": 3 }, "flags": ["challenged_callum"], "reply": { "from": "callum", "text": "Come to my office and I'll tell you." } }
-        ]}
+        {
+          "kind": "bg",
+          "shot": "M3.04"
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "He sees me in the back row. For a second, he loses his place."
+        },
+        {
+          "kind": "line",
+          "who": "callum",
+          "text": "...which is why the Unthreaded will always win the argument, even if they lose the war. Questions?"
+        },
+        {
+          "kind": "choice",
+          "id": "m3.c5",
+          "prompt": "Raise your hand",
+          "options": [
+            {
+              "id": "a",
+              "text": "Where would Blackhood hide a stolen memory?",
+              "interest": {
+                "callum": 2
+              },
+              "reply": {
+                "from": "callum",
+                "text": "Somewhere you'd never think to look. In plain sight."
+              }
+            },
+            {
+              "id": "b",
+              "text": "Do you think he's right?",
+              "interest": {
+                "callum": 3
+              },
+              "flags": [
+                "challenged_callum"
+              ],
+              "reply": {
+                "from": "callum",
+                "text": "Come to my office and I'll tell you."
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -115,17 +377,64 @@
       "mode": "story",
       "music": "tender",
       "steps": [
-        { "kind": "bg", "shot": "M3.05" },
-        { "kind": "line", "who": "callum", "text": "You're Memory Guard. You stand like it." },
-        { "kind": "line", "who": "callum", "text": "And you're off the case, or you'd have come with a badge instead of a question." },
-        { "kind": "choice", "id": "m3.c6", "options": [
-          { "id": "a", "text": "I need your help.", "interest": { "callum": 2 }, "reply": { "from": "callum", "text": "Then you have it." } },
-          { "id": "b", "text": "I think I know you.", "interest": { "callum": 3 }, "flags": ["told_callum"], "then": [
-            { "kind": "line", "who": "callum", "text": "I'd remember." },
-            { "kind": "line", "who": "callum", "text": "...Wouldn't I?" }
-          ]}
-        ]},
-        { "kind": "line", "who": "nia_inner", "text": "He doesn't remember. He can't. And I can't tell him." }
+        {
+          "kind": "bg",
+          "shot": "M3.05"
+        },
+        {
+          "kind": "line",
+          "who": "callum",
+          "text": "You're Memory Guard. You stand like it."
+        },
+        {
+          "kind": "line",
+          "who": "callum",
+          "text": "And you're off the case, or you'd have come with a badge instead of a question."
+        },
+        {
+          "kind": "choice",
+          "id": "m3.c6",
+          "options": [
+            {
+              "id": "a",
+              "text": "I need your help.",
+              "interest": {
+                "callum": 2
+              },
+              "reply": {
+                "from": "callum",
+                "text": "Then you have it."
+              }
+            },
+            {
+              "id": "b",
+              "text": "I think I know you.",
+              "interest": {
+                "callum": 3
+              },
+              "flags": [
+                "told_callum"
+              ],
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "callum",
+                  "text": "I'd remember."
+                },
+                {
+                  "kind": "line",
+                  "who": "callum",
+                  "text": "...Wouldn't I?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "He doesn't remember. He can't. And I can't tell him."
+        }
       ]
     },
     {
@@ -134,8 +443,17 @@
       "mode": "story",
       "music": "theme",
       "steps": [
-        { "kind": "line", "who": "narration", "text": "A cherry petal drifts past the office window. Wrong season." },
-        { "kind": "surge", "guy": "callum", "shot": "M3.F1", "flash": "A garden in Kyoto. Petals everywhere. His hands over your eyes." }
+        {
+          "kind": "line",
+          "who": "narration",
+          "text": "A cherry petal drifts past the office window. Wrong season."
+        },
+        {
+          "kind": "surge",
+          "guy": "callum",
+          "shot": "M3.F1",
+          "flash": "A garden in Kyoto. Petals everywhere. His hands over your eyes."
+        }
       ]
     },
     {
@@ -144,15 +462,48 @@
       "mode": "story",
       "music": "tension",
       "steps": [
-        { "kind": "bg", "shot": "M3.06" },
-        { "kind": "line", "who": "narration", "text": "He hands you his notes on Blackhood. You read." },
-        { "kind": "bg", "shot": "M3.07" },
-        { "kind": "line", "who": "nia_inner", "text": "The same slanted letters as the note from the raid. They're lying to you. Go to him." },
-        { "kind": "line", "who": "nia_inner", "text": "He wrote it. Or someone with his hand did." },
-        { "kind": "line", "who": "callum", "text": "Something wrong?" },
-        { "kind": "line", "who": "nia", "text": "No. Nothing." },
-        { "kind": "line", "who": "nia_inner", "text": "Everything." },
-        { "kind": "end", "actEnd": true }
+        {
+          "kind": "bg",
+          "shot": "M3.06"
+        },
+        {
+          "kind": "line",
+          "who": "narration",
+          "text": "He hands you his notes on Blackhood. You read."
+        },
+        {
+          "kind": "bg",
+          "shot": "M3.07"
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "The same slanted letters as the note from the raid. They're lying to you. Go to him."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "He wrote it. Or someone with his hand did."
+        },
+        {
+          "kind": "line",
+          "who": "callum",
+          "text": "Something wrong?"
+        },
+        {
+          "kind": "line",
+          "who": "nia",
+          "text": "No. Nothing."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "Everything."
+        },
+        {
+          "kind": "end",
+          "actEnd": true
+        }
       ]
     }
   ]

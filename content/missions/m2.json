@@ -5,8 +5,24 @@
   "typeLabel": "Secret thread",
   "lead": "naird",
   "goal": "Confront Naird about the Brooklyn theft.",
+  "setup": {
+    "where": "The Underworld, a witch speakeasy in the Bronx · tonight",
+    "situation": [
+      "The clues from Brooklyn point to Naird the Eye, the witch who runs the Crude trade in the Bronx.",
+      "He's also the man you've been buying your Crude from for two years.",
+      "Witch bars don't let elves in, so Brett waits outside. You go in alone to find out what Naird knows."
+    ],
+    "who": [
+      "naird",
+      "brett"
+    ]
+  },
   "lengthMinutes": 12,
-  "rewards": { "credits": 0, "soul": 40, "freeShardGuy": "naird" },
+  "rewards": {
+    "credits": 0,
+    "soul": 40,
+    "freeShardGuy": "naird"
+  },
   "caseProgress": "Naird didn't steal the residue, but he knows who bought it. New lead: ask the Mayor what the Guard really protects.",
   "teaser": "Go Rogue.",
   "countdownAfter": "22:00:00",
@@ -18,15 +34,55 @@
       "mode": "phone",
       "music": "theme",
       "steps": [
-        { "kind": "lockscreen", "time": "9:40 PM", "countdown": "34:20:00" },
-        { "kind": "msg", "from": "brett", "text": "Text me every 20 minutes. I'm parked two blocks away." },
-        { "kind": "msg", "from": "brett", "text": "If you don't, I'm coming in. Witch rules or not." },
-        { "kind": "choice", "id": "m2.c1", "options": [
-          { "id": "a", "text": "Deal.", "interest": { "brett": 1 } },
-          { "id": "b", "text": "You'd start a war for me?", "interest": { "brett": 2 }, "reply": { "from": "brett", "text": "Small one. Tasteful." } }
-        ]},
-        { "kind": "msg", "from": "unknown", "text": "Back door. Knock twice. Don't bring the elf." },
-        { "kind": "line", "who": "nia_inner", "text": "He already knows I'm coming." }
+        {
+          "kind": "lockscreen",
+          "time": "9:40 PM",
+          "countdown": "34:20:00"
+        },
+        {
+          "kind": "msg",
+          "from": "brett",
+          "text": "Text me every 20 minutes. I'm parked two blocks away."
+        },
+        {
+          "kind": "msg",
+          "from": "brett",
+          "text": "If you don't, I'm coming in. Witch rules or not."
+        },
+        {
+          "kind": "choice",
+          "id": "m2.c1",
+          "options": [
+            {
+              "id": "a",
+              "text": "Deal.",
+              "interest": {
+                "brett": 1
+              }
+            },
+            {
+              "id": "b",
+              "text": "You'd start a war for me?",
+              "interest": {
+                "brett": 2
+              },
+              "reply": {
+                "from": "brett",
+                "text": "Small one. Tasteful."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "msg",
+          "from": "unknown",
+          "text": "Back door. Knock twice. Don't bring the elf."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "He already knows I'm coming."
+        }
       ]
     },
     {
@@ -35,16 +91,50 @@
       "mode": "story",
       "music": "underworld",
       "steps": [
-        { "kind": "bg", "shot": "M2.01" },
-        { "kind": "line", "who": "narration", "text": "A bouncer the size of a door sniffs the air." },
-        { "kind": "line", "who": "bouncer", "text": "You smell like elf." },
-        { "kind": "choice", "id": "m2.c2", "options": [
-          { "id": "a", "text": "I work with one.", "then": [
-            { "kind": "line", "who": "bouncer", "text": "Then work somewhere else." },
-            { "kind": "line", "who": "narration", "text": "He lets you in anyway. Amused." }
-          ]},
-          { "id": "b", "text": "I'm here for Naird.", "reply": { "from": "bouncer", "text": "Everybody is." } }
-        ]}
+        {
+          "kind": "bg",
+          "shot": "M2.01"
+        },
+        {
+          "kind": "line",
+          "who": "narration",
+          "text": "A bouncer the size of a door sniffs the air."
+        },
+        {
+          "kind": "line",
+          "who": "bouncer",
+          "text": "You smell like elf."
+        },
+        {
+          "kind": "choice",
+          "id": "m2.c2",
+          "options": [
+            {
+              "id": "a",
+              "text": "I work with one.",
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "bouncer",
+                  "text": "Then work somewhere else."
+                },
+                {
+                  "kind": "line",
+                  "who": "narration",
+                  "text": "He lets you in anyway. Amused."
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "text": "I'm here for Naird.",
+              "reply": {
+                "from": "bouncer",
+                "text": "Everybody is."
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -53,40 +143,176 @@
       "mode": "story",
       "music": "underworld",
       "steps": [
-        { "kind": "bg", "shot": "M2.02" },
-        { "kind": "line", "who": "naird", "text": "Memory Guard. In my bar. Without a warrant. That's either brave or lonely." },
-        { "kind": "bg", "shot": "M2.03" },
-        { "kind": "line", "who": "naird", "text": "Which is it, sweetheart?" },
-        { "kind": "choice", "id": "m2.c3", "options": [
-          { "id": "a", "text": "Neither. Somebody robbed the Brooklyn Bank.", "interest": { "naird": 1 }, "reply": { "from": "naird", "text": "Straight to business. I'm wounded." } },
-          { "id": "b", "text": "Bit of both.", "interest": { "naird": 3 }, "flags": ["flirt_naird"], "reply": { "from": "naird", "text": "Honest. Sit down before I like you." } },
-          { "id": "c", "text": "Don't call me that.", "interest": { "naird": 2 }, "then": [
-            { "kind": "line", "who": "naird", "text": "You never minded before." },
-            { "kind": "line", "who": "nia_inner", "text": "Before?" }
-          ]}
-        ]}
+        {
+          "kind": "bg",
+          "shot": "M2.02"
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "Memory Guard. In my bar. Without a warrant. That's either brave or lonely."
+        },
+        {
+          "kind": "bg",
+          "shot": "M2.03"
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "Which is it, sweetheart?"
+        },
+        {
+          "kind": "choice",
+          "id": "m2.c3",
+          "options": [
+            {
+              "id": "a",
+              "text": "Neither. Somebody robbed the Brooklyn Bank.",
+              "interest": {
+                "naird": 1
+              },
+              "reply": {
+                "from": "naird",
+                "text": "Straight to business. I'm wounded."
+              }
+            },
+            {
+              "id": "b",
+              "text": "Bit of both.",
+              "interest": {
+                "naird": 3
+              },
+              "flags": [
+                "flirt_naird"
+              ],
+              "reply": {
+                "from": "naird",
+                "text": "Honest. Sit down before I like you."
+              }
+            },
+            {
+              "id": "c",
+              "text": "Don't call me that.",
+              "interest": {
+                "naird": 2
+              },
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "naird",
+                  "text": "You never minded before."
+                },
+                {
+                  "kind": "line",
+                  "who": "nia_inner",
+                  "text": "Before?"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
       "id": "m2.s4",
       "title": "Questioning",
-      "mode": "phone",
+      "mode": "story",
       "music": "underworld",
       "steps": [
-        { "kind": "evidence", "id": "m2.e1", "prompt": "Show Naird the evidence.", "clues": [
-          { "id": "drain_photo", "title": "Drain photo", "app": "photos", "kind": "photo", "shot": "M1.E1",
-            "reply": [{ "from": "naird", "text": "That's witch fire. So is every candle in the Bronx." }] },
-          { "id": "police_radio", "title": "Police radio clip", "app": "radio", "kind": "audio", "audio": "radio-m1",
-            "transcript": "All units, Brooklyn. Motorcycle, no plates, heading for the Bronx.",
-            "reply": [{ "from": "naird", "text": "Lots of bikes in the Bronx. Mine's prettier." }] },
-          { "id": "vault_log", "title": "Vault log (3:13 AM)", "app": "notes", "kind": "log",
-            "lines": ["TUE 03:13  VAULT LOCK OPENED", "TUE 03:13  Key used: NONE"],
-            "reply": [{ "from": "narration", "text": "He goes quiet." }, { "from": "naird", "text": "Tuesday at three I was here. Ask anyone. Ask the bouncer, he hates me." }] }
-        ]},
-        { "kind": "choice", "id": "m2.c4", "prompt": "Your read on Naird", "options": [
-          { "id": "a", "text": "You didn't steal it. But you know who bought it.", "interest": { "naird": 3 }, "bonus": { "soul": 20 }, "correct": true },
-          { "id": "b", "text": "You're lying.", "interest": { "naird": 1 }, "reply": { "from": "naird", "text": "Often. Not now." } }
-        ]}
+        {
+          "kind": "bg",
+          "shot": "M2.03"
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "I lay it all out on the table between us. Everything from Brooklyn."
+        },
+        {
+          "kind": "exhibit",
+          "prompt": "Show Naird",
+          "clue": {
+            "id": "drain_photo",
+            "title": "Drain photo",
+            "app": "photos",
+            "kind": "photo",
+            "shot": "M1.E1"
+          }
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "That's witch fire. So is every candle in the Bronx."
+        },
+        {
+          "kind": "exhibit",
+          "prompt": "Show Naird",
+          "clue": {
+            "id": "police_radio",
+            "title": "Police radio clip",
+            "app": "radio",
+            "kind": "audio",
+            "audio": "radio-m1",
+            "transcript": "All units, Brooklyn. Motorcycle, no plates, heading for the Bronx."
+          }
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "Lots of bikes in the Bronx. Mine's prettier."
+        },
+        {
+          "kind": "exhibit",
+          "prompt": "Show Naird",
+          "clue": {
+            "id": "vault_log",
+            "title": "Vault log (3:13 AM)",
+            "app": "notes",
+            "kind": "log",
+            "lines": [
+              "TUE 03:13  VAULT LOCK OPENED",
+              "TUE 03:13  Key used: NONE"
+            ]
+          }
+        },
+        {
+          "kind": "line",
+          "who": "narration",
+          "text": "He goes quiet."
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "Tuesday at three I was here. Ask anyone. Ask the bouncer, he hates me."
+        },
+        {
+          "kind": "choice",
+          "id": "m2.c4",
+          "prompt": "Your read on Naird",
+          "options": [
+            {
+              "id": "a",
+              "text": "You didn't steal it. But you know who bought it.",
+              "interest": {
+                "naird": 3
+              },
+              "bonus": {
+                "soul": 20
+              }
+            },
+            {
+              "id": "b",
+              "text": "You're lying.",
+              "interest": {
+                "naird": 1
+              },
+              "reply": {
+                "from": "naird",
+                "text": "Often. Not now."
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -95,16 +321,55 @@
       "mode": "story",
       "music": "underworld",
       "steps": [
-        { "kind": "bg", "shot": "M2.04" },
-        { "kind": "line", "who": "naird", "text": "On the house. You look like a girl who's been remembering things." },
-        { "kind": "line", "who": "nia_inner", "text": "How does he know that?" },
-        { "kind": "choice", "id": "m2.c5", "options": [
-          { "id": "a", "text": "Drink it.", "interest": { "naird": 2 }, "flags": ["drank_crude"] },
-          { "id": "b", "text": "Push it back.", "interest": { "naird": 1 }, "then": [
-            { "kind": "line", "who": "naird", "text": "Smart." },
-            { "kind": "line", "who": "narration", "text": "He drinks it himself. His fingers brush yours on the glass." }
-          ]}
-        ]}
+        {
+          "kind": "bg",
+          "shot": "M2.04"
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "On the house. You look like a girl who's been remembering things."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "How does he know that?"
+        },
+        {
+          "kind": "choice",
+          "id": "m2.c5",
+          "options": [
+            {
+              "id": "a",
+              "text": "Drink it.",
+              "interest": {
+                "naird": 2
+              },
+              "flags": [
+                "drank_crude"
+              ]
+            },
+            {
+              "id": "b",
+              "text": "Push it back.",
+              "interest": {
+                "naird": 1
+              },
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "naird",
+                  "text": "Smart."
+                },
+                {
+                  "kind": "line",
+                  "who": "narration",
+                  "text": "He drinks it himself. His fingers brush yours on the glass."
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -113,7 +378,12 @@
       "mode": "story",
       "music": "theme",
       "steps": [
-        { "kind": "surge", "guy": "naird", "shot": "M2.F1", "flash": "The neon smears. The music slows. A Bronx alley, warmer than it should be. You're laughing. His jacket is around your shoulders." }
+        {
+          "kind": "surge",
+          "guy": "naird",
+          "shot": "M2.F1",
+          "flash": "The neon smears. The music slows. A Bronx alley, warmer than it should be. You're laughing. His jacket is around your shoulders."
+        }
       ]
     },
     {
@@ -122,23 +392,79 @@
       "mode": "story",
       "music": "underworld",
       "steps": [
-        { "kind": "bg", "shot": "M2.05" },
-        { "kind": "line", "who": "naird", "text": "You saw something. Don't tell me what." },
-        { "kind": "line", "who": "naird", "text": "Here's free advice, Guard. Before you chase thieves, ask your daddy what you're really guarding." },
-        { "kind": "choice", "id": "m2.c6", "options": [
-          { "id": "a", "text": "What do you know about my father?", "then": [
-            { "kind": "line", "who": "naird", "text": "Enough to stay alive." },
-            { "kind": "line", "who": "narration", "text": "He stands. Conversation over." }
-          ]},
-          { "id": "b", "text": "Why are you helping me?", "interest": { "naird": 3 }, "then": [
-            { "kind": "line", "who": "naird", "text": "I'm not. Go home, Nia." },
-            { "kind": "line", "who": "nia_inner", "text": "He's never used my name before. Has he?" }
-          ]}
-        ]},
-        { "kind": "notif", "from": "brett", "text": "That was 22 minutes. I'm coming in.", "replyText": "Don't. I'm out." },
-        { "kind": "note", "id": "ask_mayor", "text": "New lead: Ask the Mayor." },
-        { "kind": "unlock", "feature": "speakeasy" },
-        { "kind": "end" }
+        {
+          "kind": "bg",
+          "shot": "M2.05"
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "You saw something. Don't tell me what."
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "Here's free advice, Guard. Before you chase thieves, ask your daddy what you're really guarding."
+        },
+        {
+          "kind": "choice",
+          "id": "m2.c6",
+          "options": [
+            {
+              "id": "a",
+              "text": "What do you know about my father?",
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "naird",
+                  "text": "Enough to stay alive."
+                },
+                {
+                  "kind": "line",
+                  "who": "narration",
+                  "text": "He stands. Conversation over."
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "text": "Why are you helping me?",
+              "interest": {
+                "naird": 3
+              },
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "naird",
+                  "text": "I'm not. Go home, Nia."
+                },
+                {
+                  "kind": "line",
+                  "who": "nia_inner",
+                  "text": "He's never used my name before. Has he?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "notif",
+          "from": "brett",
+          "text": "That was 22 minutes. I'm coming in.",
+          "replyText": "Don't. I'm out."
+        },
+        {
+          "kind": "note",
+          "id": "ask_mayor",
+          "text": "New lead: Ask the Mayor."
+        },
+        {
+          "kind": "unlock",
+          "feature": "speakeasy"
+        },
+        {
+          "kind": "end"
+        }
       ]
     }
   ]

@@ -91,18 +91,40 @@ export function rollFreeShard(guy: Guy, owned: Record<string, OwnedShard>, pool:
   return pickShard(pool, tier, guy, rng, { preferNewFrom: owned, exclude });
 }
 
-export function shardMultiplier(tier: Tier, level: number, cfg: Config): number {
-  const base = cfg.multipliers[tier];
-  if (base <= 1) return 1;
-  return Math.round((base + (level - 1) * cfg.duplicateLevelBonus) * 100) / 100;
+/** Short label for a shard's perk, e.g. "+8% credits", "×2 soul", "+6 credits". */
+export function perkLabel(perk: Shard['perk']): string | null {
+  if (!perk) return null;
+  const cur = perk.currency === 'soul' ? 'soul' : 'credits';
+  if (perk.times) return `×${perk.times} ${cur}`;
+  if (perk.pct) return `+${perk.pct}% ${cur}`;
+  if (perk.flat) return `+${perk.flat} ${cur}`;
+  return null;
 }
 
-/** A guy's interest multiplier: the best multiplier among his owned shards. */
-export function guyMultiplier(owned: Record<string, OwnedShard>, guy: Guy, pool: Shard[], cfg: Config): number {
-  let best = 1;
-  for (const s of pool) {
-    const o = owned[s.id];
-    if (o && s.guy === guy) best = Math.max(best, shardMultiplier(s.tier, o.level, cfg));
+export interface PerkPayout { shardId: string; currency: 'credits' | 'soul'; amount: number }
+
+/**
+ * Extra mission pay from a guy's owned shards, for his own missions only.
+ * Per currency the strongest multiplier counts (×2 from a super rare beats any rare %),
+ * and every owned earning common adds its flat credits.
+ */
+export function missionPerks(owned: Record<string, OwnedShard>, guy: Guy, pool: Shard[], base: { credits: number; soul: number }): PerkPayout[] {
+  const out: PerkPayout[] = [];
+  for (const currency of ['credits', 'soul'] as const) {
+    if (base[currency] <= 0) continue;
+    let best: { id: string; factor: number } | null = null;
+    for (const s of pool) {
+      if (s.guy !== guy || !owned[s.id] || s.perk?.currency !== currency) continue;
+      const factor = s.perk.times ? s.perk.times : s.perk.pct ? 1 + s.perk.pct / 100 : 1;
+      if (factor > 1 && (!best || factor > best.factor)) best = { id: s.id, factor };
+    }
+    if (best) {
+      const amount = Math.round(base[currency] * (best.factor - 1));
+      if (amount > 0) out.push({ shardId: best.id, currency, amount });
+    }
   }
-  return best;
+  for (const s of pool) {
+    if (s.guy === guy && owned[s.id] && s.perk?.flat) out.push({ shardId: s.id, currency: 'credits', amount: s.perk.flat });
+  }
+  return out;
 }

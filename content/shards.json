@@ -9,7 +9,11 @@
     "media": {
       "image": "SB01"
     },
-    "scene": "Memory Guard academy hall, morning light through tall windows, Brett in a crisp new Guard uniform offering his hand to the camera with a sweet crooked smile"
+    "scene": "Memory Guard academy hall, morning light through tall windows, Brett in a crisp new Guard uniform offering his hand to the camera with a sweet crooked smile",
+    "perk": {
+      "currency": "credits",
+      "flat": 6
+    }
   },
   {
     "id": "sb02",
@@ -33,7 +37,11 @@
     "media": {
       "image": "SB03"
     },
-    "scene": "early morning Brooklyn street, Brett holding out a paper coffee cup to the camera, slightly sheepish, golden sunrise behind"
+    "scene": "early morning Brooklyn street, Brett holding out a paper coffee cup to the camera, slightly sheepish, golden sunrise behind",
+    "perk": {
+      "currency": "credits",
+      "flat": 3
+    }
   },
   {
     "id": "sb04",
@@ -69,7 +77,11 @@
     "media": {
       "image": "SB06"
     },
-    "scene": "night riverside festival on the Hudson, floating paper lanterns, Brett holding a glowing paper lantern, looking at camera with a soft smile"
+    "scene": "night riverside festival on the Hudson, floating paper lanterns, Brett holding a glowing paper lantern, looking at camera with a soft smile",
+    "perk": {
+      "currency": "credits",
+      "flat": 7
+    }
   },
   {
     "id": "sb07",
@@ -93,7 +105,11 @@
     "media": {
       "image": "SB08"
     },
-    "scene": "Fifth Avenue in heavy snowfall at dusk, Brett in a dark wool coat with snow in his copper curls, tongue out catching a snowflake, laughing"
+    "scene": "Fifth Avenue in heavy snowfall at dusk, Brett in a dark wool coat with snow in his copper curls, tongue out catching a snowflake, laughing",
+    "perk": {
+      "currency": "credits",
+      "flat": 1
+    }
   },
   {
     "id": "sb09",
@@ -106,7 +122,11 @@
       "image": "SB09"
     },
     "kind": "photo",
-    "scene": "Memory Guard precinct at night, Brett asleep at a desk with his head on his folded arms, a woman's black jacket draped over his shoulders, soft desk lamp, intimate candid photo"
+    "scene": "Memory Guard precinct at night, Brett asleep at a desk with his head on his folded arms, a woman's black jacket draped over his shoulders, soft desk lamp, intimate candid photo",
+    "perk": {
+      "currency": "credits",
+      "pct": 8
+    }
   },
   {
     "id": "sb10",
@@ -121,7 +141,11 @@
     },
     "kind": "voice",
     "voiceText": "Hey. It's me. You're asleep, obviously. I just... I wanted to hear your voice say hello on the message. That's all. Okay. Goodnight, Nia. Lock your door.",
-    "scene": "Brett on a dark street at 2 AM holding a phone to his ear, rain, neon reflections, looking at camera"
+    "scene": "Brett on a dark street at 2 AM holding a phone to his ear, rain, neon reflections, looking at camera",
+    "perk": {
+      "currency": "credits",
+      "pct": 35
+    }
   },
   {
     "id": "sb11",
@@ -136,7 +160,11 @@
     },
     "kind": "voice",
     "voiceText": "If they ever make us forget, I'll find you anyway. I don't care what the code says. I'll find you. That's a promise.",
-    "scene": "inside a car at night, rain on the windows, Brett in the passenger seat turned toward the camera, streetlight across his face, serious and tender"
+    "scene": "inside a car at night, rain on the windows, Brett in the passenger seat turned toward the camera, streetlight across his face, serious and tender",
+    "perk": {
+      "currency": "soul",
+      "pct": 6
+    }
   },
   {
     "id": "sb12",
@@ -150,7 +178,11 @@
       "poster": "shard-brett-top-poster"
     },
     "kind": "video",
-    "scene": "video"
+    "scene": "video",
+    "perk": {
+      "currency": "credits",
+      "times": 2
+    }
   },
   {
     "id": "sn01",
@@ -174,7 +206,11 @@
     "media": {
       "image": "SN02"
     },
-    "scene": "Bronx fire escape at dawn, Naird sitting on the iron steps, pointing up at the fading stars, laughing, violet eyes glinting"
+    "scene": "Bronx fire escape at dawn, Naird sitting on the iron steps, pointing up at the fading stars, laughing, violet eyes glinting",
+    "perk": {
+      "currency": "credits",
+      "flat": 2
+    }
   },
   {
     "id": "sn03",
@@ -198,7 +234,11 @@
     "media": {
       "image": "SN04"
     },
-    "scene": "speakeasy bar counter, Naird holding up two fingers with a small violet flame dancing above them, candlelight, mischievous look at camera"
+    "scene": "speakeasy bar counter, Naird holding up two fingers with a small violet flame dancing above them, candlelight, mischievous look at camera",
+    "perk": {
+      "currency": "credits",
+      "flat": 9
+    }
   },
   {
     "id": "sn05",
@@ -210,7 +250,11 @@
     "media": {
       "image": "SN05"
     },
-    "scene": "rainy Bronx alley, Naird taking off his leather jacket and holding it out toward the camera, rain on his shoulders, soft smile"
+    "scene": "rainy Bronx alley, Naird taking off his leather jacket and holding it out toward the camera, rain on his shoulders, soft smile",
+    "perk": {
+      "currency": "credits",
+      "flat": 2
+    }
   },
   {
     "id": "sn06",
@@ -234,7 +278,11 @@
     "media": {
       "image": "SN07"
     },
-    "scene": "dim bedroom lit by violet neon through the window, Naird in a loose tank top, looking down at the camera, vulnerable expression"
+    "scene": "dim bedroom lit by violet neon through the window, Naird in a loose tank top, looking down at the camera, vulnerable expression",
+    "perk": {
+      "currency": "credits",
+      "flat": 6
+    }
   },
   {
     "id": "sn08",
@@ -261,7 +309,11 @@
     },
     "kind": "voice",
     "voiceText": "Don't come back here, Nia. I mean it. People who know what I know end up forgotten, and I... I'd rather be forgotten than watch it happen to you.",
-    "scene": "Naird alone in a dark booth at the speakeasy, phone in hand, violet neon on his face, troubled expression"
+    "scene": "Naird alone in a dark booth at the speakeasy, phone in hand, violet neon on his face, troubled expression",
+    "perk": {
+      "currency": "soul",
+      "pct": 10
+    }
   },
   {
     "id": "sn10",
@@ -274,7 +326,11 @@
       "image": "SN10"
     },
     "kind": "photo",
-    "scene": "polaroid-style flash photo inside a neon speakeasy, Naird beside the bar looking sideways at someone off-frame with an unguarded fond smile, slightly overexposed flash"
+    "scene": "polaroid-style flash photo inside a neon speakeasy, Naird beside the bar looking sideways at someone off-frame with an unguarded fond smile, slightly overexposed flash",
+    "perk": {
+      "currency": "soul",
+      "pct": 5
+    }
   },
   {
     "id": "sn11",
@@ -287,7 +343,11 @@
       "image": "SN11"
     },
     "kind": "photo",
-    "scene": "Bronx street at 4 AM, empty, sodium lights, a black motorcycle parked under a streetlamp outside a brownstone, Naird leaning on it looking up at a window"
+    "scene": "Bronx street at 4 AM, empty, sodium lights, a black motorcycle parked under a streetlamp outside a brownstone, Naird leaning on it looking up at a window",
+    "perk": {
+      "currency": "credits",
+      "pct": 9
+    }
   },
   {
     "id": "sn12",
@@ -301,7 +361,11 @@
       "poster": "shard-naird-top-poster"
     },
     "kind": "video",
-    "scene": "video"
+    "scene": "video",
+    "perk": {
+      "currency": "soul",
+      "times": 2
+    }
   },
   {
     "id": "sc01",
@@ -313,7 +377,11 @@
     "media": {
       "image": "SC01"
     },
-    "scene": "Columbia library stacks, warm lamp light, Callum in a white linen shirt sitting on the floor between shelves with a book, looking up at the camera, amused"
+    "scene": "Columbia library stacks, warm lamp light, Callum in a white linen shirt sitting on the floor between shelves with a book, looking up at the camera, amused",
+    "perk": {
+      "currency": "credits",
+      "flat": 10
+    }
   },
   {
     "id": "sc02",
@@ -337,7 +405,11 @@
     "media": {
       "image": "SC03"
     },
-    "scene": "close view of Callum at a wooden desk writing in the margin of an old book with a fountain pen, white shirt sleeves rolled, warm evening light, looking up at camera"
+    "scene": "close view of Callum at a wooden desk writing in the margin of an old book with a fountain pen, white shirt sleeves rolled, warm evening light, looking up at camera",
+    "perk": {
+      "currency": "credits",
+      "flat": 1
+    }
   },
   {
     "id": "sc04",
@@ -373,7 +445,11 @@
     "media": {
       "image": "SC06"
     },
-    "scene": "cramped professor's office, books everywhere, Callum taking off his reading glasses, looking intently at the camera, warm lamp light"
+    "scene": "cramped professor's office, books everywhere, Callum taking off his reading glasses, looking intently at the camera, warm lamp light",
+    "perk": {
+      "currency": "credits",
+      "flat": 9
+    }
   },
   {
     "id": "sc07",
@@ -385,7 +461,11 @@
     "media": {
       "image": "SC07"
     },
-    "scene": "Japanese bullet train interior, window light, Callum asleep against the camera's shoulder, blond hair falling over his face, peaceful"
+    "scene": "Japanese bullet train interior, window light, Callum asleep against the camera's shoulder, blond hair falling over his face, peaceful",
+    "perk": {
+      "currency": "credits",
+      "flat": 4
+    }
   },
   {
     "id": "sc08",
@@ -410,7 +490,11 @@
       "image": "SC09"
     },
     "kind": "photo",
-    "scene": "Kyoto temple stone steps with cherry blossoms, Callum in a white shirt taking a close selfie-style photo, laughing, petals drifting through the frame, warm film photo look"
+    "scene": "Kyoto temple stone steps with cherry blossoms, Callum in a white shirt taking a close selfie-style photo, laughing, petals drifting through the frame, warm film photo look",
+    "perk": {
+      "currency": "credits",
+      "pct": 7
+    }
   },
   {
     "id": "sc10",
@@ -425,7 +509,11 @@
     },
     "kind": "voice",
     "voiceText": "Note to self. She asked if I think he's right. I said ask me in my office. Really, I wanted to say: I don't know anything anymore, except that I want you to keep asking.",
-    "scene": "Callum at a lectern in an empty lecture hall at night, holding his phone close to his mouth, recording a voice note, soft spotlight"
+    "scene": "Callum at a lectern in an empty lecture hall at night, holding his phone close to his mouth, recording a voice note, soft spotlight",
+    "perk": {
+      "currency": "soul",
+      "pct": 50
+    }
   },
   {
     "id": "sc11",
@@ -440,7 +528,11 @@
     },
     "kind": "voice",
     "voiceText": "Wake up. No, don't. Stay. Five more minutes. I had the strangest dream that I'd forgotten you. Stay where I can see you.",
-    "scene": "bedroom at dawn, white sheets, Callum half-asleep on a pillow looking at the camera, soft golden light, tousled blond hair"
+    "scene": "bedroom at dawn, white sheets, Callum half-asleep on a pillow looking at the camera, soft golden light, tousled blond hair",
+    "perk": {
+      "currency": "soul",
+      "pct": 10
+    }
   },
   {
     "id": "sc12",
@@ -454,6 +546,10 @@
       "poster": "shard-callum-top-poster"
     },
     "kind": "video",
-    "scene": "video"
+    "scene": "video",
+    "perk": {
+      "currency": "soul",
+      "times": 2
+    }
   }
 ]

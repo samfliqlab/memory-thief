@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { characters, missionById, safehouse, config } from '../content';
 import type { Clue, Guy } from '../content/schema';
 import { useGame } from '../state/store';
+import type { ChatMsg } from '../state/save';
 import * as R from '../engine/runner';
 import { audio } from '../audio/audio';
 import { Backdrop, Shot } from '../components/Shot';
@@ -65,6 +66,7 @@ function StoryScene() {
   else if (step.kind === 'choice' || step.kind === 'deduction') panel = (
     <div className="dialogue-wrap"><ChoiceList key={save.run!.lastStep} prompt={step.prompt} options={step.options} disabled={save.run!.tried[step.id]} onPick={choose} /></div>
   );
+  else if (step.kind === 'exhibit') panel = <ClueSheet key={save.run!.lastStep} clue={step.clue} kicker={step.prompt} actionLabel="See how he reacts" onClose={next} />;
   else if (step.kind === 'imagePick') panel = <div className="dialogue-wrap"><ImagePick prompt={step.prompt} options={step.options} onPick={pickImage} /></div>;
   else if (step.kind === 'notif' || step.kind === 'msg') panel = <StoryNotif key={save.run!.lastStep} from={'from' in step ? step.from : 'unknown'} text={step.text} reply={step.kind === 'notif' ? step.replyText : undefined} onDone={next} />;
   else if (step.kind === 'lockscreen' || step.kind === 'evidence' || step.kind === 'photo' || step.kind === 'voice' || step.kind === 'radio') panel = <div className="phone-shell inmission" style={{ zIndex: 6 }}><PhoneScene /></div>;
@@ -118,8 +120,7 @@ function PhoneScene() {
   const save = useGame((s) => s.save);
   const step = R.currentStep(save)!;
   const time = useClock(step, save);
-  const run = save.run!;
-  const { next, choose } = useGame.getState();
+  const { next } = useGame.getState();
 
   if (step.kind === 'lockscreen') {
     const upcoming = R.currentScene(save)!.steps.filter((s) => s.kind === 'msg').slice(0, 2) as { from: string; text: string }[];
@@ -137,32 +138,57 @@ function PhoneScene() {
     );
   }
   if (step.kind === 'evidence') return <EvidenceView time={time} />;
+  return <TabbedChat time={time} />;
+}
+
+/** Which conversation a chat line belongs to: the sender, or for Nia/narration the contact it was addressed to. */
+const chatKey = (m: ChatMsg) => (m.from === 'nia' || m.kind === 'system' || m.kind === 'inner' || m.kind === 'radio' ? m.to ?? '' : m.from);
+
+/** In-mission Messages: one tab per contact, following whoever wrote last. */
+function TabbedChat({ time }: { time: string }) {
+  const save = useGame((s) => s.save);
+  const run = save.run!;
+  const step = R.currentStep(save)!;
+  const { choose } = useGame.getState();
+  const keys = [...new Set(run.chat.map(chatKey).filter(Boolean))];
+  const latest = [...run.chat].reverse().map(chatKey).find(Boolean) ?? keys[0] ?? 'brett';
+  const [tab, setTab] = useState<string | null>(null);
+  const [seen, setSeen] = useState<Record<string, number>>({});
+  // A new message pulls the view to its conversation.
+  useEffect(() => { setTab(null); }, [run.chat.length]);
+  const active = tab ?? latest;
+  const countFor = (k: string) => run.chat.filter((m) => chatKey(m) === k).length;
+  useEffect(() => { setSeen((s) => ({ ...s, [active]: countFor(active) })); });
+  const isChoice = step.kind === 'choice' || step.kind === 'deduction';
   return (
     <div className="phone-shell inmission">
       <StatusBar time={time} />
-      <ChatHeader chat={run.chat} />
-      <ChatLog key={run.sceneIdx} />
-      {step.kind === 'choice' || step.kind === 'deduction' ? (
+      <div className="chat-tabs" role="tablist">
+        {(keys.length ? keys : [latest]).map((k) => {
+          const c = characters[k];
+          const unread = k !== active && countFor(k) > (seen[k] ?? 0);
+          return (
+            <button key={k} role="tab" aria-selected={k === active} className={`chat-tab ${k === active ? 'on' : ''}`} onClick={() => setTab(k)}>
+              <Avatar who={k} size="sm" />
+              <span style={{ color: k === active ? c?.accent : undefined }}>{c?.short ?? k}</span>
+              {unread && <i className="dot" />}
+            </button>
+          );
+        })}
+      </div>
+      <ChatLog key={run.sceneIdx} filter={active} />
+      {isChoice && (active === latest ? (
         <div className="reply-bar"><ChoiceList key={run.lastStep} prompt={step.prompt} options={step.options} disabled={run.tried[step.id]} onPick={choose} /></div>
-      ) : null}
+      ) : (
+        <div className="reply-bar"><button className="choice" onClick={() => setTab(latest)}>Reply to {characters[latest]?.short ?? latest} →</button></div>
+      ))}
     </div>
   );
 }
 
-function ChatHeader({ chat }: { chat: { from: string }[] }) {
-  const last = [...chat].reverse().find((m) => characters[m.from]?.avatar || ['dispatch', 'unknown'].includes(m.from));
-  const who = last?.from ?? 'brett';
-  const c = characters[who];
-  return (
-    <div className="chat-head">
-      <Avatar who={who} />
-      <div><div className="name" style={{ color: c?.accent }}>{c?.short}</div><div className="sub">{who === 'unknown' ? 'Unknown number' : 'Messages'}</div></div>
-    </div>
-  );
-}
 
 /** The chat log. New messages arrive with typing dots, then the runner auto-advances. */
-function ChatLog() {
+function ChatLog({ filter }: { filter?: string }) {
   const save = useGame((s) => s.save);
   const run = save.run!;
   const step = R.currentStep(save)!;
@@ -188,7 +214,10 @@ function ChatLog() {
   }, [key]);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); });
 
-  const shown = typing ? run.chat.slice(0, -1) : run.chat;
+  const lastKey = run.chat.length ? chatKey(run.chat[run.chat.length - 1]) : '';
+  const all = typing ? run.chat.slice(0, -1) : run.chat;
+  const shown = filter ? all.filter((m) => { const k = chatKey(m); return !k || k === filter; }) : all;
+  const typingHere = typing && (!filter || lastKey === filter);
   const tap = () => { if (!passive) return; if (typing) setTyping(false); else next(); };
   return (
     <>
@@ -210,7 +239,7 @@ function ChatLog() {
           );
         })}
         {shown.length > 0 && shown[shown.length - 1].from === 'nia' && <div className="receipt">Read</div>}
-        {typing && <div className="bubble-row"><Avatar who={run.chat[run.chat.length - 1]?.from} size="sm" /><div className="bubble typing"><i /><i /><i /></div></div>}
+        {typingHere && <div className="bubble-row"><Avatar who={run.chat[run.chat.length - 1]?.from} size="sm" /><div className="bubble typing"><i /><i /><i /></div></div>}
         <div ref={endRef} />
       </div>
       {passive && last && !typing && <div className="continue-hint" onClick={next}>Tap to continue</div>}
@@ -256,12 +285,14 @@ function EvidenceView({ time }: { time: string }) {
   );
 }
 
-export function ClueSheet({ clue, onClose }: { clue: Clue; onClose: () => void }) {
+export function ClueSheet({ clue, onClose, kicker, actionLabel = 'Close' }: { clue: Clue; onClose: () => void; kicker?: string; actionLabel?: string }) {
   const [zoom, setZoom] = useState(false);
+  const exhibit = actionLabel !== 'Close';
   return (
-    <div className="sheet-backdrop" onClick={onClose}>
+    <div className={`sheet-backdrop ${exhibit ? 'exhibit' : ''}`} onClick={exhibit ? undefined : onClose}>
       <div className="sheet" onClick={(e) => e.stopPropagation()}>
         <div className="grab" />
+        {kicker && <div className="exhibit-kicker">{kicker}</div>}
         <h2>{clue.title}</h2>
         <p className="sub">{CLUE_ICON[clue.app].label}</p>
         {clue.kind === 'log' && <div className="log">{clue.lines!.map((l, i) => <div key={i} className={/OPENED|NONE|EMPTY|TONIGHT/.test(l) ? 'hl' : ''}>{l}</div>)}</div>}
@@ -285,7 +316,7 @@ export function ClueSheet({ clue, onClose }: { clue: Clue; onClose: () => void }
             {r.from === 'narration' ? r.text : <><Avatar who={r.from} size="sm" /><div className="bubble"><span className="from" style={{ color: characters[r.from]?.accent }}>{characters[r.from]?.short}</span>{r.text}</div></>}
           </div>
         ))}
-        <button className="btn btn-ghost btn-block" style={{ marginTop: 16 }} onClick={onClose}>Close</button>
+        <button className={`btn ${exhibit ? 'btn-primary' : 'btn-ghost'} btn-block`} style={{ marginTop: 16 }} onClick={onClose}>{actionLabel}</button>
       </div>
     </div>
   );
@@ -300,8 +331,9 @@ function MissionSummary() {
   const m = missionById.get(summary.missionId)!;
   const shard = summary.shardId ? shardById.get(summary.shardId) : undefined;
   const lead = m.lead;
-  const credits = m.rewards.credits + summary.earned.credits;
-  const soul = m.rewards.soul + summary.earned.soul;
+  const perkSum = (c: 'credits' | 'soul') => summary.perks.filter((p) => p.currency === c).reduce((a, p) => a + p.amount, 0);
+  const credits = m.rewards.credits + summary.earned.credits + perkSum('credits');
+  const soul = m.rewards.soul + summary.earned.soul + perkSum('soul');
   useEffect(() => { audio.play('theme'); }, []);
   const done = (to: 'hub' | 'wall' | 'endcard') => { set({ summary: null }); go(to); };
   return (
@@ -313,6 +345,14 @@ function MissionSummary() {
         <div className="r"><b className="cur-credit"><Coin /> {credits}</b><span>Credits</span></div>
         <div className="r"><b className="cur-soul"><Gem /> {soul}</b><span>Soul</span></div>
       </div>
+      {summary.perks.length > 0 && (
+        <div className="card perks">
+          <h4>Memory perks</h4>
+          {summary.perks.map((p, i) => (
+            <div key={i} className="perk-row"><span>{shardById.get(p.shardId)?.title}</span><b className={p.currency === 'soul' ? 'cur-soul' : 'cur-credit'}>{p.currency === 'soul' ? <Gem /> : <Coin />} +{p.amount}</b></div>
+          ))}
+        </div>
+      )}
       {shard && (
         <div className="card mini-shard">
           <ShardImage shard={shard} className="" />

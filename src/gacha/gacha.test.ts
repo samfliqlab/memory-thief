@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { config, shards } from '../content';
 import type { Config } from '../content/schema';
-import { addShard, guyMultiplier, mulberry32, pull, rollFreeShard, rollTier, shardMultiplier, superRareChance } from './gacha';
+import { addShard, missionPerks, mulberry32, pull, rollFreeShard, rollTier, superRareChance } from './gacha';
 
 const fresh = () => ({ sinceSuperRare: 0, sinceRare: 0 });
 
@@ -118,19 +118,45 @@ describe('duplicates and multipliers', () => {
     expect((owned as Record<string, { level: number }>)[s.id].level).toBe(config.maxShardLevel);
   });
 
-  it('rare and super rare shards carry multipliers that grow with level', () => {
-    expect(shardMultiplier('common', 3, config)).toBe(1);
-    expect(shardMultiplier('rare', 1, config)).toBe(1.2);
-    expect(shardMultiplier('rare', 3, config)).toBe(1.4);
-    expect(shardMultiplier('superRare', 1, config)).toBe(1.5);
-    const sr = shards.find((x) => x.guy === 'callum' && x.tier === 'superRare')!;
-    const owned = addShard({}, sr, config).owned;
-    expect(guyMultiplier(owned, 'callum', shards, config)).toBe(1.5);
-    expect(guyMultiplier(owned, 'brett', shards, config)).toBe(1);
+  it('perks pay only on the guy\'s own missions; strongest multiplier per currency; commons add flat credits', () => {
+    const by = (id: string) => shards.find((x) => x.id === id)!;
+    const own = (...ids: string[]) => ids.reduce((o, id) => addShard(o, by(id), config).owned, {} as Record<string, { level: number; at: number }>);
+    // sb09 +8% credits, sb10 +35% credits, sb01 +6 flat credits
+    expect(missionPerks(own('sb09', 'sb10', 'sb01'), 'brett', shards, { credits: 300, soul: 0 })).toEqual([
+      { shardId: 'sb10', currency: 'credits', amount: 105 },
+      { shardId: 'sb01', currency: 'credits', amount: 6 },
+    ]);
+    // a super rare's ×2 beats any rare %
+    expect(missionPerks(own('sb10', 'sb12'), 'brett', shards, { credits: 300, soul: 0 })).toEqual([{ shardId: 'sb12', currency: 'credits', amount: 300 }]);
+    // nothing for another guy's mission, and nothing on a currency the mission doesn't pay
+    expect(missionPerks(own('sb12'), 'naird', shards, { credits: 0, soul: 40 })).toEqual([]);
+    expect(missionPerks(own('sb11'), 'brett', shards, { credits: 300, soul: 0 })).toEqual([]);
+  });
+
+  it('perk content follows the rules', () => {
+    const rares = shards.filter((s) => s.tier === 'rare');
+    expect(rares.every((s) => s.perk!.pct! >= 5 && s.perk!.pct! <= 50)).toBe(true);
+    expect(rares.filter((s) => s.perk!.pct! > 10).length / rares.length).toBeLessThanOrEqual(0.23);
+    expect(shards.filter((s) => s.tier === 'superRare').every((s) => s.perk?.times === 2)).toBe(true);
+    const commons = shards.filter((s) => s.tier === 'common');
+    expect(commons.filter((s) => s.perk).length).toBe(commons.length / 2);
+    expect(commons.every((s) => !s.perk || (s.perk.flat! >= 1 && s.perk.flat! <= 10))).toBe(true);
   });
 });
 
 it('config rates sum to 1', () => {
   const c: Config = config;
   expect(c.rates.common + c.rates.rare + c.rates.superRare).toBeCloseTo(1);
+});
+
+it('speakeasy pulls (single pulls from the full pool) can land on any of the three guys', () => {
+  const rng = mulberry32(9);
+  const seen = new Set<string>();
+  let state = { pity: { sinceSuperRare: 0, sinceRare: 0 }, owned: {} as Record<string, { level: number; at: number }> };
+  for (let i = 0; i < 60; i++) {
+    const r = pull(state, 1, shards, config, rng, false);
+    r.results.forEach((x) => seen.add(x.shard.guy));
+    state = { pity: r.pity, owned: r.owned };
+  }
+  expect([...seen].sort()).toEqual(['brett', 'callum', 'naird']);
 });

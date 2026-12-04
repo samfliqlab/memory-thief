@@ -5,6 +5,17 @@
   "typeLabel": "Official case",
   "lead": "brett",
   "goal": "Find out how Blackhood got in.",
+  "setup": {
+    "where": "The Brooklyn Memory Bank · the morning after the raid",
+    "situation": [
+      "Last night Blackhood's crew raided Manhattan and stole the Collective Memory. In 46 hours the city starts to forget.",
+      "Overnight, more memory banks were broken into. Brooklyn's was one of them, but the keeper swears nothing was taken.",
+      "You and your partner Brett are Memory Guards. Dispatch has sent you to find out how the thieves got in."
+    ],
+    "who": [
+      "brett"
+    ]
+  },
   "lengthMinutes": 12,
   "rewards": {
     "credits": 300,

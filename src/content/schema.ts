@@ -28,6 +28,7 @@ export type Step =
   | { kind: 'photo'; from: CharacterId; shot: string; caption?: string }
   | { kind: 'radio'; audio: string; text: string }
   | { kind: 'evidence'; id: string; prompt: string; clues: Clue[] }
+  | { kind: 'exhibit'; prompt?: string; clue: Clue }
   | { kind: 'lockscreen'; time: string; countdown: string }
   | { kind: 'countdown'; value: string }
   | { kind: 'notif'; from: CharacterId; text: string; replyText?: string }
@@ -93,6 +94,7 @@ export const StepSchema: z.ZodType<Step> = z.lazy(() =>
     z.object({ kind: z.literal('photo'), from: CharacterId, shot: z.string(), caption: z.string().optional() }).strict(),
     z.object({ kind: z.literal('radio'), audio: z.string(), text: z.string() }).strict(),
     z.object({ kind: z.literal('evidence'), id: z.string(), prompt: z.string(), clues: z.array(ClueSchema).min(1) }).strict(),
+    z.object({ kind: z.literal('exhibit'), prompt: z.string().optional(), clue: ClueSchema }).strict(),
     z.object({ kind: z.literal('lockscreen'), time: z.string(), countdown: z.string() }).strict(),
     z.object({ kind: z.literal('countdown'), value: z.string() }).strict(),
     z.object({ kind: z.literal('notif'), from: CharacterId, text: z.string(), replyText: z.string().optional() }).strict(),
@@ -120,6 +122,8 @@ export const MissionSchema = z.object({
   typeLabel: z.string(),
   lead: Guy,
   goal: z.string(),
+  /** Briefing shown before the mission starts. */
+  setup: z.object({ where: z.string(), situation: z.array(z.string()).min(1), who: z.array(CharacterId) }),
   lengthMinutes: z.number(),
   rewards: z.object({ credits: z.number().int(), soul: z.number().int(), freeShardGuy: Guy }),
   caseProgress: z.string(),
@@ -144,6 +148,8 @@ export const ShardSchema = z.object({
   voiceText: z.string().optional(),
   scene: z.string().optional(),
   media: z.object({ image: z.string().optional(), audio: z.string().optional(), video: z.string().optional(), poster: z.string().optional() }),
+  /** Mission perk for this shard's guy: rare = +pct% of one currency, super rare = ×times, common = flat credits (or none). */
+  perk: z.object({ currency: z.enum(['credits', 'soul']), pct: z.number().optional(), times: z.number().optional(), flat: z.number().int().optional() }).strict().optional(),
 });
 export type Shard = z.infer<typeof ShardSchema>;
 export const ShardsSchema = z.array(ShardSchema).superRefine((list, ctx) => {
@@ -155,6 +161,20 @@ export const ShardsSchema = z.array(ShardSchema).superRefine((list, ctx) => {
   }
   const ids = new Set(list.map((s) => s.id));
   if (ids.size !== list.length) ctx.addIssue({ code: 'custom', message: 'duplicate shard ids' });
+  // Perk rules: rares 5-50% (at most 20% of rares above 10%), super rares ×2, half the commons 1-10 flat credits.
+  const bad = (id: string, why: string) => ctx.addIssue({ code: 'custom', message: `${id}: ${why}` });
+  const rares = list.filter((s) => s.tier === 'rare');
+  for (const s of list) {
+    const p = s.perk;
+    if (s.tier === 'rare' && !(p?.pct && p.pct >= 5 && p.pct <= 50 && !p.times && !p.flat)) bad(s.id, 'rare needs a perk of 5-50 pct');
+    if (s.tier === 'superRare' && !(p?.times === 2 && !p.pct && !p.flat)) bad(s.id, 'super rare needs a ×2 perk');
+    if (s.tier === 'common' && p && !(p.currency === 'credits' && p.flat && p.flat >= 1 && p.flat <= 10 && !p.pct && !p.times)) bad(s.id, 'common perk must be 1-10 flat credits');
+  }
+  if (rares.filter((s) => (s.perk?.pct ?? 0) > 10).length > Math.ceil(rares.length * 0.2)) ctx.addIssue({ code: 'custom', message: 'too many rares above 10%' });
+  for (const g of GUYS) {
+    const commons = list.filter((s) => s.guy === g && s.tier === 'common');
+    if (commons.filter((s) => s.perk).length * 2 !== commons.length) ctx.addIssue({ code: 'custom', message: `${g}: exactly half the commons should earn credits` });
+  }
 });
 
 export const ConfigSchema = z.object({
@@ -169,8 +189,6 @@ export const ConfigSchema = z.object({
   softPityStart: z.number(),
   hardPity: z.number(),
   softPityStep: z.number(),
-  multipliers: z.object({ common: z.number(), rare: z.number(), superRare: z.number() }),
-  duplicateLevelBonus: z.number(),
   maxShardLevel: z.number(),
   missionTimerHours: z.number(),
   timerSkipCredits: z.number(),

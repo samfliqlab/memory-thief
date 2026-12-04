@@ -9,7 +9,8 @@ import { Backdrop, Shot } from '../components/Shot';
 import { TopBar } from '../components/TopBar';
 import { Countdown } from '../components/Countdown';
 import { Notification } from '../components/Notification';
-import { IconShard, IconHouse, IconPhone, IconGlass, IconStore, IconLock, Coin } from '../components/Icons';
+import { Avatar } from '../components/Avatar';
+import { IconShard, IconHouse, IconPhone, IconGlass, IconStore, IconLock, Coin, Gem } from '../components/Icons';
 
 const shown = new Set<string>(); // timer_shown once per mission per session
 
@@ -22,7 +23,19 @@ export function HubScreen() {
   const unread = Object.values(save.phone.unread).reduce((a, b) => a + b, 0);
   const latestIdle = [...save.phone.idleDelivered].reverse()[0];
   const [banner, setBanner] = useState<string | null>(unread ? latestIdle ?? null : null);
-  useEffect(() => { if (!banner) return; const t = setTimeout(() => setBanner(null), 4500); return () => clearTimeout(t); }, [banner]);
+  useEffect(() => { if (!banner) return; const t = setTimeout(() => setBanner(null), 6500); return () => clearTimeout(t); }, [banner]);
+  const [brief, setBrief] = useState<string | null>(null);
+  const open = (id: string, st: string) => {
+    if (st === 'inProgress') { startMission(id); return; }
+    track('mission_brief_view', { mission_id: id });
+    setBrief(id);
+  };
+  const speakeasyIntro = save.unlocked.speakeasy && !save.intros.speakeasy;
+  const closeIntro = (visit: boolean) => {
+    const s = useGame.getState().save;
+    useGame.setState({ save: { ...s, intros: { ...s.intros, speakeasy: true } } });
+    if (visit) go('speakeasy');
+  };
   const lastMsg = banner ? Object.entries(save.phone.threads).map(([k, v]) => ({ k, m: v[v.length - 1] })).find((x) => (save.phone.unread[x.k] ?? 0) > 0) : null;
 
   return (
@@ -49,13 +62,19 @@ export function HubScreen() {
           return (
             <div key={m.id} className={`mission-card ${st === 'locked' || st === 'timer' ? 'locked' : ''}`} style={{ opacity: st === 'timer' ? 0.9 : undefined, cursor: clickable && st !== 'complete' ? 'pointer' : 'default' }}
               role="button" tabIndex={0} aria-disabled={st === 'locked' || st === 'complete'} aria-label={`${m.title}. ${st}`}
-              onClick={() => clickable && st !== 'complete' && startMission(m.id)}
-              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && clickable && st !== 'complete') startMission(m.id); }}>
-              <div className="shot" style={{ position: 'relative', width: '38%' }}><Shot code={m.cover} /></div>
+              onClick={() => clickable && st !== 'complete' && open(m.id, st)}
+              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && clickable && st !== 'complete') open(m.id, st); }}>
+              <div className="cover"><Shot code={m.cover} /></div>
               <div className="body">
-                <span className="kicker" style={{ color: characters[m.lead].accent }}>{characters[m.lead].name}</span>
+                <div className="card-top">
+                  <span className="kicker" style={{ color: characters[m.lead].accent }}>{characters[m.lead].name}</span>
+                  {st === 'complete' && <span className="status done">Complete</span>}
+                  {st === 'inProgress' && <span className="status live">Resume</span>}
+                  {st === 'available' && <span className="status live">New</span>}
+                  {(st === 'locked' || st === 'timer') && <span className="status"><IconLock width={12} height={12} /></span>}
+                </div>
                 <h3>{m.title}</h3>
-                <span className="fine">{m.goal}</span>
+                <p className="goal">{m.goal}</p>
                 {st === 'timer' ? (
                   <div className="timer-row" onClick={(e) => e.stopPropagation()}>
                     <span className="t">{formatDuration(unlockAt - now)}</span>
@@ -64,14 +83,14 @@ export function HubScreen() {
                 ) : (
                   <div className="meta">
                     <span>~{m.lengthMinutes} min</span>
-                    <span>Reward: {m.rewards.credits ? `${m.rewards.credits} credits` : ''}{m.rewards.credits && m.rewards.soul ? ' + ' : ''}{m.rewards.soul ? `${m.rewards.soul} soul` : ''} + 1 shard</span>
+                    <span className="reward">
+                      {m.rewards.credits > 0 && <span className="cur-credit"><Coin /> {m.rewards.credits}</span>}
+                      {m.rewards.soul > 0 && <span className="cur-soul"><Gem /> {m.rewards.soul}</span>}
+                      <span>+ 1 memory</span>
+                    </span>
                   </div>
                 )}
               </div>
-              {st === 'complete' && <span className="status done">Complete</span>}
-              {st === 'inProgress' && <span className="status live">Resume</span>}
-              {st === 'available' && <span className="status live">New</span>}
-              {st === 'locked' && <span className="status"><IconLock width={12} height={12} /></span>}
             </div>
           );
         })}
@@ -100,6 +119,20 @@ export function HubScreen() {
         </div>
         <ResetPrototype />
       </div>
+      {brief && <Briefing id={brief} onClose={() => setBrief(null)} onStart={() => { setBrief(null); startMission(brief); }} />}
+      {speakeasyIntro && (
+        <div className="modal" onClick={() => closeIntro(false)}>
+          <div className="modal-card speak-intro" onClick={(e) => e.stopPropagation()}>
+            <Shot code="SP.1" className="intro-art" />
+            <div className="kicker" style={{ color: 'var(--naird)' }}>The Underworld is open to you</div>
+            <h3>Remember more with Crude</h3>
+            <p>Crude is a witch's elixir. One glass and you feel what the Mated feel. In Naird's speakeasy it also shakes a memory loose: a shard of Brett, Naird or Callum.</p>
+            <p className="fine">Your first glass is on the house.</p>
+            <button className="btn btn-primary btn-block" onClick={() => closeIntro(true)}>Check out The Speakeasy</button>
+            <button className="btn btn-ghost btn-block" onClick={() => closeIntro(false)}>Later</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -113,5 +146,36 @@ function ResetPrototype() {
     <button className={`reset-proto ${armed ? 'armed' : ''}`} onClick={() => (armed ? reset() : setArmed(true))}>
       {armed ? 'Tap again to erase all progress' : 'Reset prototype'}
     </button>
+  );
+}
+
+/** Mission setup: who, where and why, before the first scene. */
+function Briefing({ id, onClose, onStart }: { id: string; onClose: () => void; onStart: () => void }) {
+  const m = missions.find((x) => x.id === id)!;
+  const lead = characters[m.lead];
+  return (
+    <div className="briefing" role="dialog" aria-label={`${m.title} briefing`}>
+      <div className="brief-art"><Shot code={m.cover} /><div className="brief-fade" /></div>
+      <div className="brief-body scroll">
+        <div className="kicker" style={{ color: lead.accent }}>{lead.name}</div>
+        <h2>{m.title}</h2>
+        <div className="where">{m.setup.where}</div>
+        <div className="situation">{m.setup.situation.map((p, i) => <p key={i}>{p}</p>)}</div>
+        <div className="brief-goal"><span>Your goal</span>{m.goal}</div>
+        <div className="brief-who">
+          {m.setup.who.map((w) => (
+            <div key={w} className="who-chip"><Avatar who={w} /><span style={{ color: characters[w]?.accent }}>{characters[w]?.short}</span></div>
+          ))}
+        </div>
+        <div className="brief-reward">
+          Reward: {m.rewards.credits > 0 && <span className="cur-credit"><Coin /> {m.rewards.credits}</span>}
+          {m.rewards.soul > 0 && <span className="cur-soul"><Gem /> {m.rewards.soul}</span>} + a memory of {lead.short} · ~{m.lengthMinutes} min
+        </div>
+      </div>
+      <div className="brief-actions">
+        <button className="btn btn-primary btn-block" onClick={onStart}>Begin</button>
+        <button className="btn btn-ghost btn-block" onClick={onClose}>Not yet</button>
+      </div>
+    </div>
   );
 }

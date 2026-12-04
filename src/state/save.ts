@@ -1,7 +1,7 @@
 import type { Guy } from '../content/schema';
 import { config } from '../content';
 
-export interface ChatMsg { from: string; text: string; kind?: 'msg' | 'voice' | 'photo' | 'system' | 'inner' | 'radio'; media?: string; ts?: string }
+export interface ChatMsg { from: string; to?: string; text: string; kind?: 'msg' | 'voice' | 'photo' | 'system' | 'inner' | 'radio'; media?: string; ts?: string }
 export interface Pity { sinceSuperRare: number; sinceRare: number }
 export interface OwnedShard { level: number; at: number }
 
@@ -41,6 +41,8 @@ export interface Save {
   small: { done: Record<string, number>; open: Record<string, boolean>; nextAt: Record<string, number> };
   /** Nia's own free-text case notes. Private: never sent to analytics. */
   myNotes: { id: string; text: string; at: number }[];
+  /** One-time explainers already shown (e.g. speakeasy, mission setups). */
+  intros: Record<string, boolean>;
   countdown: string;
   actComplete: boolean;
   reminder: { phone: string; at: number } | null;
@@ -69,6 +71,7 @@ export function newSave(now = Date.now(), id: string = crypto.randomUUID()): Sav
     phone: { threads: {}, unread: {}, notes: [], idleDelivered: [], seenClues: [] },
     small: { done: {}, open: {}, nextAt: {} },
     myNotes: [],
+    intros: {},
     countdown: '46:00:00',
     actComplete: false,
     reminder: null,

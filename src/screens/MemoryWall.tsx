@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { shards, config, characters } from '../content';
 import { GUYS, type Guy } from '../content/schema';
 import { useGame } from '../state/store';
-import { guyMultiplier, pityParams, superRareChance } from '../gacha/gacha';
+import { pityParams, superRareChance } from '../gacha/gacha';
 import { TopBar } from '../components/TopBar';
-import { ShardImage, ShardViewer, TIER_LABEL } from '../components/Shards';
+import { PerkBadge, ShardImage, ShardViewer, TIER_LABEL } from '../components/Shards';
 import { Gem } from '../components/Icons';
 
 export function MemoryWall() {
@@ -24,7 +24,6 @@ export function MemoryWall() {
       </div>
       <div className="wall-head">
         <span className="count">{tab === 'all' ? GUYS.map((g) => `${characters[g].short} ${count(g)}/12`).join(' · ') : `${count(tab)} / 12 memories`}</span>
-        {tab !== 'all' && <span className="count" style={{ color: 'var(--gold)' }}>Interest ×{guyMultiplier(save.owned, tab, shards, config)}</span>}
       </div>
       <div className="wall-grid scroll" style={{ flex: 1, alignContent: 'start' }}>
         {list.map((s) => {
@@ -35,6 +34,7 @@ export function MemoryWall() {
               {!o && <span className="silhouette">?</span>}
               <span className={`tag tier-${s.tier}`}>{TIER_LABEL[s.tier]}</span>
               {o && o.level > 1 && <span className="lv">Lv{o.level}</span>}
+              {o && <PerkBadge shard={s} small />}
             </button>
           );
         })}
@@ -65,9 +65,9 @@ function RatesSheet({ onClose }: { onClose: () => void }) {
         <table className="rates-table">
           <thead><tr><th>Tier</th><th>What it is</th><th>Chance</th></tr></thead>
           <tbody>
-            <tr><td className="tier-superRare"><b>Super Rare</b></td><td>Cinematic video memory, ×{config.multipliers.superRare} interest</td><td>{pct(config.rates.superRare)}</td></tr>
-            <tr><td className="tier-rare"><b>Rare</b></td><td>Photo or voice memory, ×{config.multipliers.rare} interest</td><td>{pct(config.rates.rare)}</td></tr>
-            <tr><td><b>Common</b></td><td>Scene and memory text</td><td>{pct(config.rates.common)}</td></tr>
+            <tr><td className="tier-superRare"><b>Super Rare</b></td><td>Cinematic video memory. ×2 soul or credits on his missions</td><td>{pct(config.rates.superRare)}</td></tr>
+            <tr><td className="tier-rare"><b>Rare</b></td><td>Photo or voice memory. +5% to +50% soul or credits on his missions</td><td>{pct(config.rates.rare)}</td></tr>
+            <tr><td><b>Common</b></td><td>Scene and memory text. Half pay 1 to 10 credits on his missions</td><td>{pct(config.rates.common)}</td></tr>
           </tbody>
         </table>
         <ul className="fine">
@@ -75,7 +75,8 @@ function RatesSheet({ onClose }: { onClose: () => void }) {
           <li>Rare guarantee: if {config.rareGuaranteeEvery - 1} pulls in a row give no Rare or better, the next pull is at least Rare. Every 10-pull includes at least one Rare.</li>
           <li>Super Rare pity: from pull {softPityStart + 1} after your last Super Rare, the Super Rare chance rises by {Math.round(config.softPityStep * 100)} points each pull (pull {softPityStart + 1}: {pct(superRareChance(softPityStart + 1, config, testMode))}). Pull {hardPity} is guaranteed.</li>
           <li>Your pity counter carries over between sessions and is shared across all pulls.</li>
-          <li>Duplicates deepen the memory: the shard levels up (max Lv {config.maxShardLevel}) and Rare and Super Rare shards gain +{config.duplicateLevelBonus} to their interest multiplier.</li>
+          <li>Perks only pay on missions led by that shard's soulmate. Per currency, his strongest multiplier counts; earning Commons stack.</li>
+          <li>Duplicates deepen the memory: the shard levels up (max Lv {config.maxShardLevel}).</li>
           <li>Free mission memories always show that mission's soulmate and don't affect pity.</li>
         </ul>
         <button className="btn btn-ghost btn-block" onClick={onClose}>Close</button>

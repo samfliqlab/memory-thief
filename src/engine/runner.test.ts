@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { missions, inviteScripts } from '../content';
+import { missions, inviteScripts, shards } from '../content';
 import { newSave, type Save } from '../state/save';
-import { mulberry32 } from '../gacha/gacha';
+import { missionPerks, mulberry32 } from '../gacha/gacha';
 import * as R from './runner';
 
 /** Play a script to the end, choosing with `pick`. Returns the final save and every step seen. */
@@ -85,13 +85,16 @@ describe('save and resume', () => {
   });
 });
 
+/** Credits the M1 free shard pays on its own mission (it is kept before the mission ends). */
+const perkCredits = (s: Save) => missionPerks(s.owned, 'brett', shards, { credits: 300, soul: 0 }).reduce((a, p) => a + p.amount, 0);
+
 describe('choices, flags and rewards', () => {
   it('m1: naming Naird earns the bonus; confessing sets told_brett', () => {
     // first options: c1 a +2, c2 a +3, c3 a +3 (+100 credits), c4 a +2 = 10
     const r = play(newSave(0, 'p'), 'm1', first);
     expect(r.save.interest.brett).toBe(10);
     expect(r.save.flags.told_brett).toBe(true);
-    expect(r.save.wallet.credits).toBe(500 + 300 + 100);
+    expect(r.save.wallet.credits).toBe(500 + 300 + 100 + perkCredits(r.save));
   });
 
   it('phone replies Nia picks land in that contact\'s thread', () => {
@@ -108,7 +111,7 @@ describe('choices, flags and rewards', () => {
     expect(r.save.interest.brett).toBe(3);
     expect(r.save.flags.hid_naird).toBe(true);
     expect(r.save.flags.told_brett).toBeUndefined();
-    expect(r.save.wallet.credits).toBe(500 + 300);
+    expect(r.save.wallet.credits).toBe(500 + 300 + perkCredits(r.save));
   });
 
   it('m2: correct read gives +20 bonus soul, speakeasy unlocks, Ask the Mayor note lands', () => {

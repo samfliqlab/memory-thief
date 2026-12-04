@@ -14,7 +14,8 @@
     "m2.s1": "Brett can't follow you into a witch bar. Elves and witches have been feuding since the war.",
     "m2.s2": "The Underworld is Naird's speakeasy. Crude is served here like whisky. Elves are not welcome.",
     "m2.s3": "Naird runs the Crude trade in the Bronx. He flirts as easily as he lies. Watch what he doesn't say.",
-    "m2.s4": "Lay your evidence in front of him. The right read earns you soul.",
+    "m2.s4": "Show him each piece of evidence and watch how he reacts. Then make your read. The right read earns you soul.",
+    "m3.s3b": "Brett is with you. Decide how you want to approach Callum.",
     "m2.s5": "Crude can shake memories loose. Drinking it here is a risk. So is refusing him.",
     "m2.s7": "Naird has given you a lead. It points at your father.",
     "m3.s1": "Your father is the Mayor. He runs the city, and he never forgave you for being Mateless.",
@@ -31,6 +32,7 @@
     "choice": "Your answer matters. Some answers bring him closer. Nobody tells you which.",
     "deduction": "Use what you found. A wrong guess costs nothing but time.",
     "evidence": "Open every clue. Each one goes into your case notes.",
+    "exhibit": "Show him the evidence, then tap to see how he reacts.",
     "imagePick": "Pick the one that feels like home.",
     "notif": "A message just came in. Tap to read it.",
     "end": "The case is closed for now. Tap to see what you earned."

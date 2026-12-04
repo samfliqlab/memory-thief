@@ -18,6 +18,7 @@ export interface EventFields {
   purchase_dummy: { product_id: string; credits: number };
   smalltalk_reply: { guy: string; exchange_id: string; option: number };
   my_note_add: { length: number };
+  mission_brief_view: { mission_id: string };
   hint_open: { screen: string; hint: string; idle: boolean };
   prototype_reset: Record<string, never>;
   timer_shown: { mission_id: string };
@@ -36,7 +37,7 @@ export type EventName = keyof EventFields;
 
 export const EVENT_NAMES: EventName[] = [
   'landing_view', 'cinematic_progress', 'mission_start', 'mission_complete', 'step_view', 'choice_made', 'phone_open',
-  'evidence_open', 'shard_free_shown', 'shard_reroll', 'pull', 'shard_view', 'buy_tap', 'purchase_dummy', 'smalltalk_reply', 'my_note_add', 'hint_open', 'prototype_reset', 'store_open', 'timer_shown',
+  'evidence_open', 'shard_free_shown', 'shard_reroll', 'pull', 'shard_view', 'buy_tap', 'purchase_dummy', 'smalltalk_reply', 'my_note_add', 'mission_brief_view', 'hint_open', 'prototype_reset', 'store_open', 'timer_shown',
   'timer_skip_tap', 'safehouse_style', 'safehouse_invite', 'safehouse_outfit', 'crude_order', 'credits_to_soul',
   'reminder_signup', 'session_start', 'session_end', 'quit',
 ];

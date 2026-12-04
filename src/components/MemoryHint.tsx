@@ -22,7 +22,7 @@ function useHint(): { key: string; text: string } | null {
     if (step?.kind === 'surge') return null;
     // A scene hint wins, except where the step needs a specific instruction.
     const stepHint = step ? hints.steps[step.kind] : undefined;
-    const specific = step && ['lockscreen', 'evidence', 'imagePick', 'end'].includes(step.kind);
+    const specific = step && ['lockscreen', 'evidence', 'exhibit', 'imagePick', 'end'].includes(step.kind);
     if (scene && hints.scenes[scene.id] && !specific) return { key: `scene.${scene.id}`, text: hints.scenes[scene.id] };
     if (stepHint) return { key: `step.${step!.kind}`, text: stepHint };
     const m = hints.missions[save.run.scriptId];

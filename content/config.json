@@ -10,8 +10,6 @@
   "softPityStart": 60,
   "hardPity": 70,
   "softPityStep": 0.06,
-  "multipliers": { "common": 1, "rare": 1.2, "superRare": 1.5 },
-  "duplicateLevelBonus": 0.1,
   "maxShardLevel": 5,
   "missionTimerHours": 12,
   "timerSkipCredits": 300,

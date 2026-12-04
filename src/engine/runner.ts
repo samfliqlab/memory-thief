@@ -4,7 +4,7 @@ import { config, shards, scriptById, missionById } from '../content';
 import type { Guy, Scene, Script, LeafStepKind } from './types';
 import type { ChatMsg, RunState, Save } from '../state/save';
 import { program, type Instr, type LeafStep } from './compile';
-import { guyMultiplier, rollFreeShard, addShard, type Rng } from '../gacha/gacha';
+import { missionPerks, rollFreeShard, addShard, type Rng } from '../gacha/gacha';
 import { earn, spend, startNextTimer } from '../economy/economy';
 
 export type Fx =
@@ -18,13 +18,14 @@ export type Fx =
   | { type: 'freeShard'; guy: Guy; shardId: string; tier: string }
   | { type: 'reroll'; oldId: string; newId: string; soulAfter: number }
   | { type: 'missionComplete'; id: string }
+  | { type: 'perk'; shardId: string; currency: 'credits' | 'soul'; amount: number }
   | { type: 'scriptEnd'; id: string }
   | { type: 'imagePick'; target: string; optionId: string };
 
 export interface Result { save: Save; fx: Fx[] }
 
 /** Steps that wait for the player. Everything else runs instantly. */
-const INTERACTIVE = new Set<LeafStepKind>(['line', 'msg', 'voice', 'photo', 'radio', 'lockscreen', 'notif', 'choice', 'deduction', 'imagePick', 'evidence', 'surge', 'end']);
+const INTERACTIVE = new Set<LeafStepKind>(['line', 'msg', 'voice', 'photo', 'radio', 'lockscreen', 'notif', 'choice', 'deduction', 'imagePick', 'evidence', 'exhibit', 'surge', 'end']);
 
 export function getScript(id: string): Script {
   const s = scriptById(id);
@@ -49,6 +50,11 @@ export function currentStep(save: Save): LeafStep | null {
 }
 
 function pushChat(save: Save, msg: ChatMsg, thread?: string): Save {
+  // Nia's own lines and narration belong to whichever conversation is open.
+  if (!msg.to && (msg.from === 'nia' || msg.kind === 'system' || msg.kind === 'inner')) {
+    const to = thread ?? threadPartner(save);
+    if (to) msg = { ...msg, to };
+  }
   const run = save.run ? { ...save.run, chat: [...save.run.chat, msg] } : null;
   let phone = save.phone;
   if (thread) phone = { ...phone, threads: { ...phone.threads, [thread]: [...(phone.threads[thread] ?? []), msg] } };
@@ -70,13 +76,13 @@ function addNote(save: Save, id: string, text: string): Save {
   return { ...save, phone: { ...save.phone, notes: [...save.phone.notes, { id, text }] } };
 }
 
-/** Apply interest with the guy's shard multiplier. */
+/** Apply interest. (Shard perks pay currency on missions now, they no longer scale interest.) */
 function applyInterest(save: Save, interest: Partial<Record<Guy, number>> | undefined, fx: Fx[]): Save {
   if (!interest) return save;
   let s = save;
   for (const [g, base] of Object.entries(interest) as [Guy, number][]) {
-    const multiplier = guyMultiplier(s.owned, g, shards, config);
-    const amount = Math.round(base * multiplier);
+    const multiplier = 1;
+    const amount = base;
     s = { ...s, interest: { ...s.interest, [g]: s.interest[g] + amount } };
     if (s.run) s = { ...s, run: { ...s.run, earned: { ...s.run.earned, interest: { ...s.run.earned.interest, [g]: (s.run.earned.interest[g] ?? 0) + amount } } } };
     fx.push({ type: 'interest', guy: g, amount, multiplier });
@@ -281,6 +287,11 @@ export function finishScript(save: Save, now = Date.now()): Result {
   const mission = missionById.get(id);
   if (mission) {
     s = earn(s, { credits: mission.rewards.credits, soul: mission.rewards.soul });
+    // Shard perks: only the mission lead's shards pay out on his mission.
+    for (const p of missionPerks(s.owned, mission.lead, shards, { credits: mission.rewards.credits, soul: mission.rewards.soul })) {
+      s = earn(s, { [p.currency]: p.amount });
+      fx.push({ type: 'perk', ...p });
+    }
     s = { ...s, missions: { ...s.missions, [id]: { ...s.missions[id], completedAt: now } }, countdown: mission.countdownAfter };
     s = startNextTimer(s, id, config, now);
     const step = currentStep(save);

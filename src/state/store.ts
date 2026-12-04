@@ -21,7 +21,7 @@ interface UI {
   reveal: { results: PullResult[]; source: 'wall' | 'speakeasy' } | null;
   viewing: string | null;         // shard id in the full viewer
   toasts: Toast[];
-  summary: { missionId: string; earned: Save['run'] extends infer T ? T extends { earned: infer E } ? E : never : never; shardId?: string } | null;
+  summary: { missionId: string; earned: Save['run'] extends infer T ? T extends { earned: infer E } ? E : never : never; shardId?: string; perks: { shardId: string; currency: 'credits' | 'soul'; amount: number }[] } | null;
   fakeDoor: { granted: boolean } | null;
   purchased: { productId: string; credits: number } | null;
 }
@@ -117,6 +117,7 @@ export const useGame = create<State>((set, get) => ({
         case 'freeShard': track('shard_free_shown', { guy: f.guy, tier: f.tier, shard_id: f.shardId }); break;
         case 'reroll': track('shard_reroll', { old_shard_id: f.oldId, new_shard_id: f.newId, soul_after: f.soulAfter }); break;
         case 'missionComplete': track('mission_complete', { mission_id: f.id }); break;
+        case 'perk': { const sh = shards.find((x) => x.id === f.shardId); t(`${sh?.title ?? 'Memory'}  +${f.amount} ${f.currency}`, ACCENT[sh?.guy ?? '']); break; }
         case 'interest': t(`${NAME[f.guy]} +${f.amount}${f.multiplier > 1 ? `  (×${f.multiplier})` : ''}`, ACCENT[f.guy]); break;
         case 'bonus': t([f.credits ? `+${f.credits} credits` : '', f.soul ? `+${f.soul} soul` : ''].filter(Boolean).join('  ')); break;
         case 'unlock': t(f.feature === 'safehouse' ? 'Safe house unlocked' : 'The Underworld speakeasy is open to you'); break;
@@ -160,8 +161,10 @@ export const useGame = create<State>((set, get) => ({
     if (!run) return;
     const isMission = missionById.has(run.scriptId);
     const shardId = run.freeShard;
-    get().apply(R.finishScript(s));
-    if (isMission) set({ summary: { missionId: run.scriptId, earned: run.earned, shardId } });
+    const r = R.finishScript(s);
+    get().apply(r);
+    const perks = r.fx.flatMap((f) => (f.type === 'perk' ? [{ shardId: f.shardId, currency: f.currency, amount: f.amount }] : []));
+    if (isMission) set({ summary: { missionId: run.scriptId, earned: run.earned, shardId, perks } });
     else set({ screen: 'safehouse' });
   },
 

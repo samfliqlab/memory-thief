@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { config, shardById, characters } from '../content';
 import type { Shard } from '../content/schema';
-import { shardMultiplier } from '../gacha/gacha';
+import { perkLabel } from '../gacha/gacha';
 import { useGame } from '../state/store';
 import { track } from '../analytics/analytics';
 import { audio } from '../audio/audio';
 import { Shot } from './Shot';
 import { AudioPlayer } from './AudioPlayer';
 import { videoUrl, posterUrl } from './media';
-import { IconClose, Gem } from './Icons';
+import { IconClose, Gem, Coin } from './Icons';
 
 export const TIER_LABEL = { common: 'Common', rare: 'Rare', superRare: 'Super Rare' } as const;
 const NAME = { brett: 'Brett', naird: 'Naird', callum: 'Callum' } as const;
@@ -18,9 +18,26 @@ export function ShardImage({ shard, className = '' }: { shard: Shard; className?
   return <img className={`shot ${className}`} src={posterUrl(shard.media.poster!)} alt="" />;
 }
 
+/** Glittering corner badge for rare and super rare perks: silver mist spiral = soul, green pentagon = credits. */
+export function PerkBadge({ shard, small = false }: { shard: Shard; small?: boolean }) {
+  const p = shard.perk;
+  if (!p || shard.tier === 'common') return null;
+  return (
+    <span className={`perk-badge ${p.currency} ${small ? 'sm' : ''}`} title={`${perkLabel(p)} on ${NAME[shard.guy]}'s missions`}>
+      {p.currency === 'soul' ? <Gem /> : <Coin />}{p.times ? `×${p.times}` : `+${p.pct}%`}
+    </span>
+  );
+}
+
+/** One line under a revealed shard saying what it pays, if anything. */
+export function PerkNote({ shard }: { shard: Shard }) {
+  const label = perkLabel(shard.perk);
+  if (!label || !shard.perk) return null;
+  return <div className="perk-note">{shard.perk.currency === 'soul' ? <Gem /> : <Coin />} {label} on {NAME[shard.guy]}'s missions</div>;
+}
+
 /** Card that flips from its back to the shard, with a tier glow. */
 export function ShardCard({ shard, flipped, level, isNew, onFlip }: { shard: Shard; flipped: boolean; level: number; isNew?: boolean; onFlip?: () => void }) {
-  const mult = shardMultiplier(shard.tier, level, config);
   useEffect(() => {
     if (!flipped) return;
     audio.flip();
@@ -35,7 +52,7 @@ export function ShardCard({ shard, flipped, level, isNew, onFlip }: { shard: Sha
         <div className="card-face card-front">
           <ShardImage shard={shard} />
           {isNew && <span className="new">NEW</span>}
-          {mult > 1 && <span className="mult">×{mult} {NAME[shard.guy]}</span>}
+          <PerkBadge shard={shard} />
           <div className="meta">
             <div className={`tier tier-${shard.tier}`}>{TIER_LABEL[shard.tier]}{level > 1 ? ` · Lv ${level}` : ''}</div>
             <h4>{shard.title}</h4>
@@ -80,9 +97,9 @@ export function ShardViewer({ id, onClose }: { id: string; onClose: () => void }
       <div className="viewer-meta">
         <div className={`tier tier-${shard.tier}`} style={{ fontSize: 11, fontWeight: 800, letterSpacing: '.2em', textTransform: 'uppercase' }}>
           {TIER_LABEL[shard.tier]}{owned && owned.level > 1 ? ` · Lv ${owned.level}` : ''}
-          {owned && shardMultiplier(shard.tier, owned.level, config) > 1 ? ` · ×${shardMultiplier(shard.tier, owned.level, config)} ${NAME[shard.guy]} interest` : ''}
         </div>
         <h3>{shard.title}</h3>
+        <PerkNote shard={shard} />
         {shard.media.audio && <AudioPlayer src={shard.media.audio} autoPlay />}
         {shard.kind === 'photo' && <div className="fine">Tap the photo to zoom.</div>}
         <div className="memory-text" style={{ textAlign: 'left', maxWidth: 'none' }}>{shard.line}</div>
@@ -133,6 +150,7 @@ export function PullReveal() {
         <>
           {!cur.isNew && <div className="dup-note">You remembered this before. The memory deepens to Lv {cur.level}.</div>}
           <div className="memory-text">{cur.shard.line.split('\n')[0]}</div>
+          <PerkNote shard={cur.shard} />
         </>
       ) : <div className="tap-begin">Tap to reveal</div>}
       {res.length > 1 && <button className="skip" onClick={(e) => { e.stopPropagation(); setSummary(true); }}>Skip all</button>}
@@ -187,6 +205,7 @@ export function SurgeFlow({ guy, shot, flash }: { guy: string; shot: string; fla
       {phase === 'flipped' && (
         <>
           <div className="memory-text">{shard.line}</div>
+          <PerkNote shard={shard} />
           <div className="reveal-actions">
             <button className="btn btn-primary" onClick={() => { audio.tap(); keepFree(); }}>Keep this memory</button>
             <button className="btn btn-ghost" onClick={() => { if (rerollFree()) setPhase('card'); }}>
