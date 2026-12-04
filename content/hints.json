@@ -3,10 +3,10 @@
   "missions": {
     "m1": "Brett's case. The Collective Memory was stolen on your watch, and now Brooklyn's bank has been hit. What you choose shapes how close Brett feels to you.",
     "m2": "Naird's thread. You go into the Underworld alone. He knows more than he says. Read him carefully.",
-    "m3": "Callum's thread. Your father takes you off the case, so you go around him. Find the man who knows Blackhood best."
+    "m3": "Callum's thread. Your Dad takes you off the case, so you go around him. Find the man who knows Blackhood best."
   },
   "scenes": {
-    "m1.s0": "Your father, the Mayor. The Collective Memory was stolen on your watch, and now Brooklyn's memory bank has been hit too.",
+    "m1.s0": "Your Dad, the Mayor. The Collective Memory was stolen on your watch, and now Brooklyn's memory bank has been hit too.",
     "m1.s1": "The morning after the raid. Dispatch has sent you to Brooklyn. Brett is waiting outside with coffee.",
     "m1.s2": "Twelve hours ago you remembered being with Brett. He doesn't remember any of it. Be careful what you give away.",
     "m1.s3": "Crude is a witch's elixir. One glass and, for an hour, you feel what the Mated feel. It's legal, but nobody admits to drinking it. You do. Brett doesn't know.",
@@ -18,8 +18,8 @@
     "m2.s4": "Show him the evidence in any order you like and watch how he reacts to each. Then make your read. The right read earns you soul.",
     "m3.s3b": "Brett is with you. Decide how you want to approach Callum.",
     "m2.s5": "Crude can shake memories loose. Drinking it here is a risk. So is refusing him.",
-    "m2.s7": "Naird has given you a lead. It points at your father.",
-    "m3.s1": "Your father is the Mayor. He runs the city, and he never forgave you for being Mateless.",
+    "m2.s7": "Naird has given you a lead. It points at your Dad.",
+    "m3.s1": "Your Dad is the Mayor. He runs the city, and he never forgave you for being Mateless.",
     "m3.s2": "This apartment is your safe house. Later, from the hub, you can design it room by room and invite the guys over.",
     "m3.s3": "The Guard won't chase your leads, so chase them yourself. Callum Ortega is the city's expert on Blackhood.",
     "m3.s4": "Callum doesn't know you. You know he's your soulmate. Don't say that out loud.",

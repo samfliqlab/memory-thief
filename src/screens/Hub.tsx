@@ -165,7 +165,7 @@ function Briefing({ id, onClose, onStart }: { id: string; onClose: () => void; o
         <div className="brief-goal"><span>Your goal</span>{m.goal}</div>
         <div className="brief-who">
           {m.setup.who.map((w) => (
-            <div key={w} className="who-chip"><Avatar who={w} /><span style={{ color: characters[w]?.accent }}>{characters[w]?.short}</span></div>
+            <div key={w} className="who-chip"><Avatar who={w} /><span style={{ color: characters[w]?.accent }}>{characters[w]?.pov ?? characters[w]?.short}</span></div>
           ))}
         </div>
         <div className="brief-reward">

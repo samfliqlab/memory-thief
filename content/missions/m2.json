@@ -23,7 +23,7 @@
     "soul": 40,
     "freeShardGuy": "naird"
   },
-  "caseProgress": "Naird didn't steal the residue, but he knows who bought it. New lead: ask the Mayor what the Guard really protects.",
+  "caseProgress": "Naird didn't steal the residue, but he knows who bought it. New lead: ask Dad what the Guard really protects.",
   "teaser": "Go Rogue.",
   "countdownAfter": "22:00:00",
   "cover": "M2.03",
@@ -437,7 +437,7 @@
           "options": [
             {
               "id": "a",
-              "text": "What do you know about my father?",
+              "text": "What do you know about my dad?",
               "then": [
                 {
                   "kind": "line",
@@ -481,7 +481,7 @@
         {
           "kind": "note",
           "id": "ask_mayor",
-          "text": "New lead: Ask the Mayor."
+          "text": "New lead: Ask Dad."
         },
         {
           "kind": "unlock",

@@ -117,11 +117,11 @@ describe('choices, flags and rewards', () => {
     expect(r.save.wallet.credits).toBe(500 + 300 + perkCredits(r.save));
   });
 
-  it('m2: correct read gives +20 bonus soul, speakeasy unlocks, Ask the Mayor note lands', () => {
+  it('m2: correct read gives +20 bonus soul, speakeasy unlocks, Ask Dad note lands', () => {
     const r = play(newSave(0, 'p'), 'm2', first);
     expect(r.save.wallet.soul).toBe(60 + 40 + 20);
     expect(r.save.unlocked.speakeasy).toBe(true);
-    expect(r.save.phone.notes.some((n) => n.text.includes('Ask the Mayor'))).toBe(true);
+    expect(r.save.phone.notes.some((n) => n.text.includes('Ask Dad'))).toBe(true);
   });
 
   it('m3: unlocks the safe house (still clay) and ends Act One', () => {

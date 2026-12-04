@@ -19,7 +19,7 @@ export function DialogueBox({ who, text, onNext }: { who: string; text: string; 
       <div className="tap-layer" onClick={tap} />
       <div className="dialogue-wrap" onClick={tap}>
         <div className={`dialogue ${kind}`} role="status" aria-live="polite">
-          {kind === 'speech' && c?.name && <div className="nameplate" style={{ color: c.accent }}>{c.short}</div>}
+          {kind === 'speech' && c?.name && <div className="nameplate" style={{ color: c.accent }}>{c.pov ?? c.short}</div>}
           <p>{tw.shown}<span style={{ opacity: 0 }}>{text.slice(tw.shown.length)}</span></p>
           {tw.done && <div className="advance" />}
         </div>

@@ -4,11 +4,11 @@
   "type": "official",
   "typeLabel": "Official, then secret",
   "lead": "callum",
-  "goal": "Ask the Mayor, then find the Blackhood expert.",
+  "goal": "Ask your Dad, then find the Blackhood expert.",
   "setup": {
     "where": "City Hall, then Columbia University · the next day",
     "situation": [
-      "Naird told you to ask your father what the Memory Guard really protects. Your father is Mayor Allan Ewing.",
+      "Naird told you to ask your Dad what the Memory Guard really protects. Your Dad is Mayor Allan Ewing.",
       "He gave you 48 hours to bring the Memory back. He won't like being questioned.",
       "If the Guard won't help, you'll find someone who will: Callum Ortega, the city's leading expert on Blackhood."
     ],
@@ -62,7 +62,7 @@
             },
             {
               "id": "b",
-              "text": "Father, what does the Guard actually protect?",
+              "text": "Dad, what does the Guard actually protect?",
               "flags": [
                 "asked_father"
               ],
@@ -130,7 +130,7 @@
                 {
                   "kind": "line",
                   "who": "nia_inner",
-                  "text": "I didn't say Father. Brett noticed."
+                  "text": "I didn't say Dad. Brett noticed."
                 }
               ]
             }

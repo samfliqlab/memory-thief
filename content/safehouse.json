@@ -5,7 +5,7 @@
       "id": "sh.brett", "title": "Brett comes over", "placeholder": true,
       "scenes": [{ "id": "sh.brett.s1", "mode": "story", "music": "tender", "steps": [
         { "kind": "line", "who": "brett", "text": "I brought coffee. Hot, this time. I'm learning." },
-        { "kind": "line", "who": "brett", "text": "Nice place. Your dad has good taste for a man with no heart." },
+        { "kind": "line", "who": "brett", "text": "Nice place. The Mayor has good taste for a man with no heart." },
         { "kind": "if", "flag": "told_brett", "then": [
           { "kind": "line", "who": "brett", "text": "About Naird. You told me the truth on those steps. That mattered." }
         ], "else": [

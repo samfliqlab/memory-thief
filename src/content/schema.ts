@@ -207,7 +207,7 @@ export const ConfigSchema = z.object({
 export type Config = z.infer<typeof ConfigSchema>;
 
 export const CharactersSchema = z.record(z.string(), z.object({
-  name: z.string(), short: z.string(), /** Name in Nia's phone, if different (Allan is "Dad"). */ contact: z.string().optional(), accent: z.string(), avatar: z.string().optional(), species: z.string().optional(),
+  name: z.string(), short: z.string(), /** Name in Nia's phone, if different (Allan is "Dad"). */ contact: z.string().optional(), /** Nameplate in story scenes, if different (Allan is "Your Dad"). */ pov: z.string().optional(), accent: z.string(), avatar: z.string().optional(), species: z.string().optional(),
 }));
 
 export const SafehouseSchema = z.object({
