@@ -2,7 +2,7 @@
 
 Exported from the game content. Edit any text in place and send the file back: the IDs in [brackets] tell me where each line lives. Italic notes in _(brackets)_ are game effects, not text.
 
-Speakers: **Nia** = what she says, **Nia (thinking)** = her inner voice, **Narration** = scene text. 💬 texts, 🔔 notifications, 📝 case notes, 🔎 clues.
+Speakers: **Nia** = what she says, **Nia (thinking)** = her inner voice, **Narration** = scene text.
 
 ## Prologue
 
@@ -43,10 +43,10 @@ _Memory hint: Your Dad, the Mayor. The Collective Memory was stolen on your watc
 _Memory hint: The morning after the raid. Dispatch has sent you to Brooklyn. Brett is waiting outside with coffee._
 
 - _(Lock screen 7:02 AM, 46:00:00 left)_
-- 💬 **Dispatch:** Ewing, Bravetongue. Reports overnight: more memory banks broken into across the city.
-- 💬 **Dispatch:** The collective memory itself has not been taken. Go to Brooklyn and speak to the keeper.
-- 💬 **Brett:** You up? I brought coffee. It's cold. I'm outside.
-- 💬 **Brett:** Also you talked in your sleep. A lot.
+- Text, **Dispatch:** Ewing, Bravetongue. Reports overnight: more memory banks broken into across the city.
+- Text, **Dispatch:** The collective memory itself has not been taken. Go to Brooklyn and speak to the keeper.
+- Text, **Brett:** You up? I brought coffee. It's cold. I'm outside.
+- Text, **Brett:** Also you talked in your sleep. A lot.
 - **Choice** [m1.c1]
   - **a.** “What did I say?”  _(Brett +2)_
     - **Brett:** A name. Not mine. Get dressed.
@@ -84,16 +84,16 @@ _Memory hint: Crude is a witch's elixir. One glass and, for an hour, you feel wh
 _Memory hint: Open every clue. Each one lands in your case notes. When you've seen all three, the answer will come to you._
 
 - **Evidence:** Three clues. Inspect them in any order. [m1.e1]
-  - 🔎 **Vault log** [clue vault_log]
+  - Clue: **Vault log** [clue vault_log]
       - `TUE 02:58  Night patrol, all clear`
       - `TUE 03:13  VAULT LOCK OPENED`
       - `TUE 03:13  Key used: NONE`
       - `TUE 03:41  Vault lock closed`
       - `TUE 09:00  Drain service: drain found EMPTY`
       - Case note: Lock opened at 3:13 AM Tuesday. No key used.
-  - 🔎 **Drain photo** [clue drain_photo]
+  - Clue: **Drain photo** [clue drain_photo]
       - Case note: Purple scorch marks on the brass. Witch magic.
-  - 🔎 **Police radio** [clue police_radio]
+  - Clue: **Police radio** [clue police_radio]
       - Transcript: All units, Brooklyn. Motorcycle, no plates, heading for the Bronx.
       - Case note: Motorcycle, no plates, heading for the Bronx.
 
@@ -143,13 +143,13 @@ _Memory hint: You know who it is. The real question is how much you tell Brett. 
 _Memory hint: Brett can't follow you into a witch bar. Elves and witches have been feuding since the war._
 
 - _(Lock screen 9:40 PM, 34:20:00 left)_
-- 💬 **Brett:** Text me every 20 minutes. I'm parked two blocks away.
-- 💬 **Brett:** If you don't, I'm coming in. Witch rules or not.
+- Text, **Brett:** Text me every 20 minutes. I'm parked two blocks away.
+- Text, **Brett:** If you don't, I'm coming in. Witch rules or not.
 - **Choice** [m2.c1]
   - **a.** “Deal.”  _(Brett +1)_
   - **b.** “You'd start a war for me?”  _(Brett +2)_
     - **Brett:** Small one. Tasteful.
-- 💬 **Unknown:** Back door. Knock twice. Don't bring the elf.
+- Text, **Unknown:** Back door. Knock twice. Don't bring the elf.
 - **Nia (thinking):** He already knows I'm coming.
 
 ### Int. Underworld Bar, hallway [m2.s2] · story
@@ -189,16 +189,16 @@ _Memory hint: Show him the evidence in any order you like and watch how he react
 - **Show in any order** [m2.p1]: What do you show him?
   - **drain_photo.** “The drain photo”
     - **Show Naird:**
-      - 🔎 **Drain photo** [clue drain_photo]
+      - Clue: **Drain photo** [clue drain_photo]
     - **Naird:** That's witch fire. So is every candle in the Bronx.
   - **police_radio.** “The police radio clip”
     - **Show Naird:**
-      - 🔎 **Police radio clip** [clue police_radio]
+      - Clue: **Police radio clip** [clue police_radio]
           - Transcript: All units, Brooklyn. Motorcycle, no plates, heading for the Bronx.
     - **Naird:** Lots of bikes in the Bronx. Mine's prettier.
   - **vault_log.** “The vault log”
     - **Show Naird:**
-      - 🔎 **Vault log (3:13 AM)** [clue vault_log]
+      - Clue: **Vault log (3:13 AM)** [clue vault_log]
           - `TUE 03:13  VAULT LOCK OPENED`
           - `TUE 03:13  Key used: NONE`
     - **Narration:** He goes quiet.
@@ -237,9 +237,9 @@ _Memory hint: Naird has given you a lead. It points at your Dad._
   - **b.** “Why are you helping me?”  _(Naird +3)_
     - **Naird:** I'm not. Go home, Nia.
     - **Nia (thinking):** He's never used my name before. Has he?
-- 🔔 **Brett:** That was 22 minutes. I'm coming in.
+- Notification, **Brett:** That was 22 minutes. I'm coming in.
   - **Nia replies:** Don't. I'm out.
-- 📝 Case note: New lead: Ask Dad.
+- Case note: New lead: Ask Dad.
 - _(unlocks speakeasy)_
 - _(end)_
 
@@ -293,16 +293,16 @@ _Memory hint: This apartment is your safe house. Later, from the hub, you can de
 _Memory hint: The Guard won't chase your leads, so chase them yourself. Callum Ortega is the city's expert on Blackhood._
 
 - **Evidence:** Research Callum Ortega. [m3.e1]
-  - 🔎 **Snap! @callum.ortega** [clue snap_callum]
+  - Clue: **Snap! @callum.ortega** [clue snap_callum]
       - Profile: @callum.ortega · Callum Ortega · “Professor of Memory History, Columbia. Author of Blackhood: Anatomy of a Movement.”
       - Post: Full house for Memory & Dissent tonight. Thank you, Columbia.
       - Post: Out today. Blackhood: Anatomy of a Movement.
       - Post: Morningside, 6 AM. Some mornings I dream in cherry blossom.
       - Case note: Callum Ortega wrote Blackhood: Anatomy of a Movement. 40k followers.
-  - 🔎 **The Night Desk podcast** [clue podcast_callum]
+  - Clue: **The Night Desk podcast** [clue podcast_callum]
       - Transcript: HOST: My guest tonight wrote the book on Blackhood. Professor, who is he? CALLUM: Blackhood isn't a man. He's a symptom. Fix the disease.
       - Case note: "Blackhood isn't a man. He's a symptom. Fix the disease."
-  - 🔎 **Lecture schedule** [clue lecture_schedule]
+  - Clue: **Lecture schedule** [clue lecture_schedule]
       - `COLUMBIA PUBLIC LECTURES`
       - `Prof. C. Ortega`
       - `Memory & Dissent: The Unthreaded`
@@ -414,25 +414,25 @@ _Memory hint: The handwriting on the note looks very familiar._
 ## Phone
 
 ### Messages already on the phone [contacts.seed]
-- 💬 **Your Dad (Allan)** (Yesterday): 48 hours, daughter. Do not embarrass this office.
-- 💬 **Dispatch** (Yesterday): MANHATTAN BANK BREACH. All Guard units report.
-- 💬 **Brett** (Yesterday): You okay? You went white back there. Call me.
-- 💬 **N.** (Last week): Same time Thursday?
+- **Your Dad (Allan)** (Yesterday): 48 hours, daughter. Do not embarrass this office.
+- **Dispatch** (Yesterday): MANHATTAN BANK BREACH. All Guard units report.
+- **Brett** (Yesterday): You okay? You went white back there. Call me.
+- **N.** (Last week): Same time Thursday?
 
 ### Scanner [contacts.radio]
-- 📻 **Scanner: Manhattan, live:** ...all units, Collective Memory breach confirmed, midtown cordon in effect... civilians reporting memory gaps, do not engage...
+- **Scanner: Manhattan, live:** ...all units, Collective Memory breach confirmed, midtown cordon in effect... civilians reporting memory gaps, do not engage...
 
 ### Texts between missions [idle]
-- 💬 after m1, **Brett:** Filed the Brooklyn report. Left out the part where you stared at me for a full minute. [idle.m1.brett.1]
-- 💬 after m1, **Brett:** Tonight, if you go to the Bronx, you text me. Every 20 minutes. Non-negotiable. [idle.m1.brett.2]
-- 💬 after m1, **Unknown:** Heard the Guard was sniffing around Brooklyn. Thirsty, Guard? [idle.m1.naird.1]
-- 💬 after m2, **Naird:** Your elf parked outside my bar for an hour. Cute. [idle.m2.naird.1]
-- 💬 after m2, **Naird:** Whatever you saw in that booth, don't write it down. Paper remembers. [idle.m2.naird.2]
-- 💬 after m2, **Brett:** 22 minutes. I counted every one. Don't do that to me again. [idle.m2.brett.1]
-- 💬 after m3, **Callum:** Professor Ortega here. Brett gave me your number. Strange question: have we met before tonight? [idle.m3.callum.1]
-- 💬 after m3, **Callum:** I found a cherry petal in my notes this morning. In December. Thought you'd find that funny. [idle.m3.callum.2]
-- 💬 after m3, **Naird:** So you met the professor. Careful, sweetheart. Not everyone in white is an angel. [idle.m3.naird.1]
-- 💬 after m3, **Brett:** Riverside flat's got a good view. Not that I noticed. I was on duty. [idle.m3.brett.1]
+- After m1, **Brett:** Filed the Brooklyn report. Left out the part where you stared at me for a full minute. [idle.m1.brett.1]
+- After m1, **Brett:** Tonight, if you go to the Bronx, you text me. Every 20 minutes. Non-negotiable. [idle.m1.brett.2]
+- After m1, **Unknown:** Heard the Guard was sniffing around Brooklyn. Thirsty, Guard? [idle.m1.naird.1]
+- After m2, **Naird:** Your elf parked outside my bar for an hour. Cute. [idle.m2.naird.1]
+- After m2, **Naird:** Whatever you saw in that booth, don't write it down. Paper remembers. [idle.m2.naird.2]
+- After m2, **Brett:** 22 minutes. I counted every one. Don't do that to me again. [idle.m2.brett.1]
+- After m3, **Callum:** Professor Ortega here. Brett gave me your number. Strange question: have we met before tonight? [idle.m3.callum.1]
+- After m3, **Callum:** I found a cherry petal in my notes this morning. In December. Thought you'd find that funny. [idle.m3.callum.2]
+- After m3, **Naird:** So you met the professor. Careful, sweetheart. Not everyone in white is an angel. [idle.m3.naird.1]
+- After m3, **Brett:** Riverside flat's got a good view. Not that I noticed. I was on duty. [idle.m3.brett.1]
 
 ### Side chat: he texts first [smalltalk]
 _(A new one every 3 minutes. Flavour only.)_
@@ -626,8 +626,10 @@ _(A new one every 3 minutes. Flavour only.)_
   - A photo I took and swore I'd delete. Brett, asleep at his desk, my jacket over his shoulders. / I never deleted it.
 - **Voice: Voicemail, 2:14 AM** (rare) [sb10]
   - A voicemail I don't remember receiving.
+  - Voice: Hey. It's me. You're asleep, obviously. I just... I wanted to hear your voice say hello on the message. That's all. Okay. Goodnight, Nia. Lock your door.
 - **Voice: The Promise** (rare) [sb11]
   - His voice, very close, in the dark of a stakeout car.
+  - Voice: If they ever make us forget, I'll find you anyway. I don't care what the code says. I'll find you. That's a promise.
 - **Central Park, Before** (Super Rare) [sb12]
   - The day in Central Park the city made me forget.
 
@@ -651,6 +653,7 @@ _(A new one every 3 minutes. Flavour only.)_
   - He grew herbs on his roof for elixirs. And roses, for no reason he'd admit. / "For the Crude." "Roses aren't in Crude." "Don't tell anyone."
 - **Voice: Don't Come Back** (rare) [sn09]
   - A voice note he sent, and then tried to unsend.
+  - Voice: Don't come back here, Nia. I mean it. People who know what I know end up forgotten, and I... I'd rather be forgotten than watch it happen to you.
 - **Photo: Polaroid at the Bar** (rare) [sn10]
   - A polaroid tucked behind the register. Me, laughing. Him, looking at me instead of the camera.
 - **Photo: The Bronx at 4 AM** (rare) [sn11]
@@ -680,8 +683,10 @@ _(A new one every 3 minutes. Flavour only.)_
   - The photo he took of me, then turned the camera around. Us. Petals in the frame.
 - **Voice: Lecture Notes** (rare) [sc10]
   - A recording on his phone, labelled only with my initial.
+  - Voice: Note to self. She asked if I think he's right. I said ask me in my office. Really, I wanted to say: I don't know anything anymore, except that I want you to keep asking.
 - **Voice: Wake Up** (rare) [sc11]
   - Morning. His voice, half asleep, the sheets rustling.
+  - Voice: Wake up. No, don't. Stay. Five more minutes. I had the strangest dream that I'd forgotten you. Stay where I can see you.
 - **Kyoto, Before** (Super Rare) [sc12]
   - The garden in Kyoto. His hands over my eyes. The kiss the city made me forget.
 

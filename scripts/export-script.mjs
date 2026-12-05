@@ -34,7 +34,7 @@ function effects(o) {
 }
 
 function clue(c, pad) {
-  w(`${pad}- 🔎 **${c.title}** [clue ${c.id}]`);
+  w(`${pad}- Clue: **${c.title}** [clue ${c.id}]`);
   for (const l of c.lines ?? []) w(`${pad}    - \`${l}\``);
   if (c.transcript) w(`${pad}    - Transcript: ${q(c.transcript)}`);
   if (c.profile) w(`${pad}    - Profile: @${c.profile.handle} · ${c.profile.name} · “${c.profile.bio}”`);
@@ -47,12 +47,12 @@ function steps(list, pad = '') {
   for (const s of list) {
     switch (s.kind) {
       case 'line': w(`${pad}- **${who(s.who)}:** ${q(s.text)}`); break;
-      case 'msg': w(`${pad}- 💬 **${who(s.from)}:** ${q(s.text)}`); break;
-      case 'voice': w(`${pad}- 🎙 **${who(s.from)}** (voice note): ${q(s.text)}`); break;
-      case 'photo': w(`${pad}- 📷 **${who(s.from)}** sends a photo${s.caption ? `: ${q(s.caption)}` : ''}`); break;
-      case 'radio': w(`${pad}- 📻 **Radio:** ${q(s.text)}`); break;
-      case 'notif': w(`${pad}- 🔔 **${who(s.from)}:** ${q(s.text)}${s.replyText ? `\n${pad}  - **Nia replies:** ${q(s.replyText)}` : ''}`); break;
-      case 'note': w(`${pad}- 📝 Case note: ${q(s.text)}`); break;
+      case 'msg': w(`${pad}- Text, **${who(s.from)}:** ${q(s.text)}`); break;
+      case 'voice': w(`${pad}- Voice note, **${who(s.from)}:** ${q(s.text)}`); break;
+      case 'photo': w(`${pad}- Photo from **${who(s.from)}**${s.caption ? `: ${q(s.caption)}` : ''}`); break;
+      case 'radio': w(`${pad}- Radio: ${q(s.text)}`); break;
+      case 'notif': w(`${pad}- Notification, **${who(s.from)}:** ${q(s.text)}${s.replyText ? `\n${pad}  - **Nia replies:** ${q(s.replyText)}` : ''}`); break;
+      case 'note': w(`${pad}- Case note: ${q(s.text)}`); break;
       case 'lockscreen': w(`${pad}- _(Lock screen ${s.time}, ${s.countdown} left)_`); break;
       case 'bg': w(`${pad}- _[image ${s.shot}]_`); break;
       case 'countdown': w(`${pad}- _(countdown ${s.value})_`); break;
@@ -85,7 +85,7 @@ w('# The Memory Thief: Act One script');
 w();
 w('Exported from the game content. Edit any text in place and send the file back: the IDs in [brackets] tell me where each line lives. Italic notes in _(brackets)_ are game effects, not text.');
 w();
-w('Speakers: **Nia** = what she says, **Nia (thinking)** = her inner voice, **Narration** = scene text. 💬 texts, 🔔 notifications, 📝 case notes, 🔎 clues.');
+w('Speakers: **Nia** = what she says, **Nia (thinking)** = her inner voice, **Narration** = scene text.');
 w();
 
 w('## Prologue');
@@ -129,13 +129,13 @@ for (const [g, inv] of Object.entries(safehouse.invites)) {
 w('## Phone');
 w();
 w('### Messages already on the phone [contacts.seed]');
-for (const m of contacts.seed) w(`- 💬 **${m.contactName ?? who(m.from)}** (${m.ts}): ${q(m.text)}`);
+for (const m of contacts.seed) w(`- **${m.contactName ?? who(m.from)}** (${m.ts}): ${q(m.text)}`);
 w();
 w('### Scanner [contacts.radio]');
-for (const r of contacts.radio) w(`- 📻 **${r.title}:** ${q(r.transcript)}`);
+for (const r of contacts.radio) w(`- **${r.title}:** ${q(r.transcript)}`);
 w();
 w('### Texts between missions [idle]');
-for (const m of idle.messages) w(`- 💬 after ${m.after}, **${who(m.from)}:** ${q(m.text)} [${m.id}]`);
+for (const m of idle.messages) w(`- After ${m.after}, **${who(m.from)}:** ${q(m.text)} [${m.id}]`);
 w();
 w('### Side chat: he texts first [smalltalk]');
 w(`_(A new one every ${small.cooldownMinutes} minutes. Flavour only.)_`);
@@ -173,6 +173,7 @@ for (const g of ['brett', 'naird', 'callum']) {
   for (const s of (shards.shards ?? shards).filter((x) => x.guy === g)) {
     w(`- **${s.title}** (${s.tier === 'superRare' ? 'Super Rare' : s.tier}) [${s.id}]`);
     if (s.line) w(`  - ${q(s.line)}`);
+    if (s.voiceText) w(`  - Voice: ${q(s.voiceText)}`);
   }
   w();
 }
