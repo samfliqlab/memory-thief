@@ -2,6 +2,7 @@
 // fades out completely while a video plays and dips under voice clips.
 const BASE = import.meta.env.BASE_URL;
 const MUSIC_VOL = 0.32;
+const BEDS = ['theme', 'tension', 'investigation', 'underworld', 'tender'];
 
 type Duck = 'video' | 'voice';
 
@@ -19,7 +20,23 @@ class AudioManager {
     if (this.unlocked) return;
     this.unlocked = true;
     try { this.ctx = new AudioContext(); } catch { /* no WebAudio */ }
+    // iOS only lets a media element start inside a tap. Prime every bed now, so later scene changes
+    // (which happen after timers or a video ending, not taps) can still start their music.
+    for (const id of BEDS) {
+      if (id === this.current) continue;
+      const el = this.bed(id);
+      el.muted = true;
+      el.play().then(() => { if (id !== this.current) el.pause(); el.muted = false; }).catch(() => { el.muted = false; });
+    }
     if (this.current) this.play(this.current, true);
+    // Safety net: if a bed was still blocked, the next tap anywhere starts it.
+    const resume = () => {
+      const el = this.current ? this.beds.get(this.current) : null;
+      if (el && el.paused) { el.play().catch(() => {}); this.fadeTo(el, this.target(), 1200); }
+      this.ctx?.resume().catch(() => {});
+    };
+    window.addEventListener('pointerdown', resume, { passive: true });
+    window.addEventListener('touchend', resume, { passive: true });
   }
 
   setMuted(m: boolean) {

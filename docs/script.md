@@ -45,7 +45,7 @@ _Memory hint: Dispatch has sent you to the Brooklyn Memory Bank with your Memory
 - _(Lock screen 7:02 AM, 46:00:00 left)_
 - Text, **Dispatch:** The Keeper is waiting for you inside Brooklyn's Memory Bank. Figure out why the Collective Memory wasn't taken.
 - Text, **Dispatch:** This could be the key to Blackhood's identity and to recovering the Collective Memory.
-- Text, **Brett:** Just got off the F at Queensbridge. I've got coffee.
+- Text, **Brett:** Just got off the F at Jay Street. I've got coffee.
 - Text, **Brett:** You feeling any better after last night? What was all that about memory hunting?
 - **Choice** [m1.c1]
   - **a.** “I have memories I don't think I should have, Bretty. I'm not sure what's real anymore.”  _(Brett +2)_
@@ -107,7 +107,7 @@ _Memory hint: You have a sinking feeling you know who took the residue. The real
   - **a.** “I don't know. I think he's a Crude dealer, a witch from the Bronx.”  _(Brett +3, +100 credits)_
     - **Brett:** Naird the Eye? How do you know him?
     - **Choice** [m1.c4]
-      - **a.** “I've... Um. You don't need to know.”  _(Brett +-1)_
+      - **a.** “I've... Um. You don't need to know.”  _(Brett −1)_
         - **Brett:** Okay. You don't have to tell me anything you don't want to.
         - **Your thoughts:** I can see it in his eyes. He knows I'm not telling him the whole truth, and it hurts him.
       - **b.** “I volunteer at the Crudehead camps. They talk about him a lot.”  _(Brett +4)_
@@ -200,7 +200,7 @@ _Memory hint: You're starting to doubt your evidence. Show him what you found in
   - **police_radio.** “The police radio clip”
     - **Show Naird:**
       - Clue: **Police radio clip** [clue police_radio]
-          - Transcript: All units, Brooklyn. Motorcycle, no plates, heading for the Bronx.
+          - Transcript: All units, Brooklyn. I've got a motorcycle leaving the Memory Bank, no plates, heading for the Bronx.
     - **Naird:** Cute that you remember I ride a black devil. But good luck proving anything with that.
   - **vault_log.** “The vault log”
     - **Show Naird:**
@@ -245,7 +245,7 @@ _Memory hint: Naird has given you a lead. It points at your Dad._
   - **a.** “What do you know about my dad?”
     - **Naird:** Enough to stay alive.
     - **Narration:** He stands. Conversation over.
-  - **b.** “Stop trying to get in my head.”  _(Naird +-2)_
+  - **b.** “Stop trying to get in my head.”  _(Naird −2)_
     - **Naird:** I'm not. I'm trying to help you. Go home, Nia.
     - **Your thoughts:** He's never used my name before. Has he?
 - Notification, **Brett:** That was 22 minutes. I'm coming in.

@@ -24,7 +24,7 @@ const q = (t) => String(t).replace(/\n/g, ' / ');
 
 function effects(o) {
   const e = [];
-  for (const [g, n] of Object.entries(o.interest ?? {})) e.push(`${chars[g].short} +${n}`);
+  for (const [g, n] of Object.entries(o.interest ?? {})) e.push(`${chars[g].short} ${n < 0 ? "−" + -n : "+" + n}`);
   if (o.bonus?.credits) e.push(`+${o.bonus.credits} credits`);
   if (o.bonus?.soul) e.push(`+${o.bonus.soul} soul`);
   for (const f of o.flags ?? []) e.push(`sets ${f}`);

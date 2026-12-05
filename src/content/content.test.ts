@@ -78,7 +78,7 @@ describe('missions match the script doc', () => {
   it('key lines from the doc are present verbatim', () => {
     const all = JSON.stringify(missions);
     for (const line of [
-      'Just got off the F at Queensbridge. I\'ve got coffee.',
+      'Just got off the F at Jay Street. I\'ve got coffee.',
       'Last night, when Blackhood stole the Collective, it was like a shard of memory broke away and pierced my mind. I remembered kissing Brett.',
       'The Collective is intact. It\'s only the residue.',
       'Usually you come in here incognito, Officer Ewing. A uniformed Memory Guard in my speakeasy makes people uneasy, and that\'s bad for business. So you\'re either very brave or very reckless.',
