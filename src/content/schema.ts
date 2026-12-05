@@ -37,6 +37,8 @@ export type Step =
   | { kind: 'note'; id: string; text: string }
   | { kind: 'surge'; guy: Guy; shot: string; flash: string }
   | { kind: 'unlock'; feature: 'safehouse' | 'speakeasy' }
+  | { kind: 'zoom'; shot: string; to: string; x: number; y: number }
+  | { kind: 'design' }
   | { kind: 'if'; flag: string; then: Step[]; else?: Step[] }
   | { kind: 'end'; actEnd?: boolean };
 
@@ -104,6 +106,8 @@ export const StepSchema: z.ZodType<Step> = z.lazy(() =>
     z.object({ kind: z.literal('note'), id: z.string(), text: z.string() }).strict(),
     z.object({ kind: z.literal('surge'), guy: Guy, shot: z.string(), flash: z.string() }).strict(),
     z.object({ kind: z.literal('unlock'), feature: z.enum(['safehouse', 'speakeasy']) }).strict(),
+    z.object({ kind: z.literal('zoom'), shot: z.string(), to: z.string(), x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).strict(),
+    z.object({ kind: z.literal('design') }).strict(),
     z.object({ kind: z.literal('if'), flag: z.string(), then: z.array(StepSchema), else: z.array(StepSchema).optional() }).strict(),
     z.object({ kind: z.literal('end'), actEnd: z.boolean().optional() }).strict(),
   ]),

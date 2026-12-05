@@ -18,7 +18,7 @@ const studio = await j('content/studio.json');
 
 const out = [];
 const w = (s = '') => out.push(s);
-const NAME = { nia: 'Nia', nia_inner: 'Nia (thinking)', narration: 'Narration' };
+const NAME = { nia: 'Nia', nia_inner: 'Your thoughts', narration: 'Narration' };
 const who = (id) => NAME[id] ?? (id === 'allan' ? 'Your Dad (Allan)' : chars[id]?.short ?? id);
 const q = (t) => String(t).replace(/\n/g, ' / ');
 
@@ -54,7 +54,9 @@ function steps(list, pad = '') {
       case 'notif': w(`${pad}- Notification, **${who(s.from)}:** ${q(s.text)}${s.replyText ? `\n${pad}  - **Nia replies:** ${q(s.replyText)}` : ''}`); break;
       case 'note': w(`${pad}- Case note: ${q(s.text)}`); break;
       case 'lockscreen': w(`${pad}- _(Lock screen ${s.time}, ${s.countdown} left)_`); break;
-      case 'bg': w(`${pad}- _[image ${s.shot}]_`); break;
+      case 'bg': w(`${pad}- _[image ${s.shot === '@room' ? 'the safe house as the player designed it' : s.shot}]_`); break;
+      case 'zoom': w(`${pad}- _(push in on the front door: ${s.shot} → ${s.to})_`); break;
+      case 'design': w(`${pad}- _(player designs the safe house: wall, floor, sofa, all free)_`); break;
       case 'countdown': w(`${pad}- _(countdown ${s.value})_`); break;
       case 'unlock': w(`${pad}- _(unlocks ${s.feature})_`); break;
       case 'surge': w(`${pad}- _(memory surge: ${chars[s.guy].short})_`); break;
@@ -85,7 +87,7 @@ w('# The Memory Thief: Act One script');
 w();
 w('Exported from the game content. Edit any text in place and send the file back: the IDs in [brackets] tell me where each line lives. Italic notes in _(brackets)_ are game effects, not text.');
 w();
-w('Speakers: **Nia** = what she says, **Nia (thinking)** = her inner voice, **Narration** = scene text.');
+w('Speakers: **Nia** = what she says, **Your thoughts** = Nia\'s inner voice (tagged "Your thoughts..." in game), **Narration** = scene text.');
 w();
 
 w('## Prologue');

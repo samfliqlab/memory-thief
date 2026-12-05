@@ -179,6 +179,26 @@
       "size": "portrait"
     },
     {
+      "code": "M3.03X",
+      "group": "story",
+      "description": "Safe house exterior: an Alphabet City walk-up at dusk.",
+      "prompt": "Wide exterior at dusk of a five-storey red-brick walk-up tenement in Alphabet City, Manhattan's East Village. Black iron fire escapes zig-zag across the facade. Dead centre of the frame, at the top of a short stoop, is a worn dark-green front door with a brass knob and a small brass number 7 above it, lit by a single old lamp. A few windows glow warm amber, the rest are dark. Wet street, parked cars, a bare tree, purple-blue evening sky. Eye-level camera from across the street, looking straight at the door. No people.",
+      "refs": [],
+      "sceneRefs": [],
+      "size": "portrait"
+    },
+    {
+      "code": "M3.03D",
+      "group": "story",
+      "description": "Close on the safe house front door, swinging open.",
+      "prompt": "Close-up at eye level of the same worn dark-green front door from the reference image, brass knob and brass number 7, under the old lamp at dusk. The door is swinging open toward the viewer, revealing a dark hallway with warm light at the end. Red brick around the frame. As if the viewer is about to step inside. No people.",
+      "refs": [],
+      "sceneRefs": [
+        "safehouse-ext"
+      ],
+      "size": "portrait"
+    },
+    {
       "code": "M3.04",
       "group": "story",
       "description": "Columbia lecture hall: Callum at the lectern, half-empty hall, evening.",

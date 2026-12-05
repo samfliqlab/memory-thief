@@ -31,22 +31,21 @@ it('shard pool is 36: 12 per guy, 8 common, 3 rare, 1 super rare', () => {
  * Format: choiceId: [[option text, interest, flags, bonus]]
  */
 const SCRIPT_DOC: Record<string, [string, Record<string, number>, string[], Record<string, number>][]> = {
-  'm1.c1': [['What did I say?', { brett: 2 }, [], {}], ['Cold coffee is a crime, Bravetongue.', { brett: 3 }, [], {}], ['Coming.', { brett: 1 }, [], {}]],
-  'm1.c2': [['No. Just checking you\'re real.', { brett: 3 }, ['honest'], {}], ['Yes. Left side.', { brett: 2 }, [], {}]],
-  'm1.c3': [['A Crude dealer. Naird the Eye, in the Bronx.', { brett: 3 }, [], { credits: 100 }], ['Someone with witch magic. Somewhere in the Bronx.', {}, ['hid_naird'], {}]],
-  'm1.c4': [['I\'ve... bought from him.', { brett: 2 }, ['told_brett'], {}], ['Everyone in the Guard knows his name.', {}, ['hid_naird'], {}]],
-  'm2.c1': [['Deal.', { brett: 1 }, [], {}], ['You\'d start a war for me?', { brett: 2 }, [], {}]],
-  'm2.c2': [['I work with one.', {}, [], {}], ['I\'m here for Naird.', {}, [], {}]],
-  'm2.c3': [['Neither. Somebody robbed the Brooklyn Bank.', { naird: 1 }, [], {}], ['Bit of both.', { naird: 3 }, ['flirt_naird'], {}], ['Don\'t call me that.', { naird: 2 }, [], {}]],
-  'm2.c4': [['You didn\'t steal it. But you know who bought it.', { naird: 3 }, [], { soul: 20 }], ['You\'re lying.', { naird: 1 }, [], {}]],
-  'm2.c5': [['Drink it.', { naird: 2 }, ['drank_crude'], {}], ['Push it back.', { naird: 1 }, [], {}]],
-  'm2.c6': [['What do you know about my dad?', {}, [], {}], ['Why are you helping me?', { naird: 3 }, [], {}]],
-  'm3.c1': [['A witch named Naird knows who bought the residue.', {}, [], {}], ['Dad, what does the Guard actually protect?', {}, ['asked_father'], {}]],
-  'm3.c2': [['Say nothing.', {}, [], {}], ['Yes, Mayor.', { brett: 2 }, [], {}]],
-  'm3.c3': [['He\'s wrong about you too.', { brett: 3 }, [], {}], ['Then help me prove it.', { brett: 2 }, [], {}]],
-  'm3.c4': [['Go tonight with Brett.', { brett: 2 }, ['rogue_together'], {}], ['Go alone, Brett on lookout.', {}, ['rogue_alone'], {}]],
-  'm3.c5': [['Where would Blackhood hide a stolen memory?', { callum: 2 }, [], {}], ['Do you think he\'s right?', { callum: 3 }, ['challenged_callum'], {}]],
-  'm3.c6': [['I need your help.', { callum: 2 }, [], {}], ['I think I know you.', { callum: 3 }, ['told_callum'], {}]],
+  "m1.c1": [["I have memories I don't think I should have, Bretty. I'm not sure what's real anymore.", {"brett": 2}, [], {}], ["Just forget it. I was upset.", {"brett": 1}, [], {}]],
+  "m1.c2": [["Sorry. I just zoned out.", {"brett": 3}, ["honest"], {}], ["Yes. Left side.", {"brett": 2}, [], {}]],
+  "m1.c3": [["I don't know. I think he's a Crude dealer, a witch from the Bronx.", {"brett": 3}, [], {"credits": 100}], ["Someone with witch magic. Somewhere in the Bronx.", {}, [], {}]],
+  "m1.c4": [["I've... Um. You don't need to know.", {"brett": -1}, [], {}], ["I volunteer at the Crudehead camps. They talk about him a lot.", {"brett": 4}, [], {}]],
+  "m2.c1": [["Deal.", {"brett": 1}, [], {}], ["You'd start a war for me?", {"brett": 2}, [], {}]],
+  "m2.c1b": [["How did you know I was coming?", {}, [], {}], ["I'm on my way.", {}, [], {}]],
+  "m2.c2": [["My partner's an elf.", {}, [], {}], ["I'm here for Naird.", {}, [], {}]],
+  "m2.c3": [["Neither. I'm curious. Somebody robbed the Brooklyn Bank last night, and this case has your fingerprints all over it.", {"naird": 1}, [], {}], ["Maybe a bit of both.", {"naird": 3}, ["flirt_naird"], {}], ["Don't call me sweetheart.", {"naird": 2}, [], {}]],
+  "m2.c4": [["So let's say I believe you. You must know who stole the residue. Nothing happens in this borough without you knowing.", {"naird": 3}, [], {"soul": 20}], ["You're lying.", {"naird": 1}, [], {}]],
+  "m2.c5": [["Drink it.", {"naird": 2}, ["drank_crude"], {}], ["Push it back.", {"naird": 1}, [], {}]],
+  "m2.c6": [["What do you know about my dad?", {}, [], {}], ["Stop trying to get in my head.", {"naird": -2}, [], {}]],
+  "m3.c1": [["A witch named Naird knows who stole the residue, but I need to build trust with him.", {}, [], {}], ["Dad, what is the Memory Guard actually meant to protect?", {}, ["asked_father"], {}]],
+  "m3.c2": [["Say nothing.", {}, [], {}], ["Yes, Mayor.", {"brett": 2}, [], {}]],
+  "m3.c5": [["Can you think of a reason a person might have a memory that isn't theirs?", {"callum": 2}, [], {}], ["Do you think he's right? Blackhood, I mean?", {"callum": 3}, ["challenged_callum"], {}]],
+  "m3.c6": [["I need your help finding Blackhood.", {"callum": 2}, [], {}], ["I think I know you.", {"callum": 3}, ["told_callum"], {}]],
 };
 
 describe('missions match the script doc', () => {
@@ -79,14 +78,14 @@ describe('missions match the script doc', () => {
   it('key lines from the doc are present verbatim', () => {
     const all = JSON.stringify(missions);
     for (const line of [
-      "You up? I brought coffee. It's cold. I'm outside.",
-      'Twelve hours ago I remembered kissing him. He doesn\'t remember anything.',
-      'Nothing taken. Nothing! Well. Almost nothing.',
-      'Memory Guard. In my bar. Without a warrant. That\'s either brave or lonely.',
-      'Here\'s free advice, Guard. Before you chase thieves, ask your daddy what you\'re really guarding.',
-      'You were given one task because it was the only task you could not ruin. A Mateless girl and an elf who confuses honor with usefulness.',
+      'Just got off the F at Queensbridge. I\'ve got coffee.',
+      'Last night, when Blackhood stole the Collective, it was like a shard of memory broke away and pierced my mind. I remembered kissing Brett.',
+      'The Collective is intact. It\'s only the residue.',
+      'Usually you come in here incognito, Officer Ewing. A uniformed Memory Guard in my speakeasy makes people uneasy, and that\'s bad for business. So you\'re either very brave or very reckless.',
+      'But here\'s some free advice. Before you go chasing ghosts, ask your daddy what you\'re really guarding.',
+      'When you failed to find your soulmate, you were given the one task that could bring your life meaning. But maybe you\'re just a stupid Mateless girl hooked on Crude.',
       '...which is why the Unthreaded will always win the argument, even if they lose the war. Questions?',
-      'He wrote it. Or someone with his hand did.',
+      'Everything. Somebody is lying to me.',
     ]) expect(all.includes(JSON.stringify(line).slice(1, -1)), line).toBe(true);
   });
 });

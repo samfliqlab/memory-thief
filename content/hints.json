@@ -1,28 +1,27 @@
 {
   "_note": "What the floating Memory says. Lookup order in a mission: scene, then step kind, then mission. Elsewhere: phone app, then screen.",
   "missions": {
-    "m1": "Brett's case. The Collective Memory was stolen on your watch, and now Brooklyn's bank has been hit. What you choose shapes how close Brett feels to you.",
-    "m2": "Naird's thread. You go into the Underworld alone. He knows more than he says. Read him carefully.",
-    "m3": "Callum's thread. Your Dad takes you off the case, so you go around him. Find the man who knows Blackhood best."
+    "m1": "Manhattan's Collective Memory was stolen on your watch. Now Brooklyn's bank has been hit, but its Collective Memory survived. Grow closer to Brett and save your city's memory.",
+    "m2": "You have to meet Crude dealer Naird alone, because a witch would never let an elf like Brett into his speakeasy. The Eye knows more than he says. Figure out what.",
+    "m3": "Your dad takes you off the case, so you decide to go around him. You need to find the man who knows Blackhood best."
   },
   "scenes": {
-    "m1.s0": "Your Dad, the Mayor. The Collective Memory was stolen on your watch, and now Brooklyn's memory bank has been hit too.",
-    "m1.s1": "The morning after the raid. Dispatch has sent you to Brooklyn. Brett is waiting outside with coffee.",
+    "m1.s0": "You're talking to your dad, the Mayor. The Collective Memory was stolen last night, on your watch, and now Brooklyn's memory bank has been hit too.",
+    "m1.s1": "Dispatch has sent you to the Brooklyn Memory Bank with your Memory Guard partner, Brett. Lately you've had memories of him that make you think he could once have been your soulmate.",
     "m1.s2": "Twelve hours ago you remembered being with Brett. He doesn't remember any of it. Be careful what you give away.",
-    "m1.s3": "Crude is a witch's elixir. One glass and, for an hour, you feel what the Mated feel. It's legal, but nobody admits to drinking it. You do. Brett doesn't know.",
-    "m1.s4": "Open every clue. Each one lands in your case notes. When you've seen all three, the answer will come to you.",
-    "m1.s5": "You know who it is. The real question is how much you tell Brett. Naming Naird means admitting how you know him.",
-    "m2.s1": "Brett can't follow you into a witch bar. Elves and witches have been feuding since the war.",
-    "m2.s2": "The Underworld is Naird's speakeasy. Crude is served here like whisky. Elves are not welcome.",
-    "m2.s3": "Naird runs the Crude trade in the Bronx. He flirts as easily as he lies. Watch what he doesn't say.",
-    "m2.s4": "Show him the evidence in any order you like and watch how he reacts to each. Then make your read. The right read earns you soul.",
-    "m3.s3b": "Brett is with you. Decide how you want to approach Callum.",
-    "m2.s5": "Crude can shake memories loose. Drinking it here is a risk. So is refusing him.",
+    "m1.s3": "Crude is a witch's elixir. One glass and, for an hour, you feel what the Mated feel. All the Mateless drink this illegal tonic, but nobody admits it. You'd die of embarrassment if Brett knew you were hooked.",
+    "m1.s4": "Open every clue. Each one is saved to your case notes instantly.",
+    "m1.s5": "You have a sinking feeling you know who took the residue. The real question is how much you tell Brett. Do you risk the truth about your addiction to Crude?",
+    "m2.s1": "Elves and witches still don't trust each other, a century after the War ended. Naird knows you, so you figure you can convince him to admit to the theft.",
+    "m2.s2": "The Underworld is the most dangerous Crude speakeasy in the Bronx. Crude flows here like whisky. So does blood. Be very careful if you want to get out alive.",
+    "m2.s3": "Naird runs the Crude trade in the Bronx. He flirts as easily as he lies. Watch what he doesn't say, and watch your back.",
+    "m2.s4": "You're starting to doubt your evidence. Show him what you found in Brooklyn and watch how he reacts to each piece. Then make your read. The right read earns you soul.",
+    "m2.s5": "Crude can shake memories loose. Drinking it here is a risk. Then again, so is refusing him.",
     "m2.s7": "Naird has given you a lead. It points at your Dad.",
-    "m3.s1": "Your Dad is the Mayor. He runs the city, and he never forgave you for being Mateless.",
-    "m3.s2": "This apartment is your safe house. Later, from the hub, you can design it room by room and invite the guys over.",
-    "m3.s3": "The Guard won't chase your leads, so chase them yourself. Callum Ortega is the city's expert on Blackhood.",
-    "m3.s4": "Callum doesn't know you. You know he's your soulmate. Don't say that out loud.",
+    "m3.s1": "Your dad, the Mayor of New York, runs the city, and he never forgave you for being Mateless. Now you've been told he's hiding something from you, and you have to pull the truth out of him.",
+    "m3.s2": "This apartment is your safe house. Design it to keep your spirits up while the hunt for the Memory Thief wears you down.",
+    "m3.s3": "The Guard has cut you off at your father's request, so you have no choice but to go rogue with Brett and chase down Blackhood yourselves. To do that, you need an expert.",
+    "m3.s4": "You've come to one of Callum's lectures in a last-ditch effort to get answers. Callum doesn't know you, but you know him from the memories that attack you every day. Who is he to you, really?",
     "m3.s5": "His office is full of Blackhood. Notes, maps, photographs. He knows a lot. Maybe too much.",
     "m3.s7": "The handwriting on the note looks very familiar."
   },
@@ -37,7 +36,9 @@
     "imagePick": "Pick the one that feels like home.",
     "notif": "A message just came in. Tap to read it.",
     "end": "The case is closed for now. Tap to see what you earned.",
-    "present": "Pick what to show him next. You'll get to show him everything, in the order you choose."
+    "present": "Pick what to show him next. You'll get to show him everything, in the order you choose.",
+    "zoom": "Your new place. Tap to step inside.",
+    "design": "Make the safe house yours: a wall, then a floor, then a sofa. Everything is free while you move in."
   },
   "screens": {
     "hub": "Your cases. Tap the glowing mission to play. The clock at the top is how long until the city forgets everything.",

@@ -787,3 +787,22 @@ img, video { display: block; }
 .screen.cinematic { animation: fadeIn 1.4s ease both; }
 @media (prefers-reduced-motion: reduce) { .pl-line.in { animation: none; } }
 .pl-keep { white-space: nowrap; }
+
+/* ---------- Safe house move-in: push in on the front door, then design ---------- */
+.zoom-in { position: absolute; inset: 0; overflow: hidden; background: #000; cursor: pointer; }
+.zoom-in .zoom-a, .zoom-in .zoom-b { position: absolute; inset: 0; }
+.zoom-in .shot { width: 100%; height: 100%; object-fit: cover; animation: none; }
+.zoom-in .zoom-a { animation: zoomPush 2.1s cubic-bezier(.55,0,.35,1) both; }
+.zoom-in .zoom-b { opacity: 0; transition: opacity .45s ease; transform: scale(1.04); }
+.zoom-in.door .zoom-b, .zoom-in.out .zoom-b { opacity: 1; animation: zoomDoor 2.4s ease-in both; }
+.zoom-in.out .zoom-b { opacity: 0; transition: opacity .6s ease; }
+@keyframes zoomPush { from { transform: scale(1); } to { transform: scale(3.4); } }
+@keyframes zoomDoor { from { transform: scale(1.04); } to { transform: scale(1.5); } }
+.move-in { position: absolute; inset: 0; animation: fadeIn .6s ease both; }
+.move-in-title { position: relative; z-index: 3; padding: calc(58px + var(--safe-top)) 20px 0; text-align: center; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+.move-in-title h2 { margin: 0; font-family: var(--display); font-size: 26px; }
+.move-in-title p { margin: 4px 0 0; color: var(--text-dim); font-size: 13px; }
+
+/* Nia's inner voice: tagged so it never reads as narration */
+.nameplate.thoughts { color: #b9b2e6; font-style: italic; font-size: 15px; border-style: dashed; box-shadow: none; }
+.thoughts-tag { display: block; margin-bottom: 2px; font-family: var(--body, inherit); font-style: italic; font-size: 11px; letter-spacing: .04em; color: #a9a2d8; }

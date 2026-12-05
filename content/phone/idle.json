@@ -10,6 +10,6 @@
     { "id": "idle.m3.callum.1", "after": "m3", "from": "callum", "text": "Professor Ortega here. Brett gave me your number. Strange question: have we met before tonight?" },
     { "id": "idle.m3.callum.2", "after": "m3", "from": "callum", "text": "I found a cherry petal in my notes this morning. In December. Thought you'd find that funny." },
     { "id": "idle.m3.naird.1", "after": "m3", "from": "naird", "text": "So you met the professor. Careful, sweetheart. Not everyone in white is an angel." },
-    { "id": "idle.m3.brett.1", "after": "m3", "from": "brett", "text": "Riverside flat's got a good view. Not that I noticed. I was on duty." }
+    { "id": "idle.m3.brett.1", "after": "m3", "from": "brett", "text": "Drove past your place in Alphabet City. Not checking on you. I was on duty." }
   ]
 }

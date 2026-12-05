@@ -57,7 +57,7 @@ interface State extends UI {
   pull: (count: 1 | 10) => boolean;
   orderCrude: () => boolean;
   /** Design ('room') or Dress (a guy): put option optId in slot i, paying if needed. False = can't afford (store opens). */
-  placePiece: (owner: 'room' | Guy, i: number, optId: string) => boolean;
+  placePiece: (owner: 'room' | Guy, i: number, optId: string, free?: boolean) => boolean;
   signupReminder: (phone: string) => void;
   markRead: (contact: string) => void;
   smallDeliver: () => void;
@@ -257,12 +257,12 @@ export const useGame = create<State>((set, get) => ({
     set({ save, reveal: { results: r.results, source: 'speakeasy' } });
     return true;
   },
-  placePiece: (owner, i, optId) => {
+  placePiece: (owner, i, optId, free = false) => {
     const s = get().save;
     const slots = owner === 'room' ? studio.room.slots : studio.dress[owner].slots;
-    const r = Studio.place(s, owner, slots, i, optId);
+    const r = Studio.place(s, owner, slots, i, optId, free);
     if (!r.ok) { get().openStore(`${owner === 'room' ? 'design' : 'fashion'}_no_${r.short}`); return false; }
-    const spent = { credits_spent: r.price.credits, soul_spent: r.price.soul, free: r.price.free };
+    const spent = { credits_spent: r.price.credits, soul_spent: r.price.soul, free: r.price.free, move_in: free };
     if (owner === 'room') track('safehouse_style', { slot: slots[i].id, option_id: optId, ...spent });
     else track('safehouse_outfit', { guy: owner, slot: slots[i].id, option_id: optId, ...spent });
     set({ save: r.save });

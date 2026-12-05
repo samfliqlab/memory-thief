@@ -12,7 +12,7 @@ import * as S from '../studio/studio';
 type Mode = 'room' | 'design' | 'pick' | { dress: Guy };
 
 /** Full-height image with a soft blurred copy behind it, crossfading on every change (like a live room preview). */
-function Stage({ code }: { code: string }) {
+export function Stage({ code }: { code: string }) {
   const [layers, setLayers] = useState([{ code, key: 0 }]);
   useEffect(() => { setLayers((l) => (l[l.length - 1].code === code ? l : [...l.slice(-1), { code, key: Date.now() }])); }, [code]);
   useEffect(() => {
@@ -38,9 +38,11 @@ function PriceChip({ p }: { p: S.Price }) {
 }
 
 /** The Aesthetic / Cover Club picker: slot tabs, swatch grid, tap to preview, confirm to place. */
-function StudioSheet({ owner, slots, look, swatchPrefix, onPreview, footer }: {
+export function StudioSheet({ owner, slots, look, swatchPrefix, onPreview, footer, allFree = false }: {
   owner: 'room' | Guy; slots: StudioSlot[]; look: string; swatchPrefix: string;
   onPreview: (look: string | null) => void; footer?: React.ReactNode;
+  /** The story's move-in design: every piece is on the house. */
+  allFree?: boolean;
 }) {
   const save = useGame((s) => s.save);
   const placePiece = useGame((s) => s.placePiece);
@@ -50,12 +52,13 @@ function StudioSheet({ owner, slots, look, swatchPrefix, onPreview, footer }: {
   const slot = slots[slotIdx];
   useEffect(() => { onPreview(sel ? S.withPiece(look, slotIdx, sel) : null); }, [sel, slotIdx, look]); // eslint-disable-line react-hooks/exhaustive-deps
   const opt = sel ? slot.options.find((o) => o.id === sel)! : null;
-  const price = opt ? S.priceOf(save, owner, slot, opt) : null;
-  const firstFree = owner === 'room' && !save.safehouse.freeDesignUsed;
+  const priceFor = (o: typeof slot.options[number]) => (allFree ? { credits: 0, soul: 0, free: true } : S.priceOf(save, owner, slot, o));
+  const price = opt ? priceFor(opt) : null;
+  const firstFree = !allFree && owner === 'room' && !save.safehouse.freeDesignUsed;
 
   const confirm = () => {
     if (!opt) return;
-    if (!placePiece(owner, slotIdx, opt.id)) return;
+    if (!placePiece(owner, slotIdx, opt.id, allFree)) return;
     audio.tap();
     setSel(null);
     // Move on to the next empty slot, like the room / outfit is being built up piece by piece.
@@ -78,10 +81,11 @@ function StudioSheet({ owner, slots, look, swatchPrefix, onPreview, footer }: {
         })}
       </div>
       {firstFree && <p className="studio-note">Your first change is on the house.</p>}
+      {allFree && <p className="studio-note">Moving in: every piece is on the house.</p>}
       <div className="swatches">
         {slot.options.map((o) => {
           const on = look[slotIdx] === o.id;
-          const p = S.priceOf(save, owner, slot, o);
+          const p = priceFor(o);
           const owned = (owner === 'room' ? save.safehouse.designOwned : save.safehouse.fashionOwned).includes(S.pieceKey(owner, slot, o));
           return (
             <button key={o.id} className={`swatch ${on ? 'on' : ''} ${sel === o.id ? 'sel' : ''}`} onClick={() => { audio.tap(); setSel(on ? null : o.id); }}>

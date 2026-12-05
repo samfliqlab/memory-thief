@@ -2,7 +2,7 @@
 
 Exported from the game content. Edit any text in place and send the file back: the IDs in [brackets] tell me where each line lives. Italic notes in _(brackets)_ are game effects, not text.
 
-Speakers: **Nia** = what she says, **Nia (thinking)** = her inner voice, **Narration** = scene text.
+Speakers: **Nia** = what she says, **Your thoughts** = Nia's inner voice (tagged "Your thoughts..." in game), **Narration** = scene text.
 
 ## Prologue
 
@@ -17,73 +17,70 @@ _(Then the pilot plays, then Mission 1.)_
 
 ## The Brooklyn Bank [m1]
 
-**Card:** Find out how Blackhood got in.
-**Briefing, where:** The Brooklyn Memory Bank · the morning after the raid
-- Last night Blackhood's crew raided Manhattan and stole the Collective Memory. In 46 hours the city starts to forget.
-- Overnight, more memory banks were broken into. Brooklyn's was one of them, but the keeper swears nothing was taken.
-- You and your partner Brett are Memory Guards. Dispatch has sent you to find out how the thieves got in.
-**Case progress after:** Brooklyn Bank breached. Memory residue stolen by a witch who deals Crude. Lead: Naird the Eye, the Bronx.
-**Memory hint:** Brett's case. The Collective Memory was stolen on your watch, and now Brooklyn's bank has been hit. What you choose shapes how close Brett feels to you.
+**Card:** Investigate the Brooklyn break-in.
+**Briefing, where:** The Brooklyn Memory Bank · the morning after Manhattan's Collective Memory was stolen
+- Last night, Blackhood's crew raided the Manhattan Memory Bank and stole the Collective Memory you work to protect. In 46 hours, the city will forget.
+- Overnight, more memory banks were broken into, but no other Collective Memories were taken.
+- You and Brett have been dispatched to speak with the Keeper of the Brooklyn Bank and get to the bottom of the break-in.
+**Case progress after:** Brooklyn's bank was breached. The Collective Memory is intact, but the residue was stolen by a witch who deals Crude. Lead: Naird the Eye, the Bronx.
+**Memory hint:** Manhattan's Collective Memory was stolen on your watch. Now Brooklyn's bank has been hit, but its Collective Memory survived. Grow closer to Brett and save your city's memory.
 
 ### City Hall, midnight [m1.s0] · story
-_Memory hint: Your Dad, the Mayor. The Collective Memory was stolen on your watch, and now Brooklyn's memory bank has been hit too._
+_Memory hint: You're talking to your dad, the Mayor. The Collective Memory was stolen last night, on your watch, and now Brooklyn's memory bank has been hit too._
 
 - _[image M1.00]_
-- **Nia (thinking):** City Hall. Midnight. Dad hasn't slept. Neither have I.
+- **Your thoughts:** I can always tell when Dad hasn't slept. Usually because I haven't either.
 - **Your Dad (Allan):** Don't sit. You won't be here long.
 - **Your Dad (Allan):** Tonight, on your watch, Blackhood's crew walked out of Manhattan with the Collective Memory.
-- **Your Dad (Allan):** Without it, in less than two days this city forgets. Who loves whom. Who owes whom. Why we stopped killing each other.
-- **Your Dad (Allan):** And they're not finished. More memory banks were hit tonight. Brooklyn's, an hour ago.
-- **Your Dad (Allan):** The keeper swears nothing was taken. I want to know how they got in, and I want to know before the papers do.
-- **Your Dad (Allan):** First light, you and the elf go to Brooklyn. Don't make me regret keeping you on.
-- **Nia (thinking):** He doesn't say good luck. He never has.
-- **Nia (thinking):** And he doesn't know the rest. Since the Memory was taken, I remember things I shouldn't. About Brett. About us.
+- **Your Dad (Allan):** In less than two days, this city's memory will begin to unravel. Soulmates will sever. Races will riot. The Great War will begin again.
+- **Your Dad (Allan):** But that's not the worst part. More memory banks were hit tonight. In Brooklyn, nothing was taken.
+- **Your Dad (Allan):** The Keeper swears the Collective Memory there is intact. So I want to know what Blackhood wanted. Why was he there? Where is he hitting next?
+- **Your Dad (Allan):** You and your elf friend will go to Brooklyn and report back. Don't embarrass me more than you already have.
+- **Your thoughts:** He's never been proud of me. And why should he be? I'm the first Mateless in our family since the Threading. I'm a humiliation.
+- **Your thoughts:** But since Blackhood stole the Memory, I remember things I shouldn't. About Brett. And about... other men. Things no Mateless should remember.
 
 ### Morning after [m1.s1] · phone
-_Memory hint: The morning after the raid. Dispatch has sent you to Brooklyn. Brett is waiting outside with coffee._
+_Memory hint: Dispatch has sent you to the Brooklyn Memory Bank with your Memory Guard partner, Brett. Lately you've had memories of him that make you think he could once have been your soulmate._
 
 - _(Lock screen 7:02 AM, 46:00:00 left)_
-- Text, **Dispatch:** Ewing, Bravetongue. Reports overnight: more memory banks broken into across the city.
-- Text, **Dispatch:** The collective memory itself has not been taken. Go to Brooklyn and speak to the keeper.
-- Text, **Brett:** You up? I brought coffee. It's cold. I'm outside.
-- Text, **Brett:** Also you talked in your sleep. A lot.
+- Text, **Dispatch:** The Keeper is waiting for you inside Brooklyn's Memory Bank. Figure out why the Collective Memory wasn't taken.
+- Text, **Dispatch:** This could be the key to Blackhood's identity and to recovering the Collective Memory.
+- Text, **Brett:** Just got off the F at Queensbridge. I've got coffee.
+- Text, **Brett:** You feeling any better after last night? What was all that about memory hunting?
 - **Choice** [m1.c1]
-  - **a.** “What did I say?”  _(Brett +2)_
-    - **Brett:** A name. Not mine. Get dressed.
-  - **b.** “Cold coffee is a crime, Bravetongue.”  _(Brett +3)_
-    - **Brett:** Then arrest me. After work.
-  - **c.** “Coming.”  _(Brett +1)_
-    - **Brett:** Efficient. Terrifying.
+  - **a.** “I have memories I don't think I should have, Bretty. I'm not sure what's real anymore.”  _(Brett +2)_
+    - **Brett:** Oh. Okay. Well, soulmate or not, I'm always here for you, Nia.
+  - **b.** “Just forget it. I was upset.”  _(Brett +1)_
+    - **Brett:** Okay. Consider it forgotten.
 
 ### Ext. Brooklyn Bank, day [m1.s2] · story
 _Memory hint: Twelve hours ago you remembered being with Brett. He doesn't remember any of it. Be careful what you give away._
 
 - _[image M1.01]_
-- **Nia (thinking):** Twelve hours ago I remembered kissing him. He doesn't remember anything.
+- **Your thoughts:** Last night, when Blackhood stole the Collective, it was like a shard of memory broke away and pierced my mind. I remembered kissing Brett.
 - **Brett:** You're staring. Do I have foam on my face?
 - **Choice** [m1.c2]
-  - **a.** “No. Just checking you're real.”  _(Brett +3, sets honest)_
+  - **a.** “Sorry. I just zoned out.”  _(Brett +3, sets honest)_
+    - **Narration:** He doesn't quite believe you, but he lets it go and leads the way into the Memory Bank.
   - **b.** “Yes. Left side.”  _(Brett +2)_
-    - **Narration:** He wipes the wrong side.
+    - **Narration:** He wipes the wrong side, going pink as you lead the way into the Memory Bank.
 
 ### Int. Brooklyn Bank, vault [m1.s3] · story
-_Memory hint: Crude is a witch's elixir. One glass and, for an hour, you feel what the Mated feel. It's legal, but nobody admits to drinking it. You do. Brett doesn't know._
+_Memory hint: Crude is a witch's elixir. One glass and, for an hour, you feel what the Mated feel. All the Mateless drink this illegal tonic, but nobody admits it. You'd die of embarrassment if Brett knew you were hooked._
 
 - _[image M1.02]_
-- **Keeper:** Nothing taken. Nothing! Well. Almost nothing.
+- **Keeper:** The Collective is intact. It's only the residue.
 - _[image M1.03]_
 - **Narration:** He points to a sealed drain under the orb. A crust of glittering residue rings it.
-- **Keeper:** Run-off. Old memories, the ones nobody needs. We drain it weekly. Last Tuesday, the drain was empty before we got to it.
-- **Brett:** Somebody stole memory waste?
-- **Nia (thinking):** I know what memory residue is for. It's the base of Crude.
-- **Nia (thinking):** Crude is a witch's elixir. One glass and, for an hour, you feel what the Mated feel. Like someone out there was made for you.
-- **Nia (thinking):** It's not illegal. It's just not something you admit to. The Mateless drink it in back rooms and never talk about it.
-- **Nia (thinking):** I've been drinking it for two years. Brett doesn't know.
+- **Keeper:** It's run-off from the Collective. Old memories of the dead, or moments best left forgotten. We drain it weekly. Today, the drain was empty when we arrived.
+- **Brett:** Somebody stole memory residue? What for?
+- **Your thoughts:** I know what memory residue is for. It's the base of Crude, the illegal elixir that gives the Mateless a taste of the Collective Memory.
+- **Your thoughts:** But who would steal it?
 
 ### Investigation [m1.s4] · phone
-_Memory hint: Open every clue. Each one lands in your case notes. When you've seen all three, the answer will come to you._
+_Memory hint: Open every clue. Each one is saved to your case notes instantly._
 
-- **Evidence:** Three clues. Inspect them in any order. [m1.e1]
+- **Evidence:** The thief left clues. Inspect them carefully. [m1.e1]
   - Clue: **Vault log** [clue vault_log]
       - `TUE 02:58  Night patrol, all clear`
       - `TUE 03:13  VAULT LOCK OPENED`
@@ -92,132 +89,145 @@ _Memory hint: Open every clue. Each one lands in your case notes. When you've se
       - `TUE 09:00  Drain service: drain found EMPTY`
       - Case note: Lock opened at 3:13 AM Tuesday. No key used.
   - Clue: **Drain photo** [clue drain_photo]
-      - Case note: Purple scorch marks on the brass. Witch magic.
+      - Case note: Purple scorch marks on the brass. An unmistakable sign of witch magic.
   - Clue: **Police radio** [clue police_radio]
-      - Transcript: All units, Brooklyn. Motorcycle, no plates, heading for the Bronx.
+      - Transcript: All units, Brooklyn. I've got a motorcycle leaving the Memory Bank, no plates, heading for the Bronx.
       - Case note: Motorcycle, no plates, heading for the Bronx.
 
 ### Ext. Brooklyn Bank, steps [m1.s5] · story
-_Memory hint: You know who it is. The real question is how much you tell Brett. Naming Naird means admitting how you know him._
+_Memory hint: You have a sinking feeling you know who took the residue. The real question is how much you tell Brett. Do you risk the truth about your addiction to Crude?_
 
 - _[image M1.04]_
-- **Nia (thinking):** Witch magic on the drain. A motorcycle with no plates, heading for the Bronx. Residue taken at 3 AM, with no key.
-- **Nia (thinking):** Only one witch in the Bronx rides like that. Only one buys residue by the drain-load.
-- **Nia (thinking):** Naird. The man who pours my Crude.
-- **Brett:** You've gone quiet. That's your 'I know something' face. Who took it?
+- **Your thoughts:** Witch magic on the drain. A motorcycle with no plates, heading for the Bronx. Residue taken at 3 AM, with no key.
+- **Your thoughts:** Only one witch in the Bronx rides like that. Only one would have the guts to steal that much residue. Somebody who trades in it.
+- **Your thoughts:** Naird the Eye. The dealer who sells me my Crude.
+- **Your thoughts:** I can't tell Bretty I know him. He'd know I'm hooked on the stuff. It's humiliating.
+- **Brett:** You've gone quiet. I know you. That's your overthinking face. Do you know who took the residue?
 - **Choice** [m1.c3]: What do you tell Brett?
-  - **a.** “A Crude dealer. Naird the Eye, in the Bronx.”  _(Brett +3, +100 credits)_
-    - **Brett:** Naird the Eye. That's a very specific name for a Guard who's never been to the Bronx.
+  - **a.** “I don't know. I think he's a Crude dealer, a witch from the Bronx.”  _(Brett +3, +100 credits)_
+    - **Brett:** Naird the Eye? How do you know him?
     - **Choice** [m1.c4]
-      - **a.** “I've... bought from him.”  _(Brett +2, sets told_brett)_
-        - **Brett:** Okay. Doesn't change anything.
-        - **Nia (thinking):** He says it fast. Like he decided before I finished the sentence.
-      - **b.** “Everyone in the Guard knows his name.”  _(sets hid_naird)_
-        - **Brett:** Sure. Everyone.
-  - **b.** “Someone with witch magic. Somewhere in the Bronx.”  _(sets hid_naird)_
-    - **Brett:** That narrows it to forty thousand witches. Three of them deal Crude. One is Naird the Eye.
-    - **Nia (thinking):** He says the name like it's nothing. I keep my face very still.
-- **Brett:** Either way, I can't go in there. Witch bars don't let elves past the door. Old war stuff.
-- **Nia (thinking):** Then I'll go alone.
+      - **a.** “I've... Um. You don't need to know.”  _(Brett +-1)_
+        - **Brett:** Okay. You don't have to tell me anything you don't want to.
+        - **Your thoughts:** I can see it in his eyes. He knows I'm not telling him the whole truth, and it hurts him.
+      - **b.** “I volunteer at the Crudehead camps. They talk about him a lot.”  _(Brett +4)_
+        - **Brett:** You're so open-minded, Nia. It's what I love about you.
+  - **b.** “Someone with witch magic. Somewhere in the Bronx.”
+    - **Brett:** My thoughts exactly. Which means you know who it is.
+    - **Brett:** Naird the Eye. The biggest Crude dealer in New York.
+    - **Your thoughts:** He says the name like it's nothing. It's all I can do to keep my face still.
+- **Nia:** We need to talk to him. He owns that speakeasy, The Underworld.
+- **Brett:** I can't go to that place. A witch like him won't let an elf past the door. Some grudges even the Threading can't fix.
+- **Your thoughts:** Then I'll go meet him. Alone.
 
 ### Memory surge [m1.s6] · story
 
 - _(memory surge: Brett)_
 - _[image M1.04]_
-- **Brett:** You went somewhere just now.
-- **Nia:** I'm here.
-- **Nia (thinking):** I'm not.
+- **Brett:** You went somewhere just now. Just like last night.
+- **Nia:** No. I'm fine. All good. I'm here.
+- **Your thoughts:** I'm not.
 - _(end)_
 
 ## The Underworld [m2]
 
-**Card:** Confront Naird about the Brooklyn theft.
-**Briefing, where:** The Underworld, a witch speakeasy in the Bronx · tonight
+**Card:** Confront Naird about the Brooklyn heist.
+**Briefing, where:** The Underworld, Naird's illegal speakeasy in the Bronx · tonight
 - The clues from Brooklyn point to Naird the Eye, the witch who runs the Crude trade in the Bronx.
-- He's also the man you've been buying your Crude from for two years.
-- Witch bars don't let elves in, so Brett waits outside. You go in alone to find out what Naird knows.
-**Case progress after:** Naird didn't steal the residue, but he knows who bought it. New lead: ask Dad what the Guard really protects.
-**Memory hint:** Naird's thread. You go into the Underworld alone. He knows more than he says. Read him carefully.
+- He's also the man who's been selling you Crude for years. It's the only thing that makes you feel normal anymore.
+- Witch bars don't let elves in, so Brett is your backup from afar. He has no clue about your history with Naird. You go in alone to speak to the dangerous witch.
+**Case progress after:** Naird may not have stolen the residue, but he sure knows who did. And he thinks your father is hiding something.
+**Memory hint:** You have to meet Crude dealer Naird alone, because a witch would never let an elf like Brett into his speakeasy. The Eye knows more than he says. Figure out what.
 
 ### Going alone [m2.s1] · phone
-_Memory hint: Brett can't follow you into a witch bar. Elves and witches have been feuding since the war._
+_Memory hint: Elves and witches still don't trust each other, a century after the War ended. Naird knows you, so you figure you can convince him to admit to the theft._
 
 - _(Lock screen 9:40 PM, 34:20:00 left)_
 - Text, **Brett:** Text me every 20 minutes. I'm parked two blocks away.
-- Text, **Brett:** If you don't, I'm coming in. Witch rules or not.
+- Text, **Brett:** If I don't hear from you, I'm coming in. Witch rules be damned.
 - **Choice** [m2.c1]
   - **a.** “Deal.”  _(Brett +1)_
   - **b.** “You'd start a war for me?”  _(Brett +2)_
-    - **Brett:** Small one. Tasteful.
-- Text, **Unknown:** Back door. Knock twice. Don't bring the elf.
-- **Nia (thinking):** He already knows I'm coming.
+    - **Brett:** Just a small one. Tasteful.
+- Text, **Unknown:** Gutsy, coming to this part of town, Memory Guard.
+- Text, **Unknown:** Come around back.
+- **Choice** [m2.c1b]
+  - **a.** “How did you know I was coming?”
+    - **Unknown:** The Eye knows everything.
+  - **b.** “I'm on my way.”
 
 ### Int. Underworld Bar, hallway [m2.s2] · story
-_Memory hint: The Underworld is Naird's speakeasy. Crude is served here like whisky. Elves are not welcome._
+_Memory hint: The Underworld is the most dangerous Crude speakeasy in the Bronx. Crude flows here like whisky. So does blood. Be very careful if you want to get out alive._
 
 - _[image M2.01]_
-- **Narration:** A bouncer the size of a door sniffs the air.
+- **Narration:** A bouncer the size of the Chrysler Building towers by the door. He sniffs the air as you approach, and his eyes flash.
 - **Bouncer:** You smell like elf.
 - **Choice** [m2.c2]
-  - **a.** “I work with one.”
-    - **Bouncer:** Then work somewhere else.
-    - **Narration:** He lets you in anyway. Amused.
+  - **a.** “My partner's an elf.”
+    - **Bouncer:** Disgusting.
+    - **Narration:** He lets you into the speakeasy anyway, though he looks like he'd rather slit your throat.
   - **b.** “I'm here for Naird.”
     - **Bouncer:** Everybody is.
+    - **Narration:** He stands aside, his suspicious gaze never leaving your back as you enter the speakeasy.
 
 ### Int. Underworld Bar, main room [m2.s3] · story
-_Memory hint: Naird runs the Crude trade in the Bronx. He flirts as easily as he lies. Watch what he doesn't say._
+_Memory hint: Naird runs the Crude trade in the Bronx. He flirts as easily as he lies. Watch what he doesn't say, and watch your back._
 
 - _[image M2.02]_
-- **Naird:** Memory Guard. In my bar. Without a warrant. That's either brave or lonely.
+- **Naird:** Usually you come in here incognito, Officer Ewing. A uniformed Memory Guard in my speakeasy makes people uneasy, and that's bad for business. So you're either very brave or very reckless.
 - _[image M2.03]_
-- **Naird:** Which is it, sweetheart?
+- **Naird:** So which is it, sweetheart?
 - **Choice** [m2.c3]
-  - **a.** “Neither. Somebody robbed the Brooklyn Bank.”  _(Naird +1)_
+  - **a.** “Neither. I'm curious. Somebody robbed the Brooklyn Bank last night, and this case has your fingerprints all over it.”  _(Naird +1)_
     - **Naird:** Straight to business. I'm wounded.
-  - **b.** “Bit of both.”  _(Naird +3, sets flirt_naird)_
-    - **Naird:** Honest. Sit down before I like you.
-  - **c.** “Don't call me that.”  _(Naird +2)_
+  - **b.** “Maybe a bit of both.”  _(Naird +3, sets flirt_naird)_
+    - **Naird:** I forgot how funny you are when you're not drinking away your shame, Ewing.
+  - **c.** “Don't call me sweetheart.”  _(Naird +2)_
     - **Naird:** You never minded before.
-    - **Nia (thinking):** Before?
+- **Naird:** Listen, I'll play your game, Memory Cop. But I know you don't really think I stole that residue. I'm careful, not reckless.
+- **Naird:** What makes you think I'd be desperate enough to swipe residue from Brooklyn?
 
 ### Questioning [m2.s4] · story
-_Memory hint: Show him the evidence in any order you like and watch how he reacts to each. Then make your read. The right read earns you soul._
+_Memory hint: You're starting to doubt your evidence. Show him what you found in Brooklyn and watch how he reacts to each piece. Then make your read. The right read earns you soul._
 
 - _[image M2.03]_
-- **Nia (thinking):** I lay it all out on the table between us. Everything from Brooklyn.
+- **Your thoughts:** Somehow, I think honesty is the best policy right now. So I lay it all out on the table between us. Everything from Brooklyn.
 - **Show in any order** [m2.p1]: What do you show him?
   - **drain_photo.** “The drain photo”
     - **Show Naird:**
       - Clue: **Drain photo** [clue drain_photo]
-    - **Naird:** That's witch fire. So is every candle in the Bronx.
+    - **Naird:** That's Cursed Fire, not Witch Fire. It's a classic trick the elves use to frame us.
   - **police_radio.** “The police radio clip”
     - **Show Naird:**
       - Clue: **Police radio clip** [clue police_radio]
           - Transcript: All units, Brooklyn. Motorcycle, no plates, heading for the Bronx.
-    - **Naird:** Lots of bikes in the Bronx. Mine's prettier.
+    - **Naird:** Cute that you remember I ride a black devil. But good luck proving anything with that.
   - **vault_log.** “The vault log”
     - **Show Naird:**
       - Clue: **Vault log (3:13 AM)** [clue vault_log]
           - `TUE 03:13  VAULT LOCK OPENED`
           - `TUE 03:13  Key used: NONE`
     - **Narration:** He goes quiet.
-    - **Naird:** Tuesday at three I was here. Ask anyone. Ask the bouncer, he hates me.
+    - **Naird:** I was here all night. Ask anyone.
 - **Choice** [m2.c4]: Your read on Naird
-  - **a.** “You didn't steal it. But you know who bought it.”  _(Naird +3, +20 soul)_
+  - **a.** “So let's say I believe you. You must know who stole the residue. Nothing happens in this borough without you knowing.”  _(Naird +3, +20 soul)_
+    - **Naird:** If I did know, what makes you think I'd tell you?
   - **b.** “You're lying.”  _(Naird +1)_
-    - **Naird:** Often. Not now.
+    - **Naird:** Often. But not tonight.
+    - **Naird:** I might know who you're looking for, though. Question is, is it worth my time?
 
 ### The elixir [m2.s5] · story
-_Memory hint: Crude can shake memories loose. Drinking it here is a risk. So is refusing him._
+_Memory hint: Crude can shake memories loose. Drinking it here is a risk. Then again, so is refusing him._
 
 - _[image M2.04]_
-- **Naird:** On the house. You look like a girl who's been remembering things.
-- **Nia (thinking):** How does he know that?
+- **Nia:** So what can I do to make you tell me what you know?
+- **Naird:** You can start by having a drink with me. You look like a girl who's ready to remember.
+- **Your thoughts:** That look on his face... He knows something he's not telling me. How do I get him to talk?
 - **Choice** [m2.c5]
   - **a.** “Drink it.”  _(Naird +2, sets drank_crude)_
+    - **Naird:** There's my girl. Remember for me.
   - **b.** “Push it back.”  _(Naird +1)_
-    - **Naird:** Smart.
+    - **Naird:** Smart girl. I'll start.
     - **Narration:** He drinks it himself. His fingers brush yours on the glass.
 
 ### Memory surge [m2.s6] · story
@@ -228,15 +238,16 @@ _Memory hint: Crude can shake memories loose. Drinking it here is a risk. So is 
 _Memory hint: Naird has given you a lead. It points at your Dad._
 
 - _[image M2.05]_
-- **Naird:** You saw something. Don't tell me what.
-- **Naird:** Here's free advice, Guard. Before you chase thieves, ask your daddy what you're really guarding.
+- **Naird:** You saw something, didn't you?
+- **Naird:** It's okay. You don't have to tell me what. Just like I don't have to tell you who took your residue.
+- **Naird:** But here's some free advice. Before you go chasing ghosts, ask your daddy what you're really guarding.
 - **Choice** [m2.c6]
   - **a.** “What do you know about my dad?”
     - **Naird:** Enough to stay alive.
     - **Narration:** He stands. Conversation over.
-  - **b.** “Why are you helping me?”  _(Naird +3)_
-    - **Naird:** I'm not. Go home, Nia.
-    - **Nia (thinking):** He's never used my name before. Has he?
+  - **b.** “Stop trying to get in my head.”  _(Naird +-2)_
+    - **Naird:** I'm not. I'm trying to help you. Go home, Nia.
+    - **Your thoughts:** He's never used my name before. Has he?
 - Notification, **Brett:** That was 22 minutes. I'm coming in.
   - **Nia replies:** Don't. I'm out.
 - Case note: New lead: Ask Dad.
@@ -245,53 +256,50 @@ _Memory hint: Naird has given you a lead. It points at your Dad._
 
 ## Go Rogue [m3]
 
-**Card:** Ask your Dad, then find the Blackhood expert.
-**Briefing, where:** City Hall, then Columbia University · the next day
-- Naird told you to ask your Dad what the Memory Guard really protects. Your Dad is Mayor Allan Ewing.
-- He gave you 48 hours to bring the Memory back. He won't like being questioned.
-- If the Guard won't help, you'll find someone who will: Callum Ortega, the city's leading expert on Blackhood.
-**Case progress after:** Off the case. Callum Ortega, the Blackhood expert, agreed to help. His handwriting matches the note.
-**Memory hint:** Callum's thread. Your Dad takes you off the case, so you go around him. Find the man who knows Blackhood best.
+**Card:** Talk to your dad.
+**Briefing, where:** City Hall · the next day
+- Naird was a dead end, but he said something about your dad that you can't get out of your head. Now you've been called to his office.
+- Your 48 hours are half up, and you're going to grill him about the secrets he's been keeping from you. He won't like that.
+**Case progress after:** You're off the case, but Blackhood expert Callum Ortega has agreed to help through unofficial channels.
+**Memory hint:** Your dad takes you off the case, so you decide to go around him. You need to find the man who knows Blackhood best.
 
 ### Int. Mayor's office, day [m3.s1] · story
-_Memory hint: Your Dad is the Mayor. He runs the city, and he never forgave you for being Mateless._
+_Memory hint: Your dad, the Mayor of New York, runs the city, and he never forgave you for being Mateless. Now you've been told he's hiding something from you, and you have to pull the truth out of him._
 
 - _(countdown 22:00:00)_
 - _[image M3.01]_
-- **Your Dad (Allan):** Brooklyn. A drain. That is your progress?
+- **Your Dad (Allan):** Stolen residue? That's all you have for me? This city is going to hell in 22 hours, daughter!
 - **Choice** [m3.c1]
-  - **a.** “A witch named Naird knows who bought the residue.”
+  - **a.** “A witch named Naird knows who stole the residue, but I need to build trust with him.”
     - **Your Dad (Allan):** You went into a witch bar. Alone.
-  - **b.** “Dad, what does the Guard actually protect?”  _(sets asked_father)_
-    - **Narration:** He goes still.
-    - **Your Dad (Allan):** Peace. As you were taught.
+  - **b.** “Dad, what is the Memory Guard actually meant to protect?”  _(sets asked_father)_
+    - **Narration:** His face goes cold.
+    - **Your Dad (Allan):** Peace. As you were taught. You do still believe that, don't you?
 - _[image M3.02]_
-- **Your Dad (Allan):** You were given one task because it was the only task you could not ruin. A Mateless girl and an elf who confuses honor with usefulness.
-- **Your Dad (Allan):** You are off the case. Both of you.
-- **Brett:** Sir...
-- **Your Dad (Allan):** The Guard has a flat on Riverside. You will stay there until this is over. That is not a request, daughter.
+- **Your Dad (Allan):** When you failed to find your soulmate, you were given the one task that could bring your life meaning. But maybe you're just a stupid Mateless girl hooked on Crude.
+- **Your Dad (Allan):** You are off the case. You and your elf boy toy.
+- **Your Dad (Allan):** From now on, you will have no contact with him or the case. We have a flat in Alphabet City. You will stay there until this is over. That is not a request, daughter.
 - **Choice** [m3.c2]
   - **a.** “Say nothing.”
-    - **Nia (thinking):** Not here. Not in front of him.
+    - **Your thoughts:** I want to rant and scream at him. But I bite my tongue. Nothing I say can make this better... or make him love me.
   - **b.** “Yes, Mayor.”  _(Brett +2)_
-    - **Nia (thinking):** I didn't say Dad. Brett noticed.
 
-### Int. Safe house, evening [m3.s2] · story
-_Memory hint: This apartment is your safe house. Later, from the hub, you can design it room by room and invite the guys over._
+### Ext. Safe house, evening [m3.s2] · story
+_Memory hint: This apartment is your safe house. Design it to keep your spirits up while the hunt for the Memory Thief wears you down._
 
-- _[image M3.03]_
+- _[image M3.03X]_
 - _(unlocks safehouse)_
-- **Nia (thinking):** Dust sheets. Bare walls. The Guard calls it a safe house. I'm going to make it a home.
-- **Brett:** He's wrong about you.
-- **Choice** [m3.c3]
-  - **a.** “He's wrong about you too.”  _(Brett +3)_
-  - **b.** “Then help me prove it.”  _(Brett +2)_
-- **Brett:** The Guard's file on Blackhood is thin. But there's a professor at Columbia who wrote the book on him. Literally.
-- **Nia (thinking):** Callum Ortega. The man from my dream. The man in white.
+- **Your thoughts:** The safe house is nothing special. But what's worse is that I'm all alone here. No Brett. Just memories creeping in from all sides. Still, I want to make it my own. I'm not letting my dad take that away from me.
+- _(push in on the front door: M3.03X → M3.03D)_
+- _(player designs the safe house: wall, floor, sofa, all free)_
 
-### Research [m3.s3] · phone
-_Memory hint: The Guard won't chase your leads, so chase them yourself. Callum Ortega is the city's expert on Blackhood._
+### Research [m3.s3] · story
+_Memory hint: The Guard has cut you off at your father's request, so you have no choice but to go rogue with Brett and chase down Blackhood yourselves. To do that, you need an expert._
 
+- _[image the safe house as the player designed it]_
+- Text, **Brett:** So we're not actually going to stop investigating, right? Screw your dad!
+- Text, **Brett:** But if we're gonna find Blackhood, we need expert help.
+- Text, **Brett:** I found this professor at Columbia, Callum Ortega. He's an expert on Blackhood. I think you should talk to him.
 - **Evidence:** Research Callum Ortega. [m3.e1]
   - Clue: **Snap! @callum.ortega** [clue snap_callum]
       - Profile: @callum.ortega · Callum Ortega · “Professor of Memory History, Columbia. Author of Blackhood: Anatomy of a Movement.”
@@ -310,56 +318,50 @@ _Memory hint: The Guard won't chase your leads, so chase them yourself. Callum O
       - `Havemeyer Hall`
       - Case note: Callum lectures tonight at 7 PM, Havemeyer Hall.
 
-### Int. Safe house, evening [m3.s3b] · story
-_Memory hint: Brett is with you. Decide how you want to approach Callum._
-
-- **Brett:** Lecture's at seven. How do you want to play it?
-- **Choice** [m3.c4]
-  - **a.** “Go tonight with Brett.”  _(Brett +2, sets rogue_together)_
-  - **b.** “Go alone, Brett on lookout.”  _(sets rogue_alone)_
-
 ### Int. Columbia lecture hall, night [m3.s4] · story
-_Memory hint: Callum doesn't know you. You know he's your soulmate. Don't say that out loud._
+_Memory hint: You've come to one of Callum's lectures in a last-ditch effort to get answers. Callum doesn't know you, but you know him from the memories that attack you every day. Who is he to you, really?_
 
 - _[image M3.04]_
-- **Nia (thinking):** He sees me in the back row. For a second, he loses his place.
+- **Narration:** You take a seat at the back of his lecture. From the moment he walks in, he takes your breath away.
+- **Your thoughts:** He glances at me in the back row. For a second, he loses his place in his notes.
 - **Callum:** ...which is why the Unthreaded will always win the argument, even if they lose the war. Questions?
 - **Choice** [m3.c5]: Raise your hand
-  - **a.** “Where would Blackhood hide a stolen memory?”  _(Callum +2)_
-    - **Callum:** Somewhere you'd never think to look. In plain sight.
-  - **b.** “Do you think he's right?”  _(Callum +3, sets challenged_callum)_
-    - **Callum:** Come to my office and I'll tell you.
+  - **a.** “Can you think of a reason a person might have a memory that isn't theirs?”  _(Callum +2)_
+    - **Callum:** I'd take issue with the premise. What makes you think the memory isn't theirs?
+  - **b.** “Do you think he's right? Blackhood, I mean?”  _(Callum +3, sets challenged_callum)_
+    - **Callum:** Come to my office after class. We need to talk.
 
 ### Int. Callum's office [m3.s5] · story
 _Memory hint: His office is full of Blackhood. Notes, maps, photographs. He knows a lot. Maybe too much._
 
+- **Narration:** You find Callum in his office after the lecture. His gaze pierces you.
 - _[image M3.05]_
-- **Callum:** You're Memory Guard. You stand like it.
-- **Callum:** And you're off the case, or you'd have come with a badge instead of a question.
+- **Callum:** You're a Memory Guard. I can tell from the way you stand.
+- **Callum:** And you've gone rogue, or you'd have come with swagger and a badge instead of pretty eyes and a thoughtful question. What can I do for you, Ms. Ewing?
 - **Choice** [m3.c6]
-  - **a.** “I need your help.”  _(Callum +2)_
+  - **a.** “I need your help finding Blackhood.”  _(Callum +2)_
     - **Callum:** Then you have it.
   - **b.** “I think I know you.”  _(Callum +3, sets told_callum)_
-    - **Callum:** I'd remember.
+    - **Callum:** I don't think so. I'd remember you.
     - **Callum:** ...Wouldn't I?
-- **Nia (thinking):** He doesn't remember. He can't. And I can't tell him.
+- **Your thoughts:** He doesn't remember. Maybe he's right. Maybe I'm going crazy.
 
 ### Memory surge [m3.s6] · story
 
-- **Narration:** A cherry petal drifts past the office window. Wrong season.
+- **Narration:** Just then, you notice a cherry petal drift past the office window.
 - _(memory surge: Callum)_
 
 ### Cliffhanger [m3.s7] · story
 _Memory hint: The handwriting on the note looks very familiar._
 
 - _[image M3.06]_
-- **Narration:** He hands you his notes on Blackhood. You read.
+- **Narration:** You're jolted back to reality by his soft hand sliding a notebook into your palm.
+- **Callum:** These are all my notes on Blackhood.
 - _[image M3.07]_
-- **Nia (thinking):** The same slanted letters as the note from the raid. They're lying to you. Go to him.
-- **Nia (thinking):** He wrote it. Or someone with his hand did.
+- **Your thoughts:** The same slanted writing. I've seen it somewhere. But where?
 - **Callum:** Something wrong?
 - **Nia:** No. Nothing.
-- **Nia (thinking):** Everything.
+- **Your thoughts:** Everything. Somebody is lying to me.
 - _(end of Act One)_
 
 ## Safe house visits
@@ -372,7 +374,7 @@ _Memory hint: The handwriting on the note looks very familiar._
   - **Brett:** About Naird. You told me the truth on those steps. That mattered.
 - **Otherwise:**
   - **Brett:** You don't have to tell me everything. Just tell me when you're in trouble.
-- **Nia (thinking):** He sits on the arm of the sofa, like sitting properly would break the code.
+- **Your thoughts:** He sits on the arm of the sofa, like sitting properly would break the code.
 - **Choice** [sh.brett.c1]
   - **a.** “Sit properly. I won't report you.”  _(Brett +3)_
     - **Brett:** That's exactly what someone who'd report me would say.
@@ -393,13 +395,13 @@ _Memory hint: The handwriting on the note looks very familiar._
     - **Naird:** I missed you. Don't ask me since when.
   - **b.** “You should go before he sees you.”  _(Naird +1)_
     - **Naird:** Sweetheart, I've been avoiding elves for sixty years.
-- **Nia (thinking):** He leaves the way he came. A violet ember glows on the windowsill for an hour after.
+- **Your thoughts:** He leaves the way he came. A violet ember glows on the windowsill for an hour after.
 
 ### Callum visits [sh.callum]
 
 - **Callum:** I brought the rest of my notes. And a plant. It seemed rude to bring only Blackhood.
 - **Callum:** It's a cherry. Don't ask me why. I walked past six other trees.
-- **Nia (thinking):** Of course it's a cherry.
+- **Your thoughts:** Of course it's a cherry.
 - **If told_callum:**
   - **Callum:** You said you thought you knew me. I've been trying to prove you wrong all week. I can't.
 - **Otherwise:**
@@ -432,7 +434,7 @@ _Memory hint: The handwriting on the note looks very familiar._
 - After m3, **Callum:** Professor Ortega here. Brett gave me your number. Strange question: have we met before tonight? [idle.m3.callum.1]
 - After m3, **Callum:** I found a cherry petal in my notes this morning. In December. Thought you'd find that funny. [idle.m3.callum.2]
 - After m3, **Naird:** So you met the professor. Careful, sweetheart. Not everyone in white is an angel. [idle.m3.naird.1]
-- After m3, **Brett:** Riverside flat's got a good view. Not that I noticed. I was on duty. [idle.m3.brett.1]
+- After m3, **Brett:** Drove past your place in Alphabet City. Not checking on you. I was on duty. [idle.m3.brett.1]
 
 ### Side chat: he texts first [smalltalk]
 _(A new one every 3 minutes. Flavour only.)_
@@ -719,6 +721,8 @@ _(A new one every 3 minutes. Flavour only.)_
 - **notif:** A message just came in. Tap to read it.
 - **end:** The case is closed for now. Tap to see what you earned.
 - **present:** Pick what to show him next. You'll get to show him everything, in the order you choose.
+- **zoom:** Your new place. Tap to step inside.
+- **design:** Make the safe house yours: a wall, then a floor, then a sofa. Everything is free while you move in.
 
 ### By screen
 - **hub:** Your cases. Tap the glowing mission to play. The clock at the top is how long until the city forgets everything.

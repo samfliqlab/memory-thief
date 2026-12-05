@@ -1,7 +1,7 @@
 {
   "_note": "Design (safe house) and Dress (the guys). Aesthetic / Cover Club style: one image per combination, slots filled in order. Option '0' is the starting look (clay room, plain grey basics). Prices: the first design change is free, then every change costs what the option says. Fashion always costs. Images: RM.<wall><floor><sofa> and DR.<B|N|C>.<top><trousers><jacket>, digits 0-3.",
   "room": {
-    "title": "Riverside apartment",
+    "title": "Alphabet City apartment",
     "clayPrompt": "Interior of a Manhattan apartment living room, portrait composition, eye-level camera. A back wall with a tall arched window showing the city at dusk. A three-seat sofa in the centre facing the camera, a low round coffee table in front of it, an open bare floor in the foreground. Everything in the room (walls, floor, sofa, table, window frame) is untextured matte light-grey clay, like an unpainted 3D architectural model. The skyline outside is also grey clay. Soft even studio light. No people, no text, no decorations.",
     "slots": [
       { "id": "wall", "label": "Wall", "options": [

@@ -99,7 +99,7 @@ export function HubScreen() {
         <div className="tiles">
           <button className="tile" onClick={() => go('wall')}><IconShard /><span>Memory Wall</span><span className="sub">{Object.keys(save.owned).length} / 36</span></button>
           <button className={`tile ${save.unlocked.safehouse ? '' : 'locked'}`} onClick={() => save.unlocked.safehouse ? go('safehouse') : useGame.getState().toast('Unlocks during Mission 3')}>
-            {save.unlocked.safehouse ? <IconHouse /> : <IconLock />}<span>Safe House</span><span className="sub">{save.unlocked.safehouse ? 'Riverside' : 'Mission 3'}</span></button>
+            {save.unlocked.safehouse ? <IconHouse /> : <IconLock />}<span>Safe House</span><span className="sub">{save.unlocked.safehouse ? 'Alphabet City' : 'Mission 3'}</span></button>
           <button className="tile" onClick={() => { useGame.setState({ screen: 'phone', phoneApp: null }); }}>
             <IconPhone /><span>Phone</span><span className="sub">Messages</span>{unread > 0 && <span className="badge">{unread}</span>}</button>
           <button className={`tile ${save.unlocked.speakeasy ? '' : 'locked'}`} onClick={() => save.unlocked.speakeasy ? go('speakeasy') : useGame.getState().toast('Unlocks after Mission 2')}>

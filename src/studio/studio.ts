@@ -32,14 +32,15 @@ export function priceOf(save: Save, owner: 'room' | Guy, slot: StudioSlot, opt: 
 export type PlaceResult = { ok: true; save: Save; price: Price } | { ok: false; short: 'credits' | 'soul' };
 
 /** Put a piece in place, paying for it if needed. Pure. */
-export function place(save: Save, owner: 'room' | Guy, slots: StudioSlot[], i: number, optId: string): PlaceResult {
+/** `free`: the story's move-in design, where every piece is on the house. */
+export function place(save: Save, owner: 'room' | Guy, slots: StudioSlot[], i: number, optId: string, free = false): PlaceResult {
   const slot = slots[i];
   const opt = slot.options.find((o) => o.id === optId);
   if (!opt) throw new Error(`no option ${optId} in ${slot.id}`);
   const sh = save.safehouse;
   const look = owner === 'room' ? sh.design : (sh.dress[owner] ?? CLAY);
   if (!slotOpen(look, i)) throw new Error(`fill the slots before ${slot.id} first`);
-  const price = priceOf(save, owner, slot, opt);
+  const price = free ? { credits: 0, soul: 0, free: true } : priceOf(save, owner, slot, opt);
   if (save.wallet.credits < price.credits) return { ok: false, short: 'credits' };
   if (save.wallet.soul < price.soul) return { ok: false, short: 'soul' };
   const key = pieceKey(owner, slot, opt);

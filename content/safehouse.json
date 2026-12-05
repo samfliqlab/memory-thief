@@ -1,5 +1,5 @@
 {
-  "room": { "title": "Riverside flat, main room", "baseShot": "M3.03" },
+  "room": { "title": "Alphabet City flat, main room", "baseShot": "M3.03" },
   "invites": {
     "brett": {
       "id": "sh.brett", "title": "Brett comes over", "placeholder": true,

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { characters, missionById, config, studio, phoneName } from '../content';
-import { dressShot, CLAY } from '../studio/studio';
+import { dressShot, roomShot, CLAY } from '../studio/studio';
+import { Stage, StudioSheet } from './SafeHouse';
 import type { Clue, Guy } from '../content/schema';
 import { useGame } from '../state/store';
 import type { ChatMsg } from '../state/save';
@@ -59,9 +60,12 @@ function StoryScene() {
   const save = useGame((s) => s.save);
   const step = R.currentStep(save)!;
   const { next, choose, pickImage } = useGame.getState();
-  const bg = save.run!.bg ?? inviteBg(save.run!.scriptId);
+  const rawBg = save.run!.bg ?? inviteBg(save.run!.scriptId);
+  const bg = rawBg === '@room' ? roomShot(save.safehouse.design) : rawBg;
   const showCountdown = save.run!.scriptId === 'm3' && save.run!.sceneIdx === 0 && save.run!.pc < 4;
   let panel = null;
+  if (step.kind === 'zoom') return <ZoomIn key={save.run!.lastStep} from={step.shot} to={step.to} x={step.x} y={step.y} onDone={next} />;
+  if (step.kind === 'design') return <MoveInDesign onDone={next} />;
   if (step.kind === 'line') panel = <DialogueBox key={save.run!.lastStep} who={step.who} text={step.text} onNext={next} />;
   else if (step.kind === 'choice' || step.kind === 'deduction' || step.kind === 'present') panel = (
     <div className="dialogue-wrap"><ChoiceList key={save.run!.lastStep} prompt={step.prompt} options={step.options} disabled={save.run!.tried[step.id]} used={step.kind === 'present'} onPick={choose} /></div>
@@ -76,6 +80,39 @@ function StoryScene() {
       {showCountdown && <div style={{ position: 'absolute', top: 'calc(60px + var(--safe-top))', left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 4 }}><Countdown value={save.countdown} chip /></div>}
       {panel}
     </>
+  );
+}
+
+/** Push in on a point of the shot (the front door), cut to the close-up as it opens, then fade through to the next step. Tap skips. */
+function ZoomIn({ from, to, x, y, onDone }: { from: string; to: string; x: number; y: number; onDone: () => void }) {
+  const [phase, setPhase] = useState<'push' | 'door' | 'out'>('push');
+  const done = useRef(false);
+  const finish = () => { if (!done.current) { done.current = true; onDone(); } };
+  useEffect(() => {
+    const t = [setTimeout(() => setPhase('door'), 1900), setTimeout(() => setPhase('out'), 3600), setTimeout(finish, 4300)];
+    return () => t.forEach(clearTimeout);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <div className={`zoom-in ${phase}`} onClick={finish} role="button" aria-label="Go inside">
+      <div className="zoom-a" style={{ transformOrigin: `${x * 100}% ${y * 100}%` }}><Shot code={from} /></div>
+      <div className="zoom-b"><Shot code={to} /></div>
+    </div>
+  );
+}
+
+/** The safe house move-in: design the room (all free) before the story carries on. */
+function MoveInDesign({ onDone }: { onDone: () => void }) {
+  const design = useGame((s) => s.save.safehouse.design);
+  const [preview, setPreview] = useState<string | null>(null);
+  const complete = !design.includes('0');
+  useEffect(() => { useGame.setState({ sub: 'design' }); return () => useGame.setState({ sub: null }); }, []);
+  return (
+    <div className="studio-screen editing move-in">
+      <Stage code={roomShot(preview ?? design)} />
+      <div className="move-in-title"><h2>Make it yours</h2><p>Pick a wall, a floor and a sofa.</p></div>
+      <StudioSheet owner="room" slots={studio.room.slots} look={design} swatchPrefix="R" onPreview={setPreview} allFree
+        footer={<button className="btn btn-primary btn-block" disabled={!complete} onClick={() => { audio.tap(); onDone(); }}>{complete ? 'Move in' : `${3 - design.replace(/0/g, '').length} more to go`}</button>} />
+    </div>
   );
 }
 
@@ -223,7 +260,7 @@ function ChatLog({ filter }: { filter?: string }) {
     <>
       <div className="chat" onClick={tap}>
         {shown.map((m, i) => {
-          if (m.kind === 'system' || m.kind === 'inner') return <div key={i} className={`sys ${m.kind}`}>{m.text}</div>;
+          if (m.kind === 'system' || m.kind === 'inner') return <div key={i} className={`sys ${m.kind}`}>{m.kind === 'inner' && <span className="thoughts-tag">Your thoughts...</span>}{m.text}</div>;
           const me = m.from === 'nia';
           const prev = shown[i - 1];
           const showName = !me && prev?.from !== m.from;

@@ -92,28 +92,27 @@ const perkCredits = (s: Save) =>
   commonBonus(Object.keys(s.owned).map((id) => ({ shard: shards.find((x) => x.id === id)!, isNew: true }))).reduce((a, p) => a + p.amount, 0);
 
 describe('choices, flags and rewards', () => {
-  it('m1: naming Naird earns the bonus; confessing sets told_brett', () => {
-    // first options: c1 a +2, c2 a +3, c3 a +3 (+100 credits), c4 a +2 = 10
+  it('m1: pointing at the dealer earns the bonus; dodging Brett costs interest', () => {
+    // first options: c1 a +2, c2 a +3, c3 a +3 (+100 credits), c4 a -1 = 7
     const r = play(newSave(0, 'p'), 'm1', first);
-    expect(r.save.interest.brett).toBe(10);
-    expect(r.save.flags.told_brett).toBe(true);
+    expect(r.save.interest.brett).toBe(7);
+    expect(r.save.flags.honest).toBe(true);
     expect(r.save.wallet.credits).toBe(500 + 300 + 100 + perkCredits(r.save));
   });
 
   it('phone replies Nia picks land in that contact\'s thread', () => {
     const r = play(newSave(0, 'p'), 'm1', first);
     const brett = r.save.phone.threads.brett!;
-    expect(brett.some((m) => m.from === 'nia' && m.text === 'What did I say?')).toBe(true);
+    expect(brett.some((m) => m.from === 'nia' && m.text === "I have memories I don't think I should have, Bretty. I'm not sure what's real anymore.")).toBe(true);
     // story dialogue is not a text message
     expect(brett.some((m) => m.text.startsWith('You\'re staring'))).toBe(false);
   });
 
-  it('m1: keeping the secret hides Naird and skips the bonus', () => {
-    // last options: c1 c +1, c2 b +2, c3 b +0 = 3
+  it('m1: keeping it vague skips the bonus', () => {
+    // last options: c1 b +1, c2 b +2, c3 b +0 = 3
     const r = play(newSave(0, 'p'), 'm1', last);
     expect(r.save.interest.brett).toBe(3);
-    expect(r.save.flags.hid_naird).toBe(true);
-    expect(r.save.flags.told_brett).toBeUndefined();
+    expect(r.save.flags.honest).toBeUndefined();
     expect(r.save.wallet.credits).toBe(500 + 300 + perkCredits(r.save));
   });
 
@@ -130,6 +129,18 @@ describe('choices, flags and rewards', () => {
     expect(r.save.safehouse.design).toBe('000');
     expect(r.save.actComplete).toBe(true);
     expect(r.endStep).toMatchObject({ kind: 'end', actEnd: true });
+  });
+
+  it('m3: the move-in design waits for the player, but replays skip it', () => {
+    let s = R.startScript(newSave(0, 'p'), 'm3').save;
+    for (let i = 0; i < 40 && R.currentStep(s)?.kind !== 'design'; i++) s = R.currentStep(s)?.kind === 'choice' ? R.choose(s, 'a').save : R.next(s).save;
+    expect(R.currentStep(s)?.kind).toBe('design');
+    let rp = R.startReplay(newSave(0, 'p'), 'm3').save;
+    const kinds: string[] = [];
+    for (let i = 0; i < 40 && R.currentScene(rp)?.id !== 'm3.s3'; i++) { kinds.push(R.currentStep(rp)!.kind); rp = R.currentStep(rp)?.kind === 'choice' ? R.choose(rp, 'a').save : R.next(rp).save; }
+    expect(R.currentScene(rp)?.id).toBe('m3.s3');
+    expect(kinds).toContain('zoom');
+    expect(kinds).not.toContain('design');
   });
 
   it('if-steps branch on flags', () => {

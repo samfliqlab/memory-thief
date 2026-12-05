@@ -25,7 +25,7 @@ export type Fx =
 export interface Result { save: Save; fx: Fx[] }
 
 /** Steps that wait for the player. Everything else runs instantly. */
-const INTERACTIVE = new Set<LeafStepKind>(['line', 'msg', 'voice', 'photo', 'radio', 'lockscreen', 'notif', 'choice', 'deduction', 'present', 'imagePick', 'evidence', 'exhibit', 'surge', 'end']);
+const INTERACTIVE = new Set<LeafStepKind>(['line', 'msg', 'voice', 'photo', 'radio', 'lockscreen', 'notif', 'choice', 'deduction', 'present', 'imagePick', 'evidence', 'exhibit', 'surge', 'zoom', 'design', 'end']);
 
 export function getScript(id: string): Script {
   const s = scriptById(id);
@@ -130,7 +130,7 @@ function settle(save: Save, fx: Fx[]): Save {
       continue;
     }
     const step = ins.step;
-    if (!INTERACTIVE.has(step.kind) || (step.kind === 'surge' && run.replay)) { // replays skip the free shard
+    if (!INTERACTIVE.has(step.kind) || ((step.kind === 'surge' || step.kind === 'design') && run.replay)) { // replays skip the free shard and the safe-house intro design
       if (step.kind === 'bg') s = { ...s, run: { ...run, bg: step.shot } };
       else if (step.kind === 'countdown') s = { ...s, countdown: step.value };
       else if (step.kind === 'note') { s = addNote(s, step.id, step.text); fx.push({ type: 'note', text: step.text }); }

@@ -78,7 +78,8 @@ export function crossCheck(): string[] {
     const sceneIds = new Set(script.scenes.map((s) => s.id));
     for (const scene of script.scenes) for (const step of walkSteps(scene.steps)) {
       const where = `${script.id} ${scene.id}`;
-      if ((step.kind === 'bg' || step.kind === 'photo' || step.kind === 'surge') && !shotInfo.has(step.shot)) problems.push(`${where}: shot ${step.shot} missing from media-manifest.json`);
+      if ((step.kind === 'bg' || step.kind === 'photo' || step.kind === 'surge') && !step.shot.startsWith('@') && !shotInfo.has(step.shot)) problems.push(`${where}: shot ${step.shot} missing from media-manifest.json`);
+      if (step.kind === 'zoom') for (const c of [step.shot, step.to]) if (!shotInfo.has(c)) problems.push(`${where}: zoom shot ${c} missing from manifest`);
       if (step.kind === 'imagePick') for (const o of step.options) if (!shotInfo.has(o.shot)) problems.push(`${where}: shot ${o.shot} missing from manifest`);
       if (step.kind === 'evidence') for (const c of step.clues) {
         if (c.shot && !shotInfo.has(c.shot)) problems.push(`${where}: clue shot ${c.shot} missing from manifest`);

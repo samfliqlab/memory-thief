@@ -4,13 +4,13 @@
   "type": "official",
   "typeLabel": "Official case",
   "lead": "brett",
-  "goal": "Find out how Blackhood got in.",
+  "goal": "Investigate the Brooklyn break-in.",
   "setup": {
-    "where": "The Brooklyn Memory Bank · the morning after the raid",
+    "where": "The Brooklyn Memory Bank · the morning after Manhattan's Collective Memory was stolen",
     "situation": [
-      "Last night Blackhood's crew raided Manhattan and stole the Collective Memory. In 46 hours the city starts to forget.",
-      "Overnight, more memory banks were broken into. Brooklyn's was one of them, but the keeper swears nothing was taken.",
-      "You and your partner Brett are Memory Guards. Dispatch has sent you to find out how the thieves got in."
+      "Last night, Blackhood's crew raided the Manhattan Memory Bank and stole the Collective Memory you work to protect. In 46 hours, the city will forget.",
+      "Overnight, more memory banks were broken into, but no other Collective Memories were taken.",
+      "You and Brett have been dispatched to speak with the Keeper of the Brooklyn Bank and get to the bottom of the break-in."
     ],
     "who": [
       "brett"
@@ -22,7 +22,7 @@
     "soul": 0,
     "freeShardGuy": "brett"
   },
-  "caseProgress": "Brooklyn Bank breached. Memory residue stolen by a witch who deals Crude. Lead: Naird the Eye, the Bronx.",
+  "caseProgress": "Brooklyn's bank was breached. The Collective Memory is intact, but the residue was stolen by a witch who deals Crude. Lead: Naird the Eye, the Bronx.",
   "teaser": "The Underworld. Tonight.",
   "countdownAfter": "34:20:00",
   "cover": "M1.01",
@@ -40,7 +40,7 @@
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "City Hall. Midnight. Dad hasn't slept. Neither have I."
+          "text": "I can always tell when Dad hasn't slept. Usually because I haven't either."
         },
         {
           "kind": "line",
@@ -55,32 +55,32 @@
         {
           "kind": "line",
           "who": "allan",
-          "text": "Without it, in less than two days this city forgets. Who loves whom. Who owes whom. Why we stopped killing each other."
+          "text": "In less than two days, this city's memory will begin to unravel. Soulmates will sever. Races will riot. The Great War will begin again."
         },
         {
           "kind": "line",
           "who": "allan",
-          "text": "And they're not finished. More memory banks were hit tonight. Brooklyn's, an hour ago."
+          "text": "But that's not the worst part. More memory banks were hit tonight. In Brooklyn, nothing was taken."
         },
         {
           "kind": "line",
           "who": "allan",
-          "text": "The keeper swears nothing was taken. I want to know how they got in, and I want to know before the papers do."
+          "text": "The Keeper swears the Collective Memory there is intact. So I want to know what Blackhood wanted. Why was he there? Where is he hitting next?"
         },
         {
           "kind": "line",
           "who": "allan",
-          "text": "First light, you and the elf go to Brooklyn. Don't make me regret keeping you on."
+          "text": "You and your elf friend will go to Brooklyn and report back. Don't embarrass me more than you already have."
         },
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "He doesn't say good luck. He never has."
+          "text": "He's never been proud of me. And why should he be? I'm the first Mateless in our family since the Threading. I'm a humiliation."
         },
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "And he doesn't know the rest. Since the Memory was taken, I remember things I shouldn't. About Brett. About us."
+          "text": "But since Blackhood stole the Memory, I remember things I shouldn't. About Brett. And about... other men. Things no Mateless should remember."
         }
       ]
     },
@@ -98,22 +98,22 @@
         {
           "kind": "msg",
           "from": "dispatch",
-          "text": "Ewing, Bravetongue. Reports overnight: more memory banks broken into across the city."
+          "text": "The Keeper is waiting for you inside Brooklyn's Memory Bank. Figure out why the Collective Memory wasn't taken."
         },
         {
           "kind": "msg",
           "from": "dispatch",
-          "text": "The collective memory itself has not been taken. Go to Brooklyn and speak to the keeper."
+          "text": "This could be the key to Blackhood's identity and to recovering the Collective Memory."
         },
         {
           "kind": "msg",
           "from": "brett",
-          "text": "You up? I brought coffee. It's cold. I'm outside."
+          "text": "Just got off the F at Queensbridge. I've got coffee."
         },
         {
           "kind": "msg",
           "from": "brett",
-          "text": "Also you talked in your sleep. A lot."
+          "text": "You feeling any better after last night? What was all that about memory hunting?"
         },
         {
           "kind": "choice",
@@ -121,35 +121,24 @@
           "options": [
             {
               "id": "a",
-              "text": "What did I say?",
+              "text": "I have memories I don't think I should have, Bretty. I'm not sure what's real anymore.",
               "interest": {
                 "brett": 2
               },
               "reply": {
                 "from": "brett",
-                "text": "A name. Not mine. Get dressed."
+                "text": "Oh. Okay. Well, soulmate or not, I'm always here for you, Nia."
               }
             },
             {
               "id": "b",
-              "text": "Cold coffee is a crime, Bravetongue.",
-              "interest": {
-                "brett": 3
-              },
-              "reply": {
-                "from": "brett",
-                "text": "Then arrest me. After work."
-              }
-            },
-            {
-              "id": "c",
-              "text": "Coming.",
+              "text": "Just forget it. I was upset.",
               "interest": {
                 "brett": 1
               },
               "reply": {
                 "from": "brett",
-                "text": "Efficient. Terrifying."
+                "text": "Okay. Consider it forgotten."
               }
             }
           ]
@@ -169,7 +158,7 @@
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "Twelve hours ago I remembered kissing him. He doesn't remember anything."
+          "text": "Last night, when Blackhood stole the Collective, it was like a shard of memory broke away and pierced my mind. I remembered kissing Brett."
         },
         {
           "kind": "line",
@@ -182,12 +171,19 @@
           "options": [
             {
               "id": "a",
-              "text": "No. Just checking you're real.",
+              "text": "Sorry. I just zoned out.",
               "interest": {
                 "brett": 3
               },
               "flags": [
                 "honest"
+              ],
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "narration",
+                  "text": "He doesn't quite believe you, but he lets it go and leads the way into the Memory Bank."
+                }
               ]
             },
             {
@@ -200,7 +196,7 @@
                 {
                   "kind": "line",
                   "who": "narration",
-                  "text": "He wipes the wrong side."
+                  "text": "He wipes the wrong side, going pink as you lead the way into the Memory Bank."
                 }
               ]
             }
@@ -221,7 +217,7 @@
         {
           "kind": "line",
           "who": "keeper",
-          "text": "Nothing taken. Nothing! Well. Almost nothing."
+          "text": "The Collective is intact. It's only the residue."
         },
         {
           "kind": "bg",
@@ -235,32 +231,22 @@
         {
           "kind": "line",
           "who": "keeper",
-          "text": "Run-off. Old memories, the ones nobody needs. We drain it weekly. Last Tuesday, the drain was empty before we got to it."
+          "text": "It's run-off from the Collective. Old memories of the dead, or moments best left forgotten. We drain it weekly. Today, the drain was empty when we arrived."
         },
         {
           "kind": "line",
           "who": "brett",
-          "text": "Somebody stole memory waste?"
+          "text": "Somebody stole memory residue? What for?"
         },
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "I know what memory residue is for. It's the base of Crude."
+          "text": "I know what memory residue is for. It's the base of Crude, the illegal elixir that gives the Mateless a taste of the Collective Memory."
         },
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "Crude is a witch's elixir. One glass and, for an hour, you feel what the Mated feel. Like someone out there was made for you."
-        },
-        {
-          "kind": "line",
-          "who": "nia_inner",
-          "text": "It's not illegal. It's just not something you admit to. The Mateless drink it in back rooms and never talk about it."
-        },
-        {
-          "kind": "line",
-          "who": "nia_inner",
-          "text": "I've been drinking it for two years. Brett doesn't know."
+          "text": "But who would steal it?"
         }
       ]
     },
@@ -273,7 +259,7 @@
         {
           "kind": "evidence",
           "id": "m1.e1",
-          "prompt": "Three clues. Inspect them in any order.",
+          "prompt": "The thief left clues. Inspect them carefully.",
           "clues": [
             {
               "id": "vault_log",
@@ -295,7 +281,7 @@
               "app": "photos",
               "kind": "photo",
               "shot": "M1.E1",
-              "reveal": "Purple scorch marks on the brass. Witch magic."
+              "reveal": "Purple scorch marks on the brass. An unmistakable sign of witch magic."
             },
             {
               "id": "police_radio",
@@ -303,7 +289,7 @@
               "app": "radio",
               "kind": "audio",
               "audio": "radio-m1",
-              "transcript": "All units, Brooklyn. Motorcycle, no plates, heading for the Bronx.",
+              "transcript": "All units, Brooklyn. I've got a motorcycle leaving the Memory Bank, no plates, heading for the Bronx.",
               "reveal": "Motorcycle, no plates, heading for the Bronx."
             }
           ]
@@ -328,17 +314,22 @@
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "Only one witch in the Bronx rides like that. Only one buys residue by the drain-load."
+          "text": "Only one witch in the Bronx rides like that. Only one would have the guts to steal that much residue. Somebody who trades in it."
         },
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "Naird. The man who pours my Crude."
+          "text": "Naird the Eye. The dealer who sells me my Crude."
+        },
+        {
+          "kind": "line",
+          "who": "nia_inner",
+          "text": "I can't tell Bretty I know him. He'd know I'm hooked on the stuff. It's humiliating."
         },
         {
           "kind": "line",
           "who": "brett",
-          "text": "You've gone quiet. That's your 'I know something' face. Who took it?"
+          "text": "You've gone quiet. I know you. That's your overthinking face. Do you know who took the residue?"
         },
         {
           "kind": "choice",
@@ -347,7 +338,7 @@
           "options": [
             {
               "id": "a",
-              "text": "A Crude dealer. Naird the Eye, in the Bronx.",
+              "text": "I don't know. I think he's a Crude dealer, a witch from the Bronx.",
               "interest": {
                 "brett": 3
               },
@@ -358,7 +349,7 @@
                 {
                   "kind": "line",
                   "who": "brett",
-                  "text": "Naird the Eye. That's a very specific name for a Guard who's never been to the Bronx."
+                  "text": "Naird the Eye? How do you know him?"
                 },
                 {
                   "kind": "choice",
@@ -366,37 +357,34 @@
                   "options": [
                     {
                       "id": "a",
-                      "text": "I've... bought from him.",
+                      "text": "I've... Um. You don't need to know.",
                       "interest": {
-                        "brett": 2
+                        "brett": -1
                       },
-                      "flags": [
-                        "told_brett"
-                      ],
                       "then": [
                         {
                           "kind": "line",
                           "who": "brett",
-                          "text": "Okay. Doesn't change anything."
+                          "text": "Okay. You don't have to tell me anything you don't want to."
                         },
                         {
                           "kind": "line",
                           "who": "nia_inner",
-                          "text": "He says it fast. Like he decided before I finished the sentence."
+                          "text": "I can see it in his eyes. He knows I'm not telling him the whole truth, and it hurts him."
                         }
                       ]
                     },
                     {
                       "id": "b",
-                      "text": "Everyone in the Guard knows his name.",
-                      "flags": [
-                        "hid_naird"
-                      ],
+                      "text": "I volunteer at the Crudehead camps. They talk about him a lot.",
+                      "interest": {
+                        "brett": 4
+                      },
                       "then": [
                         {
                           "kind": "line",
                           "who": "brett",
-                          "text": "Sure. Everyone."
+                          "text": "You're so open-minded, Nia. It's what I love about you."
                         }
                       ]
                     }
@@ -407,19 +395,21 @@
             {
               "id": "b",
               "text": "Someone with witch magic. Somewhere in the Bronx.",
-              "flags": [
-                "hid_naird"
-              ],
               "then": [
                 {
                   "kind": "line",
                   "who": "brett",
-                  "text": "That narrows it to forty thousand witches. Three of them deal Crude. One is Naird the Eye."
+                  "text": "My thoughts exactly. Which means you know who it is."
+                },
+                {
+                  "kind": "line",
+                  "who": "brett",
+                  "text": "Naird the Eye. The biggest Crude dealer in New York."
                 },
                 {
                   "kind": "line",
                   "who": "nia_inner",
-                  "text": "He says the name like it's nothing. I keep my face very still."
+                  "text": "He says the name like it's nothing. It's all I can do to keep my face still."
                 }
               ]
             }
@@ -427,13 +417,18 @@
         },
         {
           "kind": "line",
+          "who": "nia",
+          "text": "We need to talk to him. He owns that speakeasy, The Underworld."
+        },
+        {
+          "kind": "line",
           "who": "brett",
-          "text": "Either way, I can't go in there. Witch bars don't let elves past the door. Old war stuff."
+          "text": "I can't go to that place. A witch like him won't let an elf past the door. Some grudges even the Threading can't fix."
         },
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "Then I'll go alone."
+          "text": "Then I'll go meet him. Alone."
         }
       ]
     },
@@ -456,12 +451,12 @@
         {
           "kind": "line",
           "who": "brett",
-          "text": "You went somewhere just now."
+          "text": "You went somewhere just now. Just like last night."
         },
         {
           "kind": "line",
           "who": "nia",
-          "text": "I'm here."
+          "text": "No. I'm fine. All good. I'm here."
         },
         {
           "kind": "line",

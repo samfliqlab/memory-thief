@@ -4,13 +4,13 @@
   "type": "secret",
   "typeLabel": "Secret thread",
   "lead": "naird",
-  "goal": "Confront Naird about the Brooklyn theft.",
+  "goal": "Confront Naird about the Brooklyn heist.",
   "setup": {
-    "where": "The Underworld, a witch speakeasy in the Bronx · tonight",
+    "where": "The Underworld, Naird's illegal speakeasy in the Bronx · tonight",
     "situation": [
       "The clues from Brooklyn point to Naird the Eye, the witch who runs the Crude trade in the Bronx.",
-      "He's also the man you've been buying your Crude from for two years.",
-      "Witch bars don't let elves in, so Brett waits outside. You go in alone to find out what Naird knows."
+      "He's also the man who's been selling you Crude for years. It's the only thing that makes you feel normal anymore.",
+      "Witch bars don't let elves in, so Brett is your backup from afar. He has no clue about your history with Naird. You go in alone to speak to the dangerous witch."
     ],
     "who": [
       "naird",
@@ -23,7 +23,7 @@
     "soul": 40,
     "freeShardGuy": "naird"
   },
-  "caseProgress": "Naird didn't steal the residue, but he knows who bought it. New lead: ask Dad what the Guard really protects.",
+  "caseProgress": "Naird may not have stolen the residue, but he sure knows who did. And he thinks your father is hiding something.",
   "teaser": "Go Rogue.",
   "countdownAfter": "22:00:00",
   "cover": "M2.03",
@@ -47,7 +47,7 @@
         {
           "kind": "msg",
           "from": "brett",
-          "text": "If you don't, I'm coming in. Witch rules or not."
+          "text": "If I don't hear from you, I'm coming in. Witch rules be damned."
         },
         {
           "kind": "choice",
@@ -68,7 +68,7 @@
               },
               "reply": {
                 "from": "brett",
-                "text": "Small one. Tasteful."
+                "text": "Just a small one. Tasteful."
               }
             }
           ]
@@ -76,12 +76,30 @@
         {
           "kind": "msg",
           "from": "unknown",
-          "text": "Back door. Knock twice. Don't bring the elf."
+          "text": "Gutsy, coming to this part of town, Memory Guard."
         },
         {
-          "kind": "line",
-          "who": "nia_inner",
-          "text": "He already knows I'm coming."
+          "kind": "msg",
+          "from": "unknown",
+          "text": "Come around back."
+        },
+        {
+          "kind": "choice",
+          "id": "m2.c1b",
+          "options": [
+            {
+              "id": "a",
+              "text": "How did you know I was coming?",
+              "reply": {
+                "from": "unknown",
+                "text": "The Eye knows everything."
+              }
+            },
+            {
+              "id": "b",
+              "text": "I'm on my way."
+            }
+          ]
         }
       ]
     },
@@ -98,7 +116,7 @@
         {
           "kind": "line",
           "who": "narration",
-          "text": "A bouncer the size of a door sniffs the air."
+          "text": "A bouncer the size of the Chrysler Building towers by the door. He sniffs the air as you approach, and his eyes flash."
         },
         {
           "kind": "line",
@@ -111,27 +129,35 @@
           "options": [
             {
               "id": "a",
-              "text": "I work with one.",
+              "text": "My partner's an elf.",
               "then": [
                 {
                   "kind": "line",
                   "who": "bouncer",
-                  "text": "Then work somewhere else."
+                  "text": "Disgusting."
                 },
                 {
                   "kind": "line",
                   "who": "narration",
-                  "text": "He lets you in anyway. Amused."
+                  "text": "He lets you into the speakeasy anyway, though he looks like he'd rather slit your throat."
                 }
               ]
             },
             {
               "id": "b",
               "text": "I'm here for Naird.",
-              "reply": {
-                "from": "bouncer",
-                "text": "Everybody is."
-              }
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "bouncer",
+                  "text": "Everybody is."
+                },
+                {
+                  "kind": "line",
+                  "who": "narration",
+                  "text": "He stands aside, his suspicious gaze never leaving your back as you enter the speakeasy."
+                }
+              ]
             }
           ]
         }
@@ -150,7 +176,7 @@
         {
           "kind": "line",
           "who": "naird",
-          "text": "Memory Guard. In my bar. Without a warrant. That's either brave or lonely."
+          "text": "Usually you come in here incognito, Officer Ewing. A uniformed Memory Guard in my speakeasy makes people uneasy, and that's bad for business. So you're either very brave or very reckless."
         },
         {
           "kind": "bg",
@@ -159,7 +185,7 @@
         {
           "kind": "line",
           "who": "naird",
-          "text": "Which is it, sweetheart?"
+          "text": "So which is it, sweetheart?"
         },
         {
           "kind": "choice",
@@ -167,7 +193,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Neither. Somebody robbed the Brooklyn Bank.",
+              "text": "Neither. I'm curious. Somebody robbed the Brooklyn Bank last night, and this case has your fingerprints all over it.",
               "interest": {
                 "naird": 1
               },
@@ -178,7 +204,7 @@
             },
             {
               "id": "b",
-              "text": "Bit of both.",
+              "text": "Maybe a bit of both.",
               "interest": {
                 "naird": 3
               },
@@ -187,12 +213,12 @@
               ],
               "reply": {
                 "from": "naird",
-                "text": "Honest. Sit down before I like you."
+                "text": "I forgot how funny you are when you're not drinking away your shame, Ewing."
               }
             },
             {
               "id": "c",
-              "text": "Don't call me that.",
+              "text": "Don't call me sweetheart.",
               "interest": {
                 "naird": 2
               },
@@ -201,15 +227,20 @@
                   "kind": "line",
                   "who": "naird",
                   "text": "You never minded before."
-                },
-                {
-                  "kind": "line",
-                  "who": "nia_inner",
-                  "text": "Before?"
                 }
               ]
             }
           ]
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "Listen, I'll play your game, Memory Cop. But I know you don't really think I stole that residue. I'm careful, not reckless."
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "What makes you think I'd be desperate enough to swipe residue from Brooklyn?"
         }
       ]
     },
@@ -226,7 +257,7 @@
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "I lay it all out on the table between us. Everything from Brooklyn."
+          "text": "Somehow, I think honesty is the best policy right now. So I lay it all out on the table between us. Everything from Brooklyn."
         },
         {
           "kind": "present",
@@ -251,7 +282,7 @@
                 {
                   "kind": "line",
                   "who": "naird",
-                  "text": "That's witch fire. So is every candle in the Bronx."
+                  "text": "That's Cursed Fire, not Witch Fire. It's a classic trick the elves use to frame us."
                 }
               ]
             },
@@ -274,7 +305,7 @@
                 {
                   "kind": "line",
                   "who": "naird",
-                  "text": "Lots of bikes in the Bronx. Mine's prettier."
+                  "text": "Cute that you remember I ride a black devil. But good luck proving anything with that."
                 }
               ]
             },
@@ -304,7 +335,7 @@
                 {
                   "kind": "line",
                   "who": "naird",
-                  "text": "Tuesday at three I was here. Ask anyone. Ask the bouncer, he hates me."
+                  "text": "I was here all night. Ask anyone."
                 }
               ]
             }
@@ -317,12 +348,16 @@
           "options": [
             {
               "id": "a",
-              "text": "You didn't steal it. But you know who bought it.",
+              "text": "So let's say I believe you. You must know who stole the residue. Nothing happens in this borough without you knowing.",
               "interest": {
                 "naird": 3
               },
               "bonus": {
                 "soul": 20
+              },
+              "reply": {
+                "from": "naird",
+                "text": "If I did know, what makes you think I'd tell you?"
               }
             },
             {
@@ -331,10 +366,18 @@
               "interest": {
                 "naird": 1
               },
-              "reply": {
-                "from": "naird",
-                "text": "Often. Not now."
-              }
+              "then": [
+                {
+                  "kind": "line",
+                  "who": "naird",
+                  "text": "Often. But not tonight."
+                },
+                {
+                  "kind": "line",
+                  "who": "naird",
+                  "text": "I might know who you're looking for, though. Question is, is it worth my time?"
+                }
+              ]
             }
           ]
         }
@@ -352,13 +395,18 @@
         },
         {
           "kind": "line",
+          "who": "nia",
+          "text": "So what can I do to make you tell me what you know?"
+        },
+        {
+          "kind": "line",
           "who": "naird",
-          "text": "On the house. You look like a girl who's been remembering things."
+          "text": "You can start by having a drink with me. You look like a girl who's ready to remember."
         },
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "How does he know that?"
+          "text": "That look on his face... He knows something he's not telling me. How do I get him to talk?"
         },
         {
           "kind": "choice",
@@ -372,7 +420,11 @@
               },
               "flags": [
                 "drank_crude"
-              ]
+              ],
+              "reply": {
+                "from": "naird",
+                "text": "There's my girl. Remember for me."
+              }
             },
             {
               "id": "b",
@@ -384,7 +436,7 @@
                 {
                   "kind": "line",
                   "who": "naird",
-                  "text": "Smart."
+                  "text": "Smart girl. I'll start."
                 },
                 {
                   "kind": "line",
@@ -424,12 +476,17 @@
         {
           "kind": "line",
           "who": "naird",
-          "text": "You saw something. Don't tell me what."
+          "text": "You saw something, didn't you?"
         },
         {
           "kind": "line",
           "who": "naird",
-          "text": "Here's free advice, Guard. Before you chase thieves, ask your daddy what you're really guarding."
+          "text": "It's okay. You don't have to tell me what. Just like I don't have to tell you who took your residue."
+        },
+        {
+          "kind": "line",
+          "who": "naird",
+          "text": "But here's some free advice. Before you go chasing ghosts, ask your daddy what you're really guarding."
         },
         {
           "kind": "choice",
@@ -453,15 +510,15 @@
             },
             {
               "id": "b",
-              "text": "Why are you helping me?",
+              "text": "Stop trying to get in my head.",
               "interest": {
-                "naird": 3
+                "naird": -2
               },
               "then": [
                 {
                   "kind": "line",
                   "who": "naird",
-                  "text": "I'm not. Go home, Nia."
+                  "text": "I'm not. I'm trying to help you. Go home, Nia."
                 },
                 {
                   "kind": "line",

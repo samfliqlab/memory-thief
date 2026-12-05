@@ -4,13 +4,12 @@
   "type": "official",
   "typeLabel": "Official, then secret",
   "lead": "callum",
-  "goal": "Ask your Dad, then find the Blackhood expert.",
+  "goal": "Talk to your dad.",
   "setup": {
-    "where": "City Hall, then Columbia University · the next day",
+    "where": "City Hall · the next day",
     "situation": [
-      "Naird told you to ask your Dad what the Memory Guard really protects. Your Dad is Mayor Allan Ewing.",
-      "He gave you 48 hours to bring the Memory back. He won't like being questioned.",
-      "If the Guard won't help, you'll find someone who will: Callum Ortega, the city's leading expert on Blackhood."
+      "Naird was a dead end, but he said something about your dad that you can't get out of your head. Now you've been called to his office.",
+      "Your 48 hours are half up, and you're going to grill him about the secrets he's been keeping from you. He won't like that."
     ],
     "who": [
       "allan",
@@ -24,7 +23,7 @@
     "soul": 40,
     "freeShardGuy": "callum"
   },
-  "caseProgress": "Off the case. Callum Ortega, the Blackhood expert, agreed to help. His handwriting matches the note.",
+  "caseProgress": "You're off the case, but Blackhood expert Callum Ortega has agreed to help through unofficial channels.",
   "teaser": "Act Two. Coming soon.",
   "countdownAfter": "20:00:00",
   "cover": "M3.04",
@@ -46,7 +45,7 @@
         {
           "kind": "line",
           "who": "allan",
-          "text": "Brooklyn. A drain. That is your progress?"
+          "text": "Stolen residue? That's all you have for me? This city is going to hell in 22 hours, daughter!"
         },
         {
           "kind": "choice",
@@ -54,7 +53,7 @@
           "options": [
             {
               "id": "a",
-              "text": "A witch named Naird knows who bought the residue.",
+              "text": "A witch named Naird knows who stole the residue, but I need to build trust with him.",
               "reply": {
                 "from": "allan",
                 "text": "You went into a witch bar. Alone."
@@ -62,7 +61,7 @@
             },
             {
               "id": "b",
-              "text": "Dad, what does the Guard actually protect?",
+              "text": "Dad, what is the Memory Guard actually meant to protect?",
               "flags": [
                 "asked_father"
               ],
@@ -70,12 +69,12 @@
                 {
                   "kind": "line",
                   "who": "narration",
-                  "text": "He goes still."
+                  "text": "His face goes cold."
                 },
                 {
                   "kind": "line",
                   "who": "allan",
-                  "text": "Peace. As you were taught."
+                  "text": "Peace. As you were taught. You do still believe that, don't you?"
                 }
               ]
             }
@@ -88,22 +87,17 @@
         {
           "kind": "line",
           "who": "allan",
-          "text": "You were given one task because it was the only task you could not ruin. A Mateless girl and an elf who confuses honor with usefulness."
+          "text": "When you failed to find your soulmate, you were given the one task that could bring your life meaning. But maybe you're just a stupid Mateless girl hooked on Crude."
         },
         {
           "kind": "line",
           "who": "allan",
-          "text": "You are off the case. Both of you."
-        },
-        {
-          "kind": "line",
-          "who": "brett",
-          "text": "Sir..."
+          "text": "You are off the case. You and your elf boy toy."
         },
         {
           "kind": "line",
           "who": "allan",
-          "text": "The Guard has a flat on Riverside. You will stay there until this is over. That is not a request, daughter."
+          "text": "From now on, you will have no contact with him or the case. We have a flat in Alphabet City. You will stay there until this is over. That is not a request, daughter."
         },
         {
           "kind": "choice",
@@ -116,7 +110,7 @@
                 {
                   "kind": "line",
                   "who": "nia_inner",
-                  "text": "Not here. Not in front of him."
+                  "text": "I want to rant and scream at him. But I bite my tongue. Nothing I say can make this better... or make him love me."
                 }
               ]
             },
@@ -125,14 +119,7 @@
               "text": "Yes, Mayor.",
               "interest": {
                 "brett": 2
-              },
-              "then": [
-                {
-                  "kind": "line",
-                  "who": "nia_inner",
-                  "text": "I didn't say Dad. Brett noticed."
-                }
-              ]
+              }
             }
           ]
         }
@@ -140,13 +127,13 @@
     },
     {
       "id": "m3.s2",
-      "title": "Int. Safe house, evening",
+      "title": "Ext. Safe house, evening",
       "mode": "story",
       "music": "tender",
       "steps": [
         {
           "kind": "bg",
-          "shot": "M3.03"
+          "shot": "M3.03X"
         },
         {
           "kind": "unlock",
@@ -155,51 +142,45 @@
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "Dust sheets. Bare walls. The Guard calls it a safe house. I'm going to make it a home."
+          "text": "The safe house is nothing special. But what's worse is that I'm all alone here. No Brett. Just memories creeping in from all sides. Still, I want to make it my own. I'm not letting my dad take that away from me."
         },
         {
-          "kind": "line",
-          "who": "brett",
-          "text": "He's wrong about you."
+          "kind": "zoom",
+          "shot": "M3.03X",
+          "to": "M3.03D",
+          "x": 0.51,
+          "y": 0.63
         },
         {
-          "kind": "choice",
-          "id": "m3.c3",
-          "options": [
-            {
-              "id": "a",
-              "text": "He's wrong about you too.",
-              "interest": {
-                "brett": 3
-              }
-            },
-            {
-              "id": "b",
-              "text": "Then help me prove it.",
-              "interest": {
-                "brett": 2
-              }
-            }
-          ]
-        },
-        {
-          "kind": "line",
-          "who": "brett",
-          "text": "The Guard's file on Blackhood is thin. But there's a professor at Columbia who wrote the book on him. Literally."
-        },
-        {
-          "kind": "line",
-          "who": "nia_inner",
-          "text": "Callum Ortega. The man from my dream. The man in white."
+          "kind": "design"
         }
       ]
     },
     {
       "id": "m3.s3",
       "title": "Research",
-      "mode": "phone",
+      "mode": "story",
       "music": "investigation",
       "steps": [
+        {
+          "kind": "bg",
+          "shot": "@room"
+        },
+        {
+          "kind": "msg",
+          "from": "brett",
+          "text": "So we're not actually going to stop investigating, right? Screw your dad!"
+        },
+        {
+          "kind": "msg",
+          "from": "brett",
+          "text": "But if we're gonna find Blackhood, we need expert help."
+        },
+        {
+          "kind": "msg",
+          "from": "brett",
+          "text": "I found this professor at Columbia, Callum Ortega. He's an expert on Blackhood. I think you should talk to him."
+        },
         {
           "kind": "evidence",
           "id": "m3.e1",
@@ -264,42 +245,6 @@
       ]
     },
     {
-      "id": "m3.s3b",
-      "title": "Int. Safe house, evening",
-      "mode": "story",
-      "music": "investigation",
-      "steps": [
-        {
-          "kind": "line",
-          "who": "brett",
-          "text": "Lecture's at seven. How do you want to play it?"
-        },
-        {
-          "kind": "choice",
-          "id": "m3.c4",
-          "options": [
-            {
-              "id": "a",
-              "text": "Go tonight with Brett.",
-              "interest": {
-                "brett": 2
-              },
-              "flags": [
-                "rogue_together"
-              ]
-            },
-            {
-              "id": "b",
-              "text": "Go alone, Brett on lookout.",
-              "flags": [
-                "rogue_alone"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "m3.s4",
       "title": "Int. Columbia lecture hall, night",
       "mode": "story",
@@ -311,8 +256,13 @@
         },
         {
           "kind": "line",
+          "who": "narration",
+          "text": "You take a seat at the back of his lecture. From the moment he walks in, he takes your breath away."
+        },
+        {
+          "kind": "line",
           "who": "nia_inner",
-          "text": "He sees me in the back row. For a second, he loses his place."
+          "text": "He glances at me in the back row. For a second, he loses his place in his notes."
         },
         {
           "kind": "line",
@@ -326,18 +276,18 @@
           "options": [
             {
               "id": "a",
-              "text": "Where would Blackhood hide a stolen memory?",
+              "text": "Can you think of a reason a person might have a memory that isn't theirs?",
               "interest": {
                 "callum": 2
               },
               "reply": {
                 "from": "callum",
-                "text": "Somewhere you'd never think to look. In plain sight."
+                "text": "I'd take issue with the premise. What makes you think the memory isn't theirs?"
               }
             },
             {
               "id": "b",
-              "text": "Do you think he's right?",
+              "text": "Do you think he's right? Blackhood, I mean?",
               "interest": {
                 "callum": 3
               },
@@ -346,7 +296,7 @@
               ],
               "reply": {
                 "from": "callum",
-                "text": "Come to my office and I'll tell you."
+                "text": "Come to my office after class. We need to talk."
               }
             }
           ]
@@ -360,18 +310,23 @@
       "music": "tender",
       "steps": [
         {
+          "kind": "line",
+          "who": "narration",
+          "text": "You find Callum in his office after the lecture. His gaze pierces you."
+        },
+        {
           "kind": "bg",
           "shot": "M3.05"
         },
         {
           "kind": "line",
           "who": "callum",
-          "text": "You're Memory Guard. You stand like it."
+          "text": "You're a Memory Guard. I can tell from the way you stand."
         },
         {
           "kind": "line",
           "who": "callum",
-          "text": "And you're off the case, or you'd have come with a badge instead of a question."
+          "text": "And you've gone rogue, or you'd have come with swagger and a badge instead of pretty eyes and a thoughtful question. What can I do for you, Ms. Ewing?"
         },
         {
           "kind": "choice",
@@ -379,7 +334,7 @@
           "options": [
             {
               "id": "a",
-              "text": "I need your help.",
+              "text": "I need your help finding Blackhood.",
               "interest": {
                 "callum": 2
               },
@@ -401,7 +356,7 @@
                 {
                   "kind": "line",
                   "who": "callum",
-                  "text": "I'd remember."
+                  "text": "I don't think so. I'd remember you."
                 },
                 {
                   "kind": "line",
@@ -415,7 +370,7 @@
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "He doesn't remember. He can't. And I can't tell him."
+          "text": "He doesn't remember. Maybe he's right. Maybe I'm going crazy."
         }
       ]
     },
@@ -428,7 +383,7 @@
         {
           "kind": "line",
           "who": "narration",
-          "text": "A cherry petal drifts past the office window. Wrong season."
+          "text": "Just then, you notice a cherry petal drift past the office window."
         },
         {
           "kind": "surge",
@@ -451,7 +406,12 @@
         {
           "kind": "line",
           "who": "narration",
-          "text": "He hands you his notes on Blackhood. You read."
+          "text": "You're jolted back to reality by his soft hand sliding a notebook into your palm."
+        },
+        {
+          "kind": "line",
+          "who": "callum",
+          "text": "These are all my notes on Blackhood."
         },
         {
           "kind": "bg",
@@ -460,12 +420,7 @@
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "The same slanted letters as the note from the raid. They're lying to you. Go to him."
-        },
-        {
-          "kind": "line",
-          "who": "nia_inner",
-          "text": "He wrote it. Or someone with his hand did."
+          "text": "The same slanted writing. I've seen it somewhere. But where?"
         },
         {
           "kind": "line",
@@ -480,7 +435,7 @@
         {
           "kind": "line",
           "who": "nia_inner",
-          "text": "Everything."
+          "text": "Everything. Somebody is lying to me."
         },
         {
           "kind": "end",
